@@ -57,7 +57,7 @@ Both feed A4's grading and depend on A3 producing at least one run.
 ## Forward-looking (non-blocking, not an official item)
 Orchestration planning (LangGraph / Claude Agent SDK / custom harness) for future
 sprints, only worth doing once A4's grading shows whether post-hoc file-checking is
-enough or not. Not needed this week.
+enough or not. 
 
 ---
 
@@ -71,5 +71,3 @@ A2 --> A3 --> A4
         +----> B1, B2 (feed A4)
 ```
 
-**A2 is the one real gate left this week.** A4 is unclaimed and needs a name before
-A3's runs land.
