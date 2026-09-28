@@ -1,11 +1,73 @@
-A1. (URGENT) (Claimed by: Poornima Tagaram) **A manual for agentic AI runs in Claude Code Desktop**: A video (screen recording) or detailed doc manual (with multiple screenshots) of a successful agentic AI run in Claude Code Desktop for the version of the prompt designed last week. This manual should show enough details such that other students (even bio students) can run the same agentic AI themselves on their computers. This is the most urgent subtask, feel free to claim and start working on it immediately. Students in all four groups need this manual!
+# Subtasks, Week 3 (Reproducing Complexa, Didi et al. ICLR 2026)
 
-A2. (Claimed by Srushti Patil) **Final version of the input to AI**: an .md file instructing agentic AI to reproduce the first paragraph of section 4.2 of the reference paper. Don’t mention the reference paper, otherwise AI will find it and copy-paste answers! Include all details that AI needs to know (methods to compare, targets, etc). The deliverable is a single version (no multiple versions from different students!) in this file on github: https://github.com/sinitskiy/reproducing_Complexa_paper_Fall2026/blob/main/AGENTS.md
+Numbering and ownership as posted by the professor. HPC access is granted for the
+whole class, agentic runs don't require it as a precondition.
 
-A3. (Claimed by Vishak Shashikumar, Venkat Neelraj Nitta, Vaibhav Yadav) **Agentic AI runs**: Several independent runs of agentic AI with the input from the previous item, with various settings (base model, effort level, etc). If AI runs fail because of insufficient infrastructure (not enough GPU-hours, unavailable software, etc), write about it on the MS Teams channel, and spend a reasonable amount of time trying to fix it. Make sure that intermediate results of AI are visible (python scripts written by AI, their output, etc). Share the results including intermediate files by AI. Hint: you may have to use HPC resources, running the code requires hundreds of GPU-hours.
+---
 
-A4. (Claimed by ...). **Analysis of AI results**: analyze the results from the previous item (different students do different runs): which key questions were answered and which ones were not; what intermeidate files support the answers (or were they hallucinated?). Deliverable: a single table from all students on github in https://github.com/sinitskiy/reproducing_Complexa_paper_Fall2026/blob/main/Analysis_of_AI_results.md, with rows corresponding to different important questions (identified last week), columns corresponding to different agentic AI runs, and cells containting one of three entries: “-” if AI didn’t try to answer this question, “H” is AI answered with a hallucination not supported by intermediate files, and “+” if AI provided non-hallucinated answer.
+## A1. (URGENT) Manual for agentic AI runs in Claude Code Desktop
+**Claimed by:** Poornima Tagaram
 
-B1. (Claimed by ...). **Title of subtask**: Subtask
+A video or detailed doc manual of a successful agentic AI run in Claude Code Desktop
+for last week's prompt, detailed enough for any student (even bio) to reproduce
+themselves.
 
-B2. (Claimed by ...). **Title of subtask**: Subtask
+---
+
+## A2. Final version of the input to AI (AGENTS.md)
+**Claimed by:** Srushti Patil
+
+Single canonical `.md` file instructing the AI to reproduce Sec. 4.2 paragraph 1,
+without naming the reference paper. One version only, in `AGENTS.md` on GitHub.
+
+---
+
+## A3. Agentic AI runs
+**Claimed by:** Vishak Shashikumar, Venkat Neelraj Nitta, Vaibhav Yadav
+
+Several independent runs with the A2 prompt, varying settings (base model, effort
+level, etc.). Depends on A2 being frozen. Log any infra issues on Teams and spend a
+reasonable amount of time fixing them. Share all intermediate scripts/outputs, not
+just final results.
+
+---
+
+## A4. Analysis of AI results
+**Claimed by:** *(unclaimed)*
+
+Table on GitHub (`Analysis_of_AI_results.md`): rows = key questions from last week,
+columns = each A3 run, cells = `-` (not attempted) / `H` (hallucinated) / `+`
+(real, file-backed). Depends on A3 producing runs to grade.
+
+---
+
+## B1 / B2. Bio-focused subtasks
+**Claimed by:** *(unclaimed, titles not yet set by professor)*
+
+Proposed, pending confirmation:
+- **B1**, biological sanity-check: flag AI answers that are well-formed but
+  biologically implausible.
+- **B2**, hallucination cross-check: for each AI claim, verify whether an
+  intermediate file actually supports it.
+
+Both feed A4's grading and depend on A3 producing at least one run.
+
+---
+
+## Forward-looking (non-blocking, not an official item)
+Orchestration planning (LangGraph / Claude Agent SDK / custom harness) for future
+sprints, only worth doing once A4's grading shows whether post-hoc file-checking is
+enough or not. 
+
+---
+
+## Dependency summary
+
+```
+A1 (manual)               [independent]
+
+A2 --> A3 --> A4
+        |      ^
+        +----> B1, B2 (feed A4)
+```
+
