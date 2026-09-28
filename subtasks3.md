@@ -33,7 +33,7 @@ just final results.
 ---
 
 ## A4. Analysis of AI results
-**Claimed by: Kinshuk Singh**
+**Claimed by: Kinshuk Singh, Jiahe Cao**
 
 Table on GitHub (`Analysis_of_AI_results.md`): rows = key questions from last week,
 columns = each A3 run, cells = `-` (not attempted) / `H` (hallucinated) / `+`
