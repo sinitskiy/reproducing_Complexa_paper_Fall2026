@@ -23,7 +23,7 @@ without naming the reference paper. One version only, in `AGENTS.md` on GitHub.
 ---
 
 ## A3. Agentic AI runs
-**Claimed by:** Vishak Shashikumar, Venkat Neelraj Nitta, Vaibhav Yadav
+**Claimed by:** Vishak Shashikumar, Venkat Neelraj Nitta, Vaibhav Yadav, Kinshuk Singh
 
 Several independent runs with the A2 prompt, varying settings (base model, effort
 level, etc.). Depends on A2 being frozen. Log any infra issues on Teams and spend a
@@ -33,7 +33,7 @@ just final results.
 ---
 
 ## A4. Analysis of AI results
-**Claimed by:** *(unclaimed)*
+**Claimed by: Kinshuk Singh**
 
 Table on GitHub (`Analysis_of_AI_results.md`): rows = key questions from last week,
 columns = each A3 run, cells = `-` (not attempted) / `H` (hallucinated) / `+`
