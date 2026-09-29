@@ -26,7 +26,7 @@ without naming the reference paper. One version only, in `AGENTS.md` on GitHub.
 **Claimed by:** Vishak Shashikumar, Venkat Neelraj Nitta, Vaibhav Yadav, Kinshuk Singh
 
 Several independent runs with the A2 prompt, varying settings (base model, effort
-level, etc.). Depends on A2 being frozen. Log any infra issues on Teams and spend a
+level, modifications of AGENTS.md, etc.). Log any infra issues on Teams and spend a
 reasonable amount of time fixing them. Share all intermediate scripts/outputs, not
 just final results.
 
@@ -45,10 +45,9 @@ columns = each A3 run, cells = `-` (not attempted) / `H` (hallucinated) / `+`
 **Claimed by:** *(unclaimed, titles not yet set by professor)*
 
 Proposed, pending confirmation:
-- **B1**, biological sanity-check: flag AI answers that are well-formed but
+- **B1**, biological sanity-check of `AGENTS.md`: find errors or insufficient info in `AGENTS.md`.
+- **B2**, biological sanity-check of AI results: flag AI answers that are well-formed but
   biologically implausible.
-- **B2**, hallucination cross-check: for each AI claim, verify whether an
-  intermediate file actually supports it.
 
 Both feed A4's grading and depend on A3 producing at least one run.
 
