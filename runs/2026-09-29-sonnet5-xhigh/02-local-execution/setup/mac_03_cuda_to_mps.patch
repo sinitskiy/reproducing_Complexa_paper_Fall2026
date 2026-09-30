@@ -1,0 +1,23 @@
+diff --git a/src/proteinfoundation/generate.py b/src/proteinfoundation/generate.py
+index 9e8e2c3..ac33fe0 100644
+--- a/src/proteinfoundation/generate.py
++++ b/src/proteinfoundation/generate.py
+@@ -49,7 +49,8 @@ def setup(
+     """
+     logger.info(" ".join(sys.argv))
+ 
+-    assert torch.cuda.is_available(), "CUDA not available"  # Needed for ESMfold and designability
++    # PATCHED for local-execution feasibility test (macOS/MPS, no CUDA device exists on this host):
++    # assert torch.cuda.is_available(), "CUDA not available"  # Needed for ESMfold and designability
+     logger.add(
+         sys.stdout,
+         format="{time:YYYY-MM-DD HH:mm:ss} | {level} | {file}:{line} | {message}",
+@@ -649,7 +650,7 @@ def main(cfg):
+ 
+     # Sample model
+     trainer = L.Trainer(
+-        accelerator="gpu",
++        accelerator="mps",  # PATCHED: was "gpu" (CUDA-only); no CUDA device exists on this host
+         devices=1,
+         logger=False,
+         enable_checkpointing=False,

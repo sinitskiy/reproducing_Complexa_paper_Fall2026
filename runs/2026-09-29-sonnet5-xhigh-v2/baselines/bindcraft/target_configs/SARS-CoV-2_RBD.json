@@ -1,0 +1,12 @@
+{
+    "design_path": "./bindcraft_runs/SARS-CoV-2_RBD/",
+    "binder_name": "SARS-CoV-2_RBD",
+    "starting_pdb": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/6m0j_cropped.pdb",
+    "chains": "E",
+    "target_hotspot_residues": "485,489,494,500,505",
+    "lengths": [
+        80,
+        120
+    ],
+    "number_of_final_designs": 100
+}

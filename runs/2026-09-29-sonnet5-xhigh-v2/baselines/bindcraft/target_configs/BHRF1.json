@@ -1,0 +1,12 @@
+{
+    "design_path": "./bindcraft_runs/BHRF1/",
+    "binder_name": "BHRF1",
+    "starting_pdb": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/2wh6_cropped.pdb",
+    "chains": "A",
+    "target_hotspot_residues": "65,74,77,82,85,93",
+    "lengths": [
+        80,
+        120
+    ],
+    "number_of_final_designs": 100
+}

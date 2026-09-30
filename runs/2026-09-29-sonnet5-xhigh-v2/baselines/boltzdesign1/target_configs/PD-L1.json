@@ -1,0 +1,17 @@
+{
+    "target_name": "PD-L1",
+    "target_type": "protein",
+    "input_type": "pdb",
+    "pdb_path": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/5o45_cropped.pdb",
+    "pdb_target_ids": "A",
+    "binder_id": "B",
+    "use_msa": true,
+    "constraint_target": "A",
+    "contact_residues": "56,115,123",
+    "length_min": 50,
+    "length_max": 120,
+    "run_boltz_design": true,
+    "run_ligandmpnn": false,
+    "run_alphafold": false,
+    "run_rosetta": false
+}

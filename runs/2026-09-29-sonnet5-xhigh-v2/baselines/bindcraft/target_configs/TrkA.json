@@ -1,0 +1,12 @@
+{
+    "design_path": "./bindcraft_runs/TrkA/",
+    "binder_name": "TrkA",
+    "starting_pdb": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/1www_cropped.pdb",
+    "chains": "X",
+    "target_hotspot_residues": "294,296,333",
+    "lengths": [
+        50,
+        120
+    ],
+    "number_of_final_designs": 100
+}

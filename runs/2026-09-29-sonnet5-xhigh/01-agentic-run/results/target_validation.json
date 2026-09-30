@@ -1,0 +1,207 @@
+{
+  "n_targets": 19,
+  "n_fail": 0,
+  "results": [
+    {
+      "name": "BBF-14",
+      "checks": [
+        "chain 'A': 185 residues, range 1-371",
+        "range 1-112 on chain A: 112/112 residues present (100.0%), 0 missing"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "Betv1",
+      "checks": [
+        "chain 'A': 160 residues, range 1-160",
+        "range 1-159 on chain A: 159/159 residues present (100.0%), 0 missing",
+        "hotspot A24: present; CA-neighbor-count@10A = 18 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "CbAgo (PAZ)",
+      "checks": [
+        "chain 'A': 751 residues, range 1-902",
+        "range 180-276 on chain A: 97/97 residues present (100.0%), 0 missing",
+        "hotspot A268: present; CA-neighbor-count@10A = 20 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "CD45",
+      "checks": [
+        "chain 'A': 1306 residues, range 1-1306",
+        "residue_range: UNRESOLVED (recorded in spec, not guessed) - SKIPPED"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "Claudin1",
+      "checks": [
+        "chain 'A': 211 residues, range 1-211",
+        "range 1-188 on chain A: 188/188 residues present (100.0%), 0 missing",
+        "hotspot A31: present; CA-neighbor-count@10A = 22 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A46: present; CA-neighbor-count@10A = 22 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A55: present; CA-neighbor-count@10A = 17 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A152: present; CA-neighbor-count@10A = 8 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "CrSAS6",
+      "checks": [
+        "chain 'A': 728 residues, range 1-728",
+        "range 1-145 on chain A: 145/145 residues present (100.0%), 0 missing"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "Derf21",
+      "checks": [
+        "chain 'A': 136 residues, range 1-136",
+        "range 1-118 on chain A: 118/118 residues present (100.0%), 0 missing",
+        "hotspot A10: present; CA-neighbor-count@10A = 9 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "Derf7",
+      "checks": [
+        "chain 'A': 213 residues, range 1-213",
+        "range 1-196 on chain A: 196/196 residues present (100.0%), 0 missing",
+        "hotspot A115: present; CA-neighbor-count@10A = 19 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "HER2-AAV",
+      "checks": [
+        "chain 'C': 631 residues, range 1-1048",
+        "range 23-268 on chain C: 237/246 residues present (96.3%), 9 missing e.g. [102, 103, 104, 105, 106]",
+        "hotspot C165: present; CA-neighbor-count@10A = 14 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot C170: present; CA-neighbor-count@10A = 13 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "IFNAR2",
+      "checks": [
+        "chain 'A': 165 residues, range 1-165",
+        "range 1-103 on chain A: 103/103 residues present (100.0%), 0 missing",
+        "hotspot A45: present; CA-neighbor-count@10A = 10 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A73: present; CA-neighbor-count@10A = 16 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A75: present; CA-neighbor-count@10A = 16 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A77: present; CA-neighbor-count@10A = 15 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A89: present; CA-neighbor-count@10A = 16 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A91: present; CA-neighbor-count@10A = 19 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "PD-1",
+      "checks": [
+        "chain 'A': 288 residues, range 1-288",
+        "range 1-115 on chain A: 115/115 residues present (100.0%), 0 missing",
+        "hotspot A33: present; CA-neighbor-count@10A = 13 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A95: present; CA-neighbor-count@10A = 18 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A97: present; CA-neighbor-count@10A = 23 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A102: present; CA-neighbor-count@10A = 7 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "SpCas9",
+      "checks": [
+        "chain 'A': 1368 residues, range 1-1368",
+        "range 96-174 on chain A: 79/79 residues present (100.0%), 0 missing",
+        "range 306-446 on chain A: 141/141 residues present (100.0%), 0 missing",
+        "hotspot A360: present; CA-neighbor-count@10A = 20 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "BHRF1",
+      "checks": [
+        "chain 'A': 267 residues, range 2-2099",
+        "range 2-158 on chain A: 157/157 residues present (100.0%), 0 missing",
+        "hotspot A65: present; CA-neighbor-count@10A = 20 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A74: present; CA-neighbor-count@10A = 9 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A77: present; CA-neighbor-count@10A = 10 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A82: present; CA-neighbor-count@10A = 18 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A85: present; CA-neighbor-count@10A = 11 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A93: present; CA-neighbor-count@10A = 8 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "IL7RA",
+      "checks": [
+        "chain 'B': 204 residues, range 17-928",
+        "range 17-209 on chain B: 193/193 residues present (100.0%), 0 missing",
+        "hotspot B58: present; CA-neighbor-count@10A = 13 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot B80: present; CA-neighbor-count@10A = 15 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot B139: present; CA-neighbor-count@10A = 14 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "PD-L1",
+      "checks": [
+        "chain 'A': 438 residues, range 17-609",
+        "range 17-132 on chain A: 116/116 residues present (100.0%), 0 missing",
+        "hotspot A56: present; CA-neighbor-count@10A = 20 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A115: present; CA-neighbor-count@10A = 19 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot A123: present; CA-neighbor-count@10A = 18 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "SARS-CoV-2 RBD",
+      "checks": [
+        "chain 'E': 204 residues, range 333-709",
+        "range 333-526 on chain E: 194/194 residues present (100.0%), 0 missing",
+        "hotspot E485: present; CA-neighbor-count@10A = 13 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot E489: present; CA-neighbor-count@10A = 19 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot E494: present; CA-neighbor-count@10A = 14 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot E500: present; CA-neighbor-count@10A = 13 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot E505: present; CA-neighbor-count@10A = 19 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "TrkA",
+      "checks": [
+        "chain 'X': 181 residues, range 1-382",
+        "range 282-382 on chain X: 101/101 residues present (100.0%), 0 missing",
+        "hotspot X294: present; CA-neighbor-count@10A = 15 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot X296: present; CA-neighbor-count@10A = 8 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot X333: present; CA-neighbor-count@10A = 9 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "VEGFA",
+      "checks": [
+        "chain 'V': 125 residues, range 14-140",
+        "chain 'W': 128 residues, range 14-143",
+        "range 14-107 on chain V: 94/94 residues present (100.0%), 0 missing",
+        "hotspot W81: present; CA-neighbor-count@10A = 17 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot W83: present; CA-neighbor-count@10A = 16 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot W91: present; CA-neighbor-count@10A = 13 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "Insulin",
+      "checks": [
+        "chain 'E': 803 residues, range 1-1020",
+        "range 6-155 on chain E: 150/150 residues present (100.0%), 0 missing",
+        "hotspot E64: present; CA-neighbor-count@10A = 18 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot E88: present; CA-neighbor-count@10A = 18 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)",
+        "hotspot E96: present; CA-neighbor-count@10A = 21 (crude burial proxy, not real SASA - low count ~<8 suggests surface-exposed, high count ~>20 suggests core-buried; monomer-only, ignores the real binding partner)"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

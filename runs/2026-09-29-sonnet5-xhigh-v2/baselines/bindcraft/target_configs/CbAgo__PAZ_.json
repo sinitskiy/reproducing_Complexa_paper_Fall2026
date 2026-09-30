@@ -1,0 +1,12 @@
+{
+    "design_path": "./bindcraft_runs/CbAgo__PAZ_/",
+    "binder_name": "CbAgo__PAZ_",
+    "starting_pdb": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/CbAgo_cropped_PAZ.pdb",
+    "chains": "A",
+    "target_hotspot_residues": "268",
+    "lengths": [
+        70,
+        160
+    ],
+    "number_of_final_designs": 100
+}

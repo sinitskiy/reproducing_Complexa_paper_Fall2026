@@ -1,0 +1,17 @@
+{
+    "target_name": "HER2-AAV",
+    "target_type": "protein",
+    "input_type": "pdb",
+    "pdb_path": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/HER2_cropped.pdb",
+    "pdb_target_ids": "C",
+    "binder_id": "A",
+    "use_msa": true,
+    "constraint_target": "C",
+    "contact_residues": "165,170",
+    "length_min": 60,
+    "length_max": 100,
+    "run_boltz_design": true,
+    "run_ligandmpnn": false,
+    "run_alphafold": false,
+    "run_rosetta": false
+}

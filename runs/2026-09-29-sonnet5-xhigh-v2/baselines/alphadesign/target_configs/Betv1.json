@@ -1,0 +1,15 @@
+{
+    "target_name": "Betv1",
+    "pdb": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/BetV1.pdb",
+    "binder_size": 128,
+    "binder_length_range_source": [
+        70,
+        185
+    ],
+    "target_index": "24",
+    "off_target_index": "none",
+    "flexible": false,
+    "design_max_iter": 200,
+    "total_iter": 10000,
+    "out_path": "./alphadesign_runs/Betv1/"
+}

@@ -1,0 +1,17 @@
+{
+    "target_name": "VEGFA",
+    "target_type": "protein",
+    "input_type": "pdb",
+    "pdb_path": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/1bj1_cropped.pdb",
+    "pdb_target_ids": "V,W",
+    "binder_id": "A",
+    "use_msa": true,
+    "constraint_target": "W",
+    "contact_residues": "81,83,91",
+    "length_min": 50,
+    "length_max": 140,
+    "run_boltz_design": true,
+    "run_ligandmpnn": false,
+    "run_alphafold": false,
+    "run_rosetta": false
+}

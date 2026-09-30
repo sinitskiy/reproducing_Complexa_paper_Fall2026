@@ -1,0 +1,153 @@
+target_dict_cfg:
+  BBF-14:
+    source: capstone_pipeline
+    target_filename: BBF-14
+    target_path: ./assets/target_data/pipeline_targets/BBF-14.pdb
+    target_input: A1-112
+    hotspot_residues: []
+    binder_length: [70, 250]
+    pdb_id: 9hag
+  Betv1:
+    source: capstone_pipeline
+    target_filename: BetV1
+    target_path: ./assets/target_data/pipeline_targets/BetV1.pdb
+    target_input: A1-159
+    hotspot_residues: [A24]
+    binder_length: [70, 185]
+    pdb_id: null
+  CbAgo__PAZ_:
+    source: capstone_pipeline
+    target_filename: CbAgo_cropped_PAZ
+    target_path: ./assets/target_data/pipeline_targets/CbAgo_cropped_PAZ.pdb
+    target_input: A180-276
+    hotspot_residues: [A268]
+    binder_length: [70, 160]
+    pdb_id: null
+  CD45:
+    source: capstone_pipeline
+    target_filename: CD45
+    target_path: ./assets/target_data/pipeline_targets/CD45.pdb
+    target_input: A1-88
+    hotspot_residues: []
+    binder_length: [80, 200]
+    pdb_id: null
+  Claudin1:
+    source: capstone_pipeline
+    target_filename: CLDN1
+    target_path: ./assets/target_data/pipeline_targets/CLDN1.pdb
+    target_input: A1-188
+    hotspot_residues: [A31, A46, A55, A152]
+    binder_length: [80, 175]
+    pdb_id: null
+  CrSAS6:
+    source: capstone_pipeline
+    target_filename: Sas6
+    target_path: ./assets/target_data/pipeline_targets/Sas6.pdb
+    target_input: A1-145
+    hotspot_residues: []
+    binder_length: [90, 200]
+    pdb_id: null
+  Derf21:
+    source: capstone_pipeline
+    target_filename: DerF21
+    target_path: ./assets/target_data/pipeline_targets/DerF21.pdb
+    target_input: A1-118
+    hotspot_residues: [A10]
+    binder_length: [70, 185]
+    pdb_id: null
+  Derf7:
+    source: capstone_pipeline
+    target_filename: DerF7
+    target_path: ./assets/target_data/pipeline_targets/DerF7.pdb
+    target_input: A1-196
+    hotspot_residues: [A115]
+    binder_length: [70, 185]
+    pdb_id: null
+  HER2-AAV:
+    source: capstone_pipeline
+    target_filename: HER2_cropped
+    target_path: ./assets/target_data/pipeline_targets/HER2_cropped.pdb
+    target_input: C23-101,C111-268
+    hotspot_residues: [C165, C170]
+    binder_length: [60, 100]
+    pdb_id: 1n8z
+  IFNAR2:
+    source: capstone_pipeline
+    target_filename: IFNAR2
+    target_path: ./assets/target_data/pipeline_targets/IFNAR2.pdb
+    target_input: A1-103
+    hotspot_residues: [A45, A73, A75, A77, A89, A91]
+    binder_length: [60, 175]
+    pdb_id: 2lag
+  PD-1:
+    source: capstone_pipeline
+    target_filename: PD1
+    target_path: ./assets/target_data/pipeline_targets/PD1.pdb
+    target_input: A1-115
+    hotspot_residues: [A33, A95, A97, A102]
+    binder_length: [80, 150]
+    pdb_id: null
+  SpCas9:
+    source: capstone_pipeline
+    target_filename: sCas9_cropped
+    target_path: ./assets/target_data/pipeline_targets/sCas9_cropped.pdb
+    target_input: A96-174,A306-446
+    hotspot_residues: [A360]
+    binder_length: [70, 150]
+    pdb_id: null
+  BHRF1:
+    source: capstone_pipeline
+    target_filename: 2wh6_cropped
+    target_path: ./assets/target_data/pipeline_targets/2wh6_cropped.pdb
+    target_input: A2-158
+    hotspot_residues: [A65, A74, A77, A82, A85, A93]
+    binder_length: [80, 120]
+    pdb_id: 2wh6
+  IL7RA:
+    source: capstone_pipeline
+    target_filename: 3di3_cropped
+    target_path: ./assets/target_data/pipeline_targets/3di3_cropped.pdb
+    target_input: B17-209
+    hotspot_residues: [B58, B80, B139]
+    binder_length: [50, 120]
+    pdb_id: 3di3
+  PD-L1:
+    source: capstone_pipeline
+    target_filename: 5o45_cropped
+    target_path: ./assets/target_data/pipeline_targets/5o45_cropped.pdb
+    target_input: A17-132
+    hotspot_residues: [A56, A115, A123]
+    binder_length: [50, 120]
+    pdb_id: 5o45
+  SARS-CoV-2_RBD:
+    source: capstone_pipeline
+    target_filename: 6m0j_cropped
+    target_path: ./assets/target_data/pipeline_targets/6m0j_cropped.pdb
+    target_input: E333-526
+    hotspot_residues: [E485, E489, E494, E500, E505]
+    binder_length: [80, 120]
+    pdb_id: 6m0j
+  TrkA:
+    source: capstone_pipeline
+    target_filename: 1www_cropped
+    target_path: ./assets/target_data/pipeline_targets/1www_cropped.pdb
+    target_input: X282-382
+    hotspot_residues: [X294, X296, X333]
+    binder_length: [50, 120]
+    pdb_id: 1www
+  VEGFA:
+    source: capstone_pipeline
+    target_filename: 1bj1_cropped
+    target_path: ./assets/target_data/pipeline_targets/1bj1_cropped.pdb
+    target_input: V14-107,W14-107
+    hotspot_residues: [W81, W83, W91]
+    binder_length: [50, 140]
+    pdb_id: 1bj1
+  Insulin:
+    source: capstone_pipeline
+    target_filename: 4zxb_cropped
+    target_path: ./assets/target_data/pipeline_targets/4zxb_cropped.pdb
+    target_input: E6-155
+    hotspot_residues: [E64, E88, E96]
+    binder_length: [40, 120]
+    pdb_id: 4zxb

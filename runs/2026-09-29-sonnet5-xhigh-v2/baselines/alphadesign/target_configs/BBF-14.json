@@ -1,0 +1,15 @@
+{
+    "target_name": "BBF-14",
+    "pdb": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/BBF-14.pdb",
+    "binder_size": 160,
+    "binder_length_range_source": [
+        70,
+        250
+    ],
+    "target_index": "none",
+    "off_target_index": "none",
+    "flexible": false,
+    "design_max_iter": 200,
+    "total_iter": 10000,
+    "out_path": "./alphadesign_runs/BBF-14/"
+}

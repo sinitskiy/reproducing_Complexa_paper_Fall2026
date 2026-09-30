@@ -1,0 +1,15 @@
+{
+    "target_name": "CrSAS6",
+    "pdb": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/Sas6.pdb",
+    "binder_size": 145,
+    "binder_length_range_source": [
+        90,
+        200
+    ],
+    "target_index": "none",
+    "off_target_index": "none",
+    "flexible": false,
+    "design_max_iter": 200,
+    "total_iter": 10000,
+    "out_path": "./alphadesign_runs/CrSAS6/"
+}

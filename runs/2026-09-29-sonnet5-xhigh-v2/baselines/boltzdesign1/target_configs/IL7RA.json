@@ -1,0 +1,17 @@
+{
+    "target_name": "IL7RA",
+    "target_type": "protein",
+    "input_type": "pdb",
+    "pdb_path": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/3di3_cropped.pdb",
+    "pdb_target_ids": "B",
+    "binder_id": "A",
+    "use_msa": true,
+    "constraint_target": "B",
+    "contact_residues": "58,80,139",
+    "length_min": 50,
+    "length_max": 120,
+    "run_boltz_design": true,
+    "run_ligandmpnn": false,
+    "run_alphafold": false,
+    "run_rosetta": false
+}

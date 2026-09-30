@@ -1,0 +1,17 @@
+{
+    "target_name": "BBF-14",
+    "target_type": "protein",
+    "input_type": "pdb",
+    "pdb_path": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/BBF-14.pdb",
+    "pdb_target_ids": "A",
+    "binder_id": "B",
+    "use_msa": true,
+    "constraint_target": "",
+    "contact_residues": "",
+    "length_min": 70,
+    "length_max": 250,
+    "run_boltz_design": true,
+    "run_ligandmpnn": false,
+    "run_alphafold": false,
+    "run_rosetta": false
+}

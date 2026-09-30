@@ -1,0 +1,39 @@
+# Category 4: Tree search (MCTS with UCB explore/exploit).
+# Overlay on configs/pipeline/binder/binder_generate.yaml (Proteina-Complexa @ 33b76585).
+# Invoke per-target with:
+#   complexa design configs/search_binder_local_pipeline.yaml \
+#     ++generation.task_name=<TARGET_NAME> \
+#     ++run_name=tree_search__<TARGET_NAME> \
+#     --config-path <this dir> --config-name tree_search
+#
+# See ../HYPERPARAMETERS.md for why n_simulations=32 and the UCB constants are left at defaults.
+
+search:
+  algorithm: mcts
+  reward_threshold: null
+  step_checkpoints: [0, 100, 200, 300, 400]
+  mcts:
+    n_simulations: 32
+    exploration_prob: 0.1
+    exploration_constant: 1.414  # sqrt(2), classic UCB1 constant; not tuned, see HYPERPARAMETERS.md
+    keep_lookahead_samples: true
+  max_batch_size: 16
+
+refinement:
+  algorithm: null
+
+reward_model:
+  _target_: "proteinfoundation.rewards.base_reward.CompositeRewardModel"
+  reward_models:
+    af2folding:
+      _target_: "proteinfoundation.rewards.alphafold2_reward.AF2RewardModel"
+      protocol: "binder"
+      use_multimer: True
+      af_params_dir: ${oc.env:AF2_DIR}
+      num_recycles: 3
+      use_initial_guess: True
+      use_initial_atom_pos: False
+      reward_weights:
+        i_pae: -1.0
+      seed: 0
+      device_id: null

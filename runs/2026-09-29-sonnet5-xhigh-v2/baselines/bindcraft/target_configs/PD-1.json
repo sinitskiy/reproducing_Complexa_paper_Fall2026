@@ -1,0 +1,12 @@
+{
+    "design_path": "./bindcraft_runs/PD-1/",
+    "binder_name": "PD-1",
+    "starting_pdb": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/PD1.pdb",
+    "chains": "A",
+    "target_hotspot_residues": "33,95,97,102",
+    "lengths": [
+        80,
+        150
+    ],
+    "number_of_final_designs": 100
+}

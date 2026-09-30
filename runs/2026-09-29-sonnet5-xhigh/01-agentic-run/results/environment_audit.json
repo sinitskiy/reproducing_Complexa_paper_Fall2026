@@ -1,0 +1,12 @@
+{
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "python_version": "3.9.6 (default, Dec  2 2025, 07:27:58) \n[Clang 17.0.0 (clang-1700.6.3.2)]",
+  "nvidia_smi_present": false,
+  "nvidia_smi_output": "not found on PATH",
+  "gpu_info_macos": "Graphics/Displays:\n\n    Apple M4 Pro:\n\n      Chipset Model: Apple M4 Pro\n      Type: GPU\n      Bus: Built-In\n      Total Number of Cores: 16\n      Vendor: Apple (0x106b)\n      Metal Support: Metal 4\n      Displays:\n        Color LCD:\n          Display Type: Built-in Liquid Retina XDR Display\n          Resolution: 3024 x 1964 Retina\n          Main Display: Yes\n          Mirror: Off\n          Online: Yes\n          Automatically Adjust Brightness: Yes\n          Connection Type: Internal",
+  "internet_reachable_huggingface_co": "200",
+  "torch_installed": false,
+  "jax_installed": false,
+  "conclusion": "No CUDA device on this machine (Apple Silicon, Metal GPU only). A sibling session (runs/2026-09-28-opus5 in the parent capstone repo, not this scratchpad) separately measured that even this pipeline's pure-generation stage - before any AF2/JAX-dependent reward or evaluation - is CUDA-only with no CPU fallback (an unconditional `import jax` in the model repo's search module). That measurement was made on a different physical machine (Windows + WSL2 + RTX 4060) and is cited, not reproduced, here."
+}

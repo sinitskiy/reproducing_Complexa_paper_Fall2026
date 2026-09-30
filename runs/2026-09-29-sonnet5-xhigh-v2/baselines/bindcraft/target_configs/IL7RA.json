@@ -1,0 +1,12 @@
+{
+    "design_path": "./bindcraft_runs/IL7RA/",
+    "binder_name": "IL7RA",
+    "starting_pdb": "/Users/toniyaduraj/re do capstone/targets/structures/proteina_complexa_bundled/3di3_cropped.pdb",
+    "chains": "B",
+    "target_hotspot_residues": "58,80,139",
+    "lengths": [
+        50,
+        120
+    ],
+    "number_of_final_designs": 100
+}
