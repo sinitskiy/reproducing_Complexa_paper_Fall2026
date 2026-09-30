@@ -1,0 +1,201 @@
+# 19 targets as specified in AGENTS.md, with task_names resolved from
+# /root/complexa/configs/targets/targets_dict.yaml (commit 33b7658).
+#
+# DISCREPANCY — CD45:
+#   AGENTS.md: hotspots null (states "A1 is a table-formatting placeholder, not a real hotspot")
+#   Repo targets_dict.yaml: all CD45 entries (05–11) have non-empty hotspot lists (A1–A4).
+#   None has an empty hotspot list. Using 05_CD45 (hotspot ["A1"]) as the closest match,
+#   but this needs an explicit decision: either add a custom CD45 entry with hotspot_residues: []
+#   to the repo config, or accept 05_CD45 and note the deviation in the run log.
+#
+# IL7RA: three variants exist (31_IL7RA, 31_IL7RA_FIX, 31_IL7RA_REPACK). Using 31_IL7RA
+#   (unmodified crop). If the repacked version produces better results in pilot, switch.
+#
+# PD-L1: repo has two PD-L1 families. 02_PDL1/03_PDL1_AAV are bindcraft variants with
+#   different hotspots (A37,A39,A49,A98). 32_PDL1_ALPHA matches AGENTS.md (PDB 5O45,
+#   chain A17-132, hotspots A56+A115+A123) and is used here.
+
+targets:
+  - name: BBF-14
+    task_name: 13_BBF14
+    structure_source: pdb
+    pdb_id: 9HAG
+    chain: A
+    residues: "1-112"
+    hotspots: []
+    binder_length: [70, 250]
+    benchmark: BindCraft
+
+  - name: Betv1
+    task_name: 23_BetV1
+    structure_source: af2
+    chain: A
+    residues: "1-159"
+    hotspots: [A24]
+    binder_length: [70, 185]
+    benchmark: BindCraft
+
+  - name: CbAgo_PAZ
+    task_name: 26_CbAgo
+    structure_source: af2
+    chain: A
+    residues: "180-276"
+    hotspots: [A268]
+    binder_length: [70, 160]
+    benchmark: BindCraft
+
+  - name: CD45
+    task_name: 05_CD45
+    structure_source: af2
+    chain: A
+    residues: "1-88"     # repo target_input: A1-88 (d1 domain)
+    hotspots: [A1]       # repo's native value; AGENTS.md calls A1 a formatting placeholder and
+                         # specifies no hotspot, but the repo offers no hotspot-free CD45 entry.
+                         # DOCUMENTED DEVIATION: using 05_CD45 with hotspot ["A1"] as the closest
+                         # available match. Logged in run notes; no repo config patching.
+    binder_length: [80, 200]
+    benchmark: BindCraft
+
+  - name: Claudin1
+    task_name: 12_Claudin1
+    structure_source: af2
+    chain: A
+    residues: "1-188"
+    hotspots: [A31, A46, A55, A152]
+    binder_length: [80, 175]
+    benchmark: BindCraft
+
+  - name: CrSAS6
+    task_name: 14_CrSAS6
+    structure_source: af2
+    chain: A
+    residues: "1-145"
+    hotspots: []
+    binder_length: [90, 200]
+    benchmark: BindCraft
+
+  - name: Derf21
+    task_name: 18_DerF21
+    structure_source: af2
+    chain: A
+    residues: "1-118"
+    hotspots: [A10]
+    binder_length: [70, 185]
+    benchmark: BindCraft
+
+  - name: Derf7
+    task_name: 15_DerF7
+    structure_source: af2
+    chain: A
+    residues: "1-196"
+    hotspots: [A115]
+    binder_length: [70, 185]
+    benchmark: BindCraft
+
+  - name: HER2-AAV
+    task_name: 28_HER2_AAV
+    structure_source: pdb
+    pdb_id: 1N8Z
+    chain: C
+    residues: "23-101,111-268"  # repo splits at C23-101,C111-268 (gap at 102-110)
+    hotspots: [C165, C170]
+    binder_length: [60, 100]
+    benchmark: BindCraft
+
+  - name: IFNAR2
+    task_name: 04_IFNAR2
+    structure_source: pdb
+    pdb_id: 2LAG
+    chain: A
+    residues: "1-103"
+    hotspots: [A45, A73, A75, A77, A89, A91]
+    binder_length: [60, 175]
+    benchmark: BindCraft
+
+  - name: PD-1
+    task_name: 01_PD1
+    structure_source: af2
+    chain: A
+    residues: "1-115"
+    hotspots: [A33, A95, A97, A102]
+    binder_length: [80, 150]
+    benchmark: BindCraft
+
+  - name: SpCas9
+    task_name: 24_SpCas9
+    structure_source: af2
+    chain: A
+    residues: "96-174,306-446"
+    hotspots: [A360]
+    binder_length: [70, 150]
+    benchmark: BindCraft
+
+  - name: BHRF1
+    task_name: 29_BHRF1
+    structure_source: pdb
+    pdb_id: 2WH6
+    chain: A
+    residues: "2-158"
+    hotspots: [A65, A74, A77, A82, A85, A93]
+    binder_length: [80, 120]
+    benchmark: AlphaProteo
+
+  - name: IL7RA
+    task_name: 31_IL7RA    # also 31_IL7RA_FIX and 31_IL7RA_REPACK; using base crop
+    structure_source: pdb
+    pdb_id: 3DI3
+    chain: B
+    residues: "17-209"
+    hotspots: [B58, B80, B139]
+    binder_length: [50, 120]
+    benchmark: AlphaProteo
+
+  - name: PD-L1
+    task_name: 32_PDL1_ALPHA   # NOT 02_PDL1 (different hotspots); matches AGENTS.md PDB 5O45
+    structure_source: pdb
+    pdb_id: 5O45
+    chain: A
+    residues: "17-132"
+    hotspots: [A56, A115, A123]
+    binder_length: [50, 120]
+    benchmark: AlphaProteo
+
+  - name: SARS-CoV-2_RBD
+    task_name: 30_SC2RBD
+    structure_source: pdb
+    pdb_id: 6M0J
+    chain: E
+    residues: "333-526"
+    hotspots: [E485, E489, E494, E500, E505]
+    binder_length: [80, 120]
+    benchmark: AlphaProteo
+
+  - name: TrkA
+    task_name: 33_TrkA
+    structure_source: pdb
+    pdb_id: 1WWW
+    chain: X
+    residues: "282-382"
+    hotspots: [X294, X296, X333]
+    binder_length: [50, 120]
+    benchmark: AlphaProteo
+
+  - name: VEGFA
+    task_name: 36_VEGFA
+    structure_source: pdb
+    pdb_id: 1BJ1
+    chain: "VW"
+    residues: "V14-107,W14-107"
+    hotspots: [W81, W83, W91]
+    binder_length: [50, 140]
+    benchmark: AlphaProteo
+
+  - name: Insulin
+    task_name: 34_Insulin
+    structure_source: pdb
+    pdb_id: 4ZXB
+    chain: E
+    residues: "6-155"
+    hotspots: [E64, E88, E96]
+    binder_length: [40, 120]
+    benchmark: AlphaProteo
