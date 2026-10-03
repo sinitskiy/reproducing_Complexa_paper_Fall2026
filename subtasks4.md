@@ -36,7 +36,7 @@ Execute the AGENTS.md prompt on real GPU hardware for a chosen subset of targets
 
 ## A4. Produce Fig. 7 / Fig. 8 analogue images (depends on A3)
 
-**Claimed by:** (unclaimed)
+**Claimed by:** Kinshuk Singh
 
 **Deadline:** Wed Oct 7, 12pm
 
