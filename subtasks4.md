@@ -46,7 +46,7 @@ Generate the two deliverable plots (unique successes vs. GPU-hours) from A3's re
 
 ## A5. Analysis_of_AI_results.md — new file (depends on A3, A4)
 
-**Claimed by:** (unclaimed)
+**Claimed by:** Jiahe Cao
 
 **Deadline:** Wed Oct 7, 6pm
 
