@@ -1,84 +1,71 @@
-# Subtasks, Week 4 (Reproducing Complexa, Didi et al. ICLR 2026)
+# Subtasks, Week 3 (Reproducing Complexa, Didi et al. ICLR 2026)
 
-Draft for discussion — ownership to be finalized by the professor Sat 11pm.
+Numbering and ownership as posted by the professor. HPC access is granted for the
+whole class, agentic runs don't require it as a precondition.
 
 ---
 
-## A1. Resolve AGENTS.md vs. EVALUATION_PROTOCOL.md conflict (CRITICAL, blocks A2)
+## A1. (URGENT) Manual for agentic AI runs in Claude Code Desktop
+**Claimed by:** Poornima Tagaram
 
+A video or detailed doc manual of a successful agentic AI run in Claude Code Desktop
+for last week's prompt, detailed enough for any student (even bio) to reproduce
+themselves.
+
+---
+
+## A2. Final version of the input to AI (AGENTS.md)
 **Claimed by:** Srushti Patil
 
-**Deadline:** Sat Oct 3, 11pm
-
-Confirm which success-criteria/evaluation pipeline governs the actual GPU runs. Flagged last week; must be settled before any run starts.
-
----
-
-## A2. Secure and verify GPU access (CRITICAL, blocks A3)
-
-**Claimed by:** (unclaimed)
-
-**Deadline:** Sun Oct 4, 6pm
-
-Confirm working GPU access (HPC/cloud) sufficient for a subset of targets at up to ~1/3 of the max GPU-hours on the Fig 7/8 axes.
+Single canonical `.md` file instructing the AI to reproduce Sec. 4.2 paragraph 1,
+without naming the reference paper. One version only, in `AGENTS.md` on GitHub.
 
 ---
 
-## A3. Run agentic AI on GPU (CRITICAL, depends on A1, A2)
+## A3. Agentic AI runs
+**Claimed by:** Vishak Shashikumar, Venkat Neelraj Nitta, Vaibhav Yadav, Kinshuk Singh
 
-**Claimed by:** (unclaimed)
-
-**Deadline:** Tue Oct 6, 6pm
-
-Execute the AGENTS.md prompt on real GPU hardware for a chosen subset of targets. Must be structured to scale to the full 19 targets / full budget later. Share all intermediate scripts/logs/outputs, not just final results.
-
----
-
-## A4. Produce Fig. 7 / Fig. 8 analogue images (depends on A3)
-
-**Claimed by:** (unclaimed)
-
-**Deadline:** Wed Oct 7, 12pm
-
-Generate the two deliverable plots (unique successes vs. GPU-hours) from A3's real run data.
+Several independent runs with the A2 prompt, varying settings (base model, effort
+level, modifications of AGENTS.md, etc.). Log any infra issues on Teams and spend a
+reasonable amount of time fixing them. Share all intermediate scripts/outputs, not
+just final results.
 
 ---
 
-## A5. Analysis_of_AI_results.md — new file (depends on A3, A4)
+## A4. Analysis of AI results
+**Claimed by: Kinshuk Singh, Jiahe Cao**
 
-**Claimed by:** (unclaimed)
-
-**Deadline:** Wed Oct 7, 6pm
-
-New scoring table (same -/H/+ format as week 3) plus a discussion 5x shorter than last week's. Last week's file preserved as `Analysis_of_AI_results_week3.md`.
-
----
-
-## A6. Updated run manual with GPU instructions (depends on A2, A3)
-
-**Claimed by:** (unclaimed)
-
-**Deadline:** Wed Oct 7, 6pm
-
-Update `Claude_Code_Desktop_Manual.docx` (or a new `.md`), with screenshots, documenting the actual GPU run process so other groups (incl. bio students) can reproduce it.
+Table on GitHub (`Analysis_of_AI_results.md`): rows = key questions from last week,
+columns = each A3 run, cells = `-` (not attempted) / `H` (hallucinated) / `+`
+(real, file-backed). Depends on A3 producing runs to grade.
 
 ---
 
-## B1. Biological plausibility spot-check of results (depends on A4, A5)
+## B1 / B2. Bio-focused subtasks
+**Claimed by:** *(unclaimed, titles not yet set by professor)*
 
-**Claimed by:** (unclaimed)
+Proposed, pending confirmation:
+- **B1**, biological sanity-check of `AGENTS.md`: find errors or insufficient info in `AGENTS.md`.
+- **B2**, biological sanity-check of AI results: flag AI answers that are well-formed but
+  biologically implausible.
 
-**Deadline:** Wed Oct 7, 8pm
+Both feed A4's grading and depend on A3 producing at least one run.
 
-Sanity-check which targets succeeded/failed for biological plausibility; feed into A5's discussion.
+---
+
+## Forward-looking (non-blocking, not an official item)
+Orchestration planning (LangGraph / Claude Agent SDK / custom harness) for future
+sprints, only worth doing once A4's grading shows whether post-hoc file-checking is
+enough or not. 
 
 ---
 
 ## Dependency summary
 
 ```
-A1 --> A3 --> A4 --> A5
-A2 -----^      |      ^
-               +----> A6
-A3,A4 -------------> B1
+A1 (manual)               [independent]
+
+A2 --> A3 --> A4
+        |      ^
+        +----> B1, B2 (feed A4)
 ```
