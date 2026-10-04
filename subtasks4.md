@@ -26,7 +26,7 @@ Confirm working GPU access (HPC/cloud) sufficient for a subset of targets at up 
 
 ## A3. Run agentic AI on GPU (CRITICAL, depends on A1, A2)
 
-**Claimed by:** (unclaimed)
+**Claimed by:** Vishak Shashikumar
 
 **Deadline:** Tue Oct 6, 6pm
 
