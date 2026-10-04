@@ -45,7 +45,7 @@ Source: `AGENTIC_RUN_ANATOMY.md` has the week-3 evidence per rule. Lift it, don'
 What makes a run finish at all: preflight checks, environment attestation, resumable jobs,
 GPU-hour ledger. Turn these off and the run simply dies — that is week 3, six times over.
 
-**Claimed by:**
+**Claimed by:** Ritwik Mohan
 
 ### 2.2 Trust guardrails — the arm that carries information
 
@@ -53,7 +53,7 @@ What makes the numbers believable: a `source` field on any constant not measured
 directory isolation, status claims citing a command and exit code. Without them a run still
 completes, but can produce correct-looking values with invented provenance.
 
-**Claimed by:**
+**Claimed by:** 
 
 ### 2.3 GPU connection steps, from #1
 
