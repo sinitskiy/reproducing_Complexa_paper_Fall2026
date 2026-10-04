@@ -21,16 +21,30 @@ actual GPU runs. Gates §2 — guardrails can't be finalised while the criteria 
 
 Design connector scripts so the agent can reach a GPU from any of three backends. Explorer is
 primary; the other two are fallbacks if Explorer is down or won't give us the GPU we need.
+Two possible pathways: (a) run agentic AI in one step all the way from the beginning to the end (conceptually better, but more risky and may not work for our resources); 
+(b) run in three steps: agentic AI to prepare input files for GPU-heavy computations; manually submit computations on GPUs; run agentic AI to process the results of these computations on GPUs (more complicated, but higher probability of success).
 
-### 1.1 HPC connector (Explorer) + documentation
+### 1.1 One-step pathway on HPC connector (Explorer) + documentation
 
 **Claimed by:** Venkat Neelraj Nitta
 
-### 1.2 RunPod connector + documentation — fallback
+### 1.2 One-step pathway on RunPod connector + documentation — fallback
 
 **Claimed by:** Vishak Shashikumar
 
-### 1.3 AWS connector + documentation — fallback
+### 1.3 One-step pathway on AWS connector + documentation — fallback
+
+**Claimed by:**
+
+### 1.4 Three-step pathway on HPC connector (Explorer) + documentation
+
+**Claimed by:** 
+
+### 1.5 Three-step pathway on RunPod connector + documentation — fallback
+
+**Claimed by:** 
+
+### 1.6 Three-step pathway on AWS connector + documentation — fallback
 
 **Claimed by:**
 
@@ -103,11 +117,7 @@ Report at the Thursday standup.
 
 **Claimed by:** Jiahe Cao
 
-### 4.2 Comparison of week 3 and week 4 agentic runs
-
-**Claimed by:** Jiahe Cao
-
-### 4.3 Scientific evaluation of week 4 Agentic runs
+### 4.2 Scientific evaluation of week 4 Agentic runs
 
 **Claimed by: Jeziel Auguste/Kevar Griffin**
 
@@ -117,22 +127,18 @@ Report at the Thursday standup.
 
 Nothing below needs a GPU or waits on anything above.
 
-### 5. Questions for Takeda
+### 5. Project-specific Questions for Takeda
 
 **Claimed by: Everyone**
 
-### 6. Scientific evaluation of Week 3 runs results
 
-
-
-**Claimed by: Jeziel Auguste/Kevar Griffin**
-## 7. Scope decision: targets and compute budget
+## 6. Scope decision: targets and compute budget
 
 **Claimed by:** Kinshuk Singh
 **Deadline:** Sun Oct 4, 9pm ET
 
 
-### 8. Run manual for bio students
+### 7. Run manual for bio students
 
 Update `Claude_Code_Desktop_Manual.docx` (or a new `.md`) with screenshots, documenting the
 actual GPU run process so other groups can reproduce it. Named deliverable. Write alongside §1
@@ -142,4 +148,4 @@ and §3, finalise after the run.
 
 ---
 
-*Drafted by Srushti Patil and Venkat Neelraj Nitta, Oct 3*
+*Drafted by Srushti Patil and Venkat Neelraj Nitta, Oct 3; revised by AVS, Oct 3->4*
