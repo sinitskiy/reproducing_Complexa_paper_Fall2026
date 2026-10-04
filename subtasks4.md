@@ -1,84 +1,140 @@
-# Subtasks, Week 4 (Reproducing Complexa, Didi et al. ICLR 2026)
+# Week 4 Plan
 
-Draft for discussion — ownership to be finalized by the professor Sat 11pm.
+**Week 3 outcome this is built on:** six runs, zero scores. Every failure was environment,
+hardware, quota or policy — never search strategy. The plan is ordered to reach the first real
+score as early as possible.
 
 ---
 
-## A1. Resolve AGENTS.md vs. EVALUATION_PROTOCOL.md conflict (CRITICAL, blocks A2)
+## 0. Before Monday
+
+### 0.1 Resolve AGENTS.md vs EVALUATION_PROTOCOL.md conflict — Sat 11pm
+
+CRITICAL, blocks everything. Confirm which success criteria and evaluation pipeline govern the
+actual GPU runs. Gates §2 — guardrails can't be finalised while the criteria are contested.
 
 **Claimed by:** Srushti Patil
 
-**Deadline:** Sat Oct 3, 11pm
-
-Confirm which success-criteria/evaluation pipeline governs the actual GPU runs. Flagged last week; must be settled before any run starts.
-
 ---
 
-## A2. Secure and verify GPU access (CRITICAL, blocks A3)
+## 1. Compute: GPU access + documentation — Mon 4pm
 
-**Claimed by:** Thaneesh Shanand
+Design connector scripts so the agent can reach a GPU from any of three backends. Explorer is
+primary; the other two are fallbacks if Explorer is down or won't give us the GPU we need.
 
-**Deadline:** Sun Oct 4, 6pm
+### 1.1 HPC connector (Explorer) + documentation
 
-Confirm working GPU access (HPC/cloud) sufficient for a subset of targets at up to ~1/3 of the max GPU-hours on the Fig 7/8 axes.
+**Claimed by:** Venkat Neelraj Nitta
 
----
-
-## A3. Run agentic AI on GPU (CRITICAL, depends on A1, A2)
+### 1.2 RunPod connector + documentation — fallback
 
 **Claimed by:** Vishak Shashikumar
 
-**Deadline:** Tue Oct 6, 6pm
+### 1.3 AWS connector + documentation — fallback
 
-Execute the AGENTS.md prompt on real GPU hardware for a chosen subset of targets. Must be structured to scale to the full 19 targets / full budget later. Share all intermediate scripts/logs/outputs, not just final results.
-
----
-
-## A4. Produce Fig. 7 / Fig. 8 analogue images (depends on A3)
-
-**Claimed by:** Kinshuk Singh
-
-**Deadline:** Wed Oct 7, 12pm
-
-Generate the two deliverable plots (unique successes vs. GPU-hours) from A3's real run data.
+**Claimed by:**
 
 ---
 
-## A5. Analysis_of_AI_results.md — new file (depends on A3, A4)
+## 2. AGENTS.md guardrails — Mon 4pm → Mon 10pm
 
-**Claimed by:** Jiahe Cao
+Source: `AGENTIC_RUN_ANATOMY.md` has the week-3 evidence per rule. Lift it, don't redo it.
 
-**Deadline:** Wed Oct 7, 6pm
+### 2.1 Survival guardrails — stay on in both A/B arms
 
-New scoring table (same -/H/+ format as week 3) plus a discussion 5x shorter than last week's. Last week's file preserved as `Analysis_of_AI_results_week3.md`.
+What makes a run finish at all: preflight checks, environment attestation, resumable jobs,
+GPU-hour ledger. Turn these off and the run simply dies — that is week 3, six times over.
+
+**Claimed by:**
+
+### 2.2 Trust guardrails — the arm that carries information
+
+What makes the numbers believable: a `source` field on any constant not measured this session,
+directory isolation, status claims citing a command and exit code. Without them a run still
+completes, but can produce correct-looking values with invented provenance.
+
+**Claimed by:**
+
+### 2.3 GPU connection steps, from #1
+
+**Claimed by:**
+
+### 2.4 Preflight / environment checks
+
+**Claimed by:**
+
+### 2.5 Smoke_test_AGENTS.md
+
+A cut-down brief — one target, one method — used for the §3.1 dry run, so the guardrails get
+exercised before any GPU time goes into the full sweep. Same guardrails as the real brief, only
+the scope shrinks.
+
+**Claimed by:**
+
+### 2.6 Final check — errors and gaps in AGENTS.md and Smoke_test_AGENTS.md
+
+Scientific review of the brief before any run uses it. 
+
+**Claimed by: Jeziel Auguste/Kevar Griffin**
 
 ---
 
-## A6. Updated run manual with GPU instructions (depends on A2, A3)
+## 3. Agentic run + figures — Mon 10pm → Wed 4pm
 
-**Claimed by:** (unclaimed)
+Rerun with #1's access and #2's prompt. Document as in week 3.
 
-**Deadline:** Wed Oct 7, 6pm
+### 3.1 Dry run to confirm #1 and #2 are working — Tue 10am
 
-Update `Claude_Code_Desktop_Manual.docx` (or a new `.md`), with screenshots, documenting the actual GPU run process so other groups (incl. bio students) can reproduce it.
+Important: rework #1 or #2 accordingly. Only after this, #3.2.
 
----
+**Claimed by:**
 
-## B1. Biological plausibility spot-check of results (depends on A4, A5)
+### 3.2 Complete run — Wed 4pm
 
-**Claimed by:** (unclaimed)
-
-**Deadline:** Wed Oct 7, 8pm
-
-Sanity-check which targets succeeded/failed for biological plausibility; feed into A5's discussion.
+**Claimed by:**
 
 ---
 
-## Dependency summary
+## 4. Analysis — Wed 4pm → Thu 11am
 
-```
-A1 --> A3 --> A4 --> A5
-A2 -----^      |      ^
-               +----> A6
-A3,A4 -------------> B1
-```
+Report at the Thursday standup.
+
+### 4.1 Week 4 agentic runs analysis
+
+**Claimed by:**
+
+### 4.2 Comparison of week 3 and week 4 agentic runs
+
+**Claimed by:**
+
+### 4.3 Scientific evaluation of week 4 Agentic runs
+
+**Claimed by: Jeziel Auguste/Kevar Griffin**
+
+---
+
+## Parallel and unblocked
+
+Nothing below needs a GPU or waits on anything above.
+
+### 5. Questions for Takeda
+
+**Claimed by: Everyone**
+
+### 6. Scientific evaluation of Week 3 runs results
+
+
+
+**Claimed by: Jeziel Auguste/Kevar Griffin**
+
+### 7. Scope decision: targets and compute budget
+
+**Claimed by: Kinshuk**
+
+### 8. Run manual for bio students
+
+Update `Claude_Code_Desktop_Manual.docx` (or a new `.md`) with screenshots, documenting the
+actual GPU run process so other groups can reproduce it. Named deliverable. Write alongside §1
+and §3, finalise after the run.
+
+**Claimed by:**
