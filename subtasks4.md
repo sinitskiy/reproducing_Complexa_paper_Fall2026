@@ -101,11 +101,11 @@ Report at the Thursday standup.
 
 ### 4.1 Week 4 agentic runs analysis
 
-**Claimed by:**
+**Claimed by:** Jiahe Cao
 
 ### 4.2 Comparison of week 3 and week 4 agentic runs
 
-**Claimed by:**
+**Claimed by:** Jiahe Cao
 
 ### 4.3 Scientific evaluation of week 4 Agentic runs
 
