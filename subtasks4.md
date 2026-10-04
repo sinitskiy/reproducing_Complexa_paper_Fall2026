@@ -137,7 +137,7 @@ Update `Claude_Code_Desktop_Manual.docx` (or a new `.md`) with screenshots, docu
 actual GPU run process so other groups can reproduce it. Named deliverable. Write alongside §1
 and §3, finalise after the run.
 
-**Claimed by:**
+**Claimed by: Thaneesh Shanand**
 
 ---
 
