@@ -26,7 +26,7 @@ Two possible pathways: (a) run agentic AI in one step all the way from the begin
 
 ### 1.1 One-step pathway on HPC connector (Explorer) + documentation
 
-**Claimed by:** Venkat Neelraj Nitta
+**Claimed by:** Venkat Neelraj Nitta/Thaneesh Shanand
 
 ### 1.2 One-step pathway on RunPod connector + documentation — fallback
 
@@ -38,7 +38,7 @@ Two possible pathways: (a) run agentic AI in one step all the way from the begin
 
 ### 1.4 Three-step pathway on HPC connector (Explorer) + documentation
 
-**Claimed by:** 
+**Claimed by:Venkat Neelraj Nitta/Thaneesh Shanand** 
 
 ### 1.5 Three-step pathway on RunPod connector + documentation — fallback
 
@@ -46,7 +46,7 @@ Two possible pathways: (a) run agentic AI in one step all the way from the begin
 
 ### 1.6 Three-step pathway on AWS connector + documentation — fallback
 
-**Claimed by:**
+**Claimed by:Poornima Tagaram**
 
 ---
 
