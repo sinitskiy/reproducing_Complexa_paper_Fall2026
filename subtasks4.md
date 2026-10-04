@@ -42,7 +42,7 @@ Two possible pathways: (a) run agentic AI in one step all the way from the begin
 
 ### 1.5 Three-step pathway on RunPod connector + documentation — fallback
 
-**Claimed by:** 
+**Claimed by: KINSHUK SINGH** 
 
 ### 1.6 Three-step pathway on AWS connector + documentation — fallback
 
