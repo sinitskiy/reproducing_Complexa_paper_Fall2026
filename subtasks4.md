@@ -128,8 +128,9 @@ Nothing below needs a GPU or waits on anything above.
 **Claimed by: Jeziel Auguste/Kevar Griffin**
 ## 7. Scope decision: targets and compute budget
 
-**Claimed by: Kinshuk singh**
-**Deadline: Sun Oct 4, 9pm ET**
+**Claimed by:** Kinshuk Singh
+**Deadline:** Sun Oct 4, 9pm ET
+
 
 ### 8. Run manual for bio students
 
