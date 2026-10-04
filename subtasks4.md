@@ -16,7 +16,7 @@ Confirm which success-criteria/evaluation pipeline governs the actual GPU runs. 
 
 ## A2. Secure and verify GPU access (CRITICAL, blocks A3)
 
-**Claimed by:** (unclaimed)
+**Claimed by:** Thaneesh Shanand
 
 **Deadline:** Sun Oct 4, 6pm
 
