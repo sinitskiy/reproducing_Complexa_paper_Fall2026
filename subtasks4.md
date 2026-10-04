@@ -141,4 +141,4 @@ and §3, finalise after the run.
 
 ---
 
-*Drafted by Venkat Neelraj Nitta, Oct 3*
+*Drafted by Srushti Patil and Venkat Neelraj Nitta, Oct 3*
