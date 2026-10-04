@@ -138,3 +138,7 @@ actual GPU run process so other groups can reproduce it. Named deliverable. Writ
 and §3, finalise after the run.
 
 **Claimed by:**
+
+---
+
+*Drafted by Venkat Neelraj Nitta, Oct 3*
