@@ -126,10 +126,9 @@ Nothing below needs a GPU or waits on anything above.
 
 
 **Claimed by: Jeziel Auguste/Kevar Griffin**
+## 7. Scope decision: targets and compute budget
 
-### 7. Scope decision: targets and compute budget
-
-**Claimed by: Kinshuk**
+**Claimed by: Kinshuk singh**
 
 ### 8. Run manual for bio students
 
