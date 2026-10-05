@@ -67,7 +67,7 @@ What makes the numbers believable: a `source` field on any constant not measured
 directory isolation, status claims citing a command and exit code. Without them a run still
 completes, but can produce correct-looking values with invented provenance.
 
-**Claimed by:** 
+**Claimed by:** Jiahe Cao
 
 ### 2.3 GPU connection steps, from #1
 
@@ -83,7 +83,7 @@ A cut-down brief — one target, one method — used for the §3.1 dry run, so t
 exercised before any GPU time goes into the full sweep. Same guardrails as the real brief, only
 the scope shrinks.
 
-**Claimed by:**
+**Claimed by:** Jiahe Cao
 
 ### 2.6 Final check — errors and gaps in AGENTS.md and Smoke_test_AGENTS.md
 
