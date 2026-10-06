@@ -1,0 +1,3 @@
+[submodule "agenticAI_with_GPUs"]
+	path = agenticAI_with_GPUs
+	url = https://github.com/sinitskiy/agenticAI_with_GPUs.git
