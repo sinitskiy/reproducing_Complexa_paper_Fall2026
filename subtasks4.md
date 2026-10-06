@@ -75,7 +75,7 @@ completes, but can produce correct-looking values with invented provenance.
 
 ### 2.4 Preflight / environment checks
 
-**Claimed by:**
+**Claimed by:** Vaibhav Yadav
 
 ### 2.5 Smoke_test_AGENTS.md
 
