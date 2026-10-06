@@ -3,7 +3,7 @@
 Jiahe Cao, 2026-10-05. Deliverable for `subtasks4.md` §2.5, due **Mon 10pm**. Used by §3.1
 (dry run, Tue 10am) before any GPU time goes into the full sweep.
 
-**Not the same thing as `compute/SMOKE_TEST_PROMPT.md`.** That one tests the plumbing — can the
+**Not the same thing as `agenticAI_with_GPUs/compute/SMOKE_TEST_PROMPT.md`.** That one tests the plumbing — can the
 agent reach a GPU, submit, poll, recover artifacts — with no project code and no model. This one
 tests the *brief*: whether an agent given the real scientific task, at the smallest scope that
 still exercises every stage, produces something scorable and follows the guardrails. Run the

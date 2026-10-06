@@ -205,7 +205,7 @@ Stated now so it can be checked on Thursday rather than rationalised afterwards:
   — it is about reporting, not about what is measured — so it survives either outcome unchanged.
   The §2.5 pilot does not; see `Smoke_test_AGENTS.md`.
 - **Overlaps §2.4.** R0's hardware fields are deliberately absent here because preflight owns them,
-  and `compute/preflight_login.sh` and `compute/probe_gpu.sbatch` already implement the survey. If
+  and `agenticAI_with_GPUs/compute/preflight_login.sh` and `agenticAI_with_GPUs/compute/probe_gpu.sbatch` already implement the survey. If
   §2.4 does not produce an attestation file, R0 should absorb it rather than leave the gap.
 - **Open, for the group:** R2 permits reading outside the workspace with a log entry. The strict
   version forbids it. I chose permit-and-log because week 3 showed a sandbox attempted and leaked
