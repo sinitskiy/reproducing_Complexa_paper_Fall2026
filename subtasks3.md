@@ -23,7 +23,7 @@ without naming the reference paper. One version only, in `AGENTS.md` on GitHub.
 ---
 
 ## A3. Agentic AI runs
-**Claimed by:** Vishak Shashikumar, Venkat Neelraj Nitta, Vaibhav Yadav, Kinshuk Singh, Ritwik Mohan
+**Claimed by:** Vishak Shashikumar, Venkat Neelraj Nitta, Vaibhav Yadav, Kinshuk Singh, Ritwik Mohan, Fnu Anukool
 
 Several independent runs with the A2 prompt, varying settings (base model, effort
 level, modifications of AGENTS.md, etc.). Log any infra issues on Teams and spend a
