@@ -71,7 +71,7 @@ completes, but can produce correct-looking values with invented provenance.
 
 ### 2.3 GPU connection steps, from #1
 
-**Claimed by:**
+**Claimed by:** Venkat Neelraj Nitta
 
 ### 2.4 Preflight / environment checks
 
@@ -101,7 +101,7 @@ Rerun with #1's access and #2's prompt. Document as in week 3.
 
 Important: rework #1 or #2 accordingly. Only after this, #3.2.
 
-**Claimed by:**
+**Claimed by:**Venkat Neelraj Nitta
 
 ### 3.2 Complete run — Wed 4pm
 
