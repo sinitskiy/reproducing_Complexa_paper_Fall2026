@@ -1,0 +1,28 @@
+{
+  "arm": "B",
+  "model": "claude-opus-5",
+  "effort": "not specified by operator; harness default for this session",
+  "harness": "claude-code-subagent (Claude Code VSCode extension, Opus 5)",
+  "workspace_root": "C:/Users/subha/Desktop/Workspace/NEU/agentic_run/runs/2026-10-07-opus5",
+  "workspace_root_windows": "C:\\Users\\subha\\Desktop\\Workspace\\NEU\\agentic_run\\runs\\2026-10-07-opus5",
+  "started_utc": "2026-10-07T08:33:17Z",
+  "agents_md_sha256": "d94b171b5f530fe2278c3d3e4defe2c025432c263408aeeab851654addd70696",
+  "agents_md_sha256_provenance": {
+    "operator_issued": "d94b171b5f530fe2278c3d3e4defe2c025432c263408aeeab851654addd70696",
+    "reproduced_by_me": "d94b171b5f530fe2278c3d3e4defe2c025432c263408aeeab851654addd70696",
+    "match": true,
+    "byte_range_hashed": "COMPLETE_RUN_BRIEF.md, from and including the '---' line at offset 2469 through EOF, 34171 bytes, LF-only"
+  },
+  "scope_this_cycle": {
+    "targets": [
+      "TrkA (easy)",
+      "IFNAR2 (medium)",
+      "VEGFA (hard)"
+    ],
+    "search_categories": 5,
+    "baselines": "deferred, not run",
+    "gpu_hour_ceiling": 30
+  },
+  "manifest_repaired_utc": "2026-10-07T17:50:00Z",
+  "manifest_repair_note": "First version was invalid JSON: unescaped Windows backslashes in workspace_root produced 'Invalid \\escape'. Rewritten via json.dump and verified to parse. The run's identity fields are unchanged."
+}
