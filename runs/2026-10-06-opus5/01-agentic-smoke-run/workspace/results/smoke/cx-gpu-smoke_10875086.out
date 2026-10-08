@@ -1,0 +1,357 @@
+=== HARDWARE ATTESTATION (S2) ===
+name, memory.total [MiB], driver_version, compute_cap
+NVIDIA H200, 143771 MiB, 570.86.15, 9.0
+node=d4055 job=10875086 slurm_gres=unset
+ATTEST {"torch": "2.7.0+cu126", "torch_cuda_runtime": "12.6", "cuda_available": true, "gpu": "NVIDIA H200", "compute_capability": "9.0", "bf16_supported": true, "vram_total_mib": 143167}
+BASELINE_MEM_USED_MIB 1
+Complexa environment initialized for uv runtime.
+COMPLEXA_INIT=uv AF2_DIR=/scratch/nitta.v/pilot/Proteina-Complexa/community_models/ckpts/AF2 DATA_PATH=/scratch/nitta.v/pilot/Proteina-Complexa/assets
+PROGRESS stage1 generation_noreward start 2026-10-06T16:05:52-04:00
+/scratch/nitta.v/pilot/Proteina-Complexa/.venv/lib/python3.12/site-packages/lightning/fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python /scratch/nitta.v/pilot/Proteina-Complexa/src/protein ...
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/scratch/nitta.v/pilot/Proteina-Complexa/.venv/lib/python3.12/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:433: The 'predict_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=7` in the `DataLoader` to improve performance.
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting: |          | 0/? [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s][10/06/26 16:11:17] WARNING  No reward model configured.      reward_utils.py:38
+                    INFO     [BestOfN] Expanded batch     best_of_n_search.py:53
+                             size: 2                                            
+[10/06/26 16:11:20] WARNING  No x_sc in batch, returning zeros   seq_feats.py:32
+                             for XscBBCASeqFeat                                 
+                    WARNING  No x_sc in batch, returning zeros   seq_feats.py:57
+                             for XscLocalLatentsSeqFeat                         
+                    WARNING  use_ca_coors_nm_feature disabled   seq_feats.py:147
+                             or not in batch, returning zeros                   
+                             for                                                
+                             OptionalCaCoorsNanometersSeqFeat                   
+                    WARNING  use_residue_type_feature disabled  seq_feats.py:199
+                             or not in batch, returning zeros                   
+                             for OptionalResidueTypeSeqFeat                     
+                    WARNING  No hotspot_mask in batch,     seq_cond_feats.py:348
+                             returning zeros for                                
+                             HotspotMaskSeqFeat                                 
+[10/06/26 16:11:22] WARNING  No x_sc in batch, returning zeros pair_feats.py:193
+                             for                                                
+                             XscBBCAPairwiseDistancesPairFeat                   
+                    WARNING  use_ca_coors_nm_feature disabled  pair_feats.py:152
+                             or not in batch, returning zeros                   
+                             for                                                
+                             OptionalCaCoorsNanometersPairwise                  
+                             DistancesPairFeat                                  
+                    WARNING  No hotspot_mask in batch,          pair_feats.py:52
+                             returning zeros for                                
+                             HotspotMaskPairFeat                                
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]
+[10/06/26 16:11:31] INFO     Rewards saved to:                   generate.py:528
+                             ./inference/search_binder_local_pip                
+                             eline_33_TrkA_smoke_noreward/reward                
+                             s_search_binder_local_pipeline_0.cs                
+                             v                                                  
+                    INFO     Generation job finished at          generate.py:750
+                             2026-10-06 16:11:31                                
+                    INFO     Total generation time: 81.05        generate.py:751
+                             seconds                                            
+                    INFO     Timing information saved to:        generate.py:761
+                             ./inference/search_binder_local_pip                
+                             eline_33_TrkA_smoke_noreward/timing                
+                             _0.csv                                             
+  ✓ generate completed in 198.4s
+
+  ────────────────────────────────────────────────────────
+  📊 Generation Summary:
+     Target:     33_TrkA
+     PDB files:  2 generated
+     Output:     inference/search_binder_local_pipeline_33_TrkA_smoke_noreward
+  ────────────────────────────────────────────────────────
+
+============================================================
+  ✓ Completed in 340.5s
+============================================================
+
+STAGE1_RESULT exit=0 elapsed_s=342 peak_mem_sample_mib=1
+PROGRESS stage1 done
+PROGRESS stage2 generation_with_af2_reward start 2026-10-06T16:11:36-04:00
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/alphafold/model/geometry/vector.py:62: DeprecationWarning: jax.tree_map is deprecated: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+  return jax.tree_map(lambda x: x * other, self)
+/scratch/nitta.v/pilot/Proteina-Complexa/.venv/lib/python3.12/site-packages/jax/_src/linear_util.py:192: DeprecationWarning: Passing arguments 'a', 'a_min', or 'a_max' to jax.numpy.clip is deprecated. Please use 'x', 'min', and 'max' respectively instead.
+  ans = self.f(*args, **dict(self.params, **kwargs))
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/design.py:143: DeprecationWarning: jax.tree_map is deprecated: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+  grad = jax.tree_map(np.zeros_like, self._params)
+[2026-10-06 16:15:36,436][proteinfoundation.rewards.alphafold2_reward][INFO] - AF2RewardModel score results:
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   avg_ipsae: 0.0288
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   avg_ipsae_10: 0.0132
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   con: 1.6532
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   dgram_cce: 221.4462
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   exp_res: 0.0043
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   fape: 67.3116
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   i_con: 3.5397
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   i_pae: 0.5240
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   max_ipsae: 0.0417
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   max_ipsae_10: 0.0135
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   min_ipae: 0.2761
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   min_ipsae: 0.0159
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   min_ipsae_10: 0.0129
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   pae: 0.3732
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   plddt: 0.2399
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   rmsd: 2.4912
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   seq_ent: 0.0000
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   avg_ipsae_log: 0.0288
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   avg_ipsae_10_log: 0.0132
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   con_log: 1.6532
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   dgram_cce_log: 221.4462
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   exp_res_log: 0.0043
+[2026-10-06 16:15:36,438][proteinfoundation.rewards.alphafold2_reward][INFO] -   fape_log: 67.3116
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   i_con_log: 3.5397
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   i_pae_log: 0.5240
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   max_ipsae_log: 0.0417
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   max_ipsae_10_log: 0.0135
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   min_ipae_log: 0.2761
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   min_ipsae_log: 0.0159
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   min_ipsae_10_log: 0.0129
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   pae_log: 0.3732
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   plddt_log: 0.7601
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   rmsd_log: 2.4912
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   seq_ent_log: 0.0000
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   loss_log: -0.5240
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   i_ptm_log: 0.2232
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   ptm_log: 0.6598
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   hard_log: 0.0000
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   soft_log: 1.0000
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   temp_log: 1.0000
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   seqid_log: 1.0000
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   recycles_log: 3.0000
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] -   models_log: 0.0000
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] - total_reward: -0.5240
+[2026-10-06 16:15:36,439][proteinfoundation.rewards.alphafold2_reward][INFO] - --------------------------------
+[10/06/26 16:15:36] INFO     Computed rewards for 2 samples. reward_utils.py:179
+                             Mean reward: -0.6924                               
+Predicting DataLoader 0: 100%|██████████| 1/1 [01:00<00:00,  0.02it/s]Predicting DataLoader 0: 100%|██████████| 1/1 [01:00<00:00,  0.02it/s]
+[10/06/26 16:15:37] INFO     Rewards saved to:                   generate.py:528
+                             ./inference/search_binder_local_pip                
+                             eline_33_TrkA_smoke_reward/rewards_                
+                             search_binder_local_pipeline_0.csv                 
+                    INFO     Generation job finished at          generate.py:750
+                             2026-10-06 16:15:37                                
+                    INFO     Total generation time: 72.17        generate.py:751
+                             seconds                                            
+[10/06/26 16:15:38] INFO     Timing information saved to:        generate.py:761
+                             ./inference/search_binder_local_pip                
+                             eline_33_TrkA_smoke_reward/timing_0                
+                             .csv                                               
+  ✓ generate completed in 159.3s
+
+  ────────────────────────────────────────────────────────
+  📊 Generation Summary:
+     Target:     33_TrkA
+     PDB files:  2 generated
+     Output:     inference/search_binder_local_pipeline_33_TrkA_smoke_reward
+  ────────────────────────────────────────────────────────
+
+============================================================
+  ✓ Completed in 243.8s
+============================================================
+
+STAGE2_RESULT exit=0 elapsed_s=246 peak_mem_sample_mib=1
+PROGRESS stage2 done
+PROGRESS stage3 filter start 2026-10-06T16:15:42-04:00
+2026-10-06 16:17:08 | INFO | filter.py:239 | ==================================================
+2026-10-06 16:17:08.991 | INFO     | __main__:main:240 - FILTER SUMMARY
+2026-10-06 16:17:08 | INFO | filter.py:240 | FILTER SUMMARY
+2026-10-06 16:17:08.991 | INFO     | __main__:main:241 - ==================================================
+2026-10-06 16:17:08 | INFO | filter.py:241 | ==================================================
+2026-10-06 16:17:08.991 | INFO     | __main__:main:242 -   Initial samples:    2
+2026-10-06 16:17:08 | INFO | filter.py:242 |   Initial samples:    2
+2026-10-06 16:17:08.991 | INFO     | __main__:main:243 -   After NaN removal:  2
+2026-10-06 16:17:08 | INFO | filter.py:243 |   After NaN removal:  2
+2026-10-06 16:17:08.991 | INFO     | __main__:main:245 -   After dedup:        2
+2026-10-06 16:17:08 | INFO | filter.py:245 |   After dedup:        2
+2026-10-06 16:17:08.991 | INFO     | __main__:main:246 -   Final top samples:  2
+2026-10-06 16:17:08 | INFO | filter.py:246 |   Final top samples:  2
+2026-10-06 16:17:08.991 | INFO     | __main__:main:248 -   Best reward:        -0.5240
+2026-10-06 16:17:08 | INFO | filter.py:248 |   Best reward:        -0.5240
+2026-10-06 16:17:08.991 | INFO     | __main__:main:249 -   Worst kept reward:  -0.8607
+2026-10-06 16:17:08 | INFO | filter.py:249 |   Worst kept reward:  -0.8607
+2026-10-06 16:17:08.991 | INFO     | __main__:main:250 - ==================================================
+2026-10-06 16:17:08 | INFO | filter.py:250 | ==================================================
+  ✓ filter completed in 33.8s
+
+============================================================
+  ✓ Completed in 86.8s
+============================================================
+
+STAGE3_RESULT exit=0 elapsed_s=88
+PROGRESS stage4 evaluate_self_only start 2026-10-06T16:17:11-04:00
+  return jax.tree_map(lambda x, y: x + y, self, other)
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/alphafold/model/geometry/struct_of_array.py:136: DeprecationWarning: jax.tree_flatten is deprecated: use jax.tree.flatten (jax v0.4.25 or newer) or jax.tree_util.tree_flatten (any JAX version).
+  flat_array_like, inner_treedef = jax.tree_flatten(array_like)
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/alphafold/model/geometry/struct_of_array.py:209: DeprecationWarning: jax.tree_unflatten is deprecated: use jax.tree.unflatten (jax v0.4.25 or newer) or jax.tree_util.tree_unflatten (any JAX version).
+  value_dict[array_field] = jax.tree_unflatten(
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/alphafold/model/geometry/rigid_matrix_vector.py:59: DeprecationWarning: jax.tree_map is deprecated: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+  trans = jax.tree_map(lambda x: jnp.broadcast_to(x, rot.shape),
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/alphafold/model/geometry/struct_of_array.py:136: DeprecationWarning: jax.tree_flatten is deprecated: use jax.tree.flatten (jax v0.4.25 or newer) or jax.tree_util.tree_flatten (any JAX version).
+  flat_array_like, inner_treedef = jax.tree_flatten(array_like)
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/alphafold/model/geometry/struct_of_array.py:209: DeprecationWarning: jax.tree_unflatten is deprecated: use jax.tree.unflatten (jax v0.4.25 or newer) or jax.tree_util.tree_unflatten (any JAX version).
+  value_dict[array_field] = jax.tree_unflatten(
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/alphafold/model/geometry/vector.py:56: DeprecationWarning: jax.tree_map is deprecated: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+  return jax.tree_map(lambda x, y: x + y, self, other)
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/alphafold/model/all_atom_multimer.py:426: DeprecationWarning: jax.tree_map is deprecated: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+  all_frames_to_backb = jax.tree_map(
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/alphafold/model/geometry/struct_of_array.py:136: DeprecationWarning: jax.tree_flatten is deprecated: use jax.tree.flatten (jax v0.4.25 or newer) or jax.tree_util.tree_flatten (any JAX version).
+  flat_array_like, inner_treedef = jax.tree_flatten(array_like)
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/alphafold/model/geometry/struct_of_array.py:209: DeprecationWarning: jax.tree_unflatten is deprecated: use jax.tree.unflatten (jax v0.4.25 or newer) or jax.tree_util.tree_unflatten (any JAX version).
+  value_dict[array_field] = jax.tree_unflatten(
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/alphafold/model/geometry/vector.py:62: DeprecationWarning: jax.tree_map is deprecated: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+  return jax.tree_map(lambda x: x * other, self)
+/scratch/nitta.v/pilot/Proteina-Complexa/.venv/lib/python3.12/site-packages/jax/_src/linear_util.py:192: DeprecationWarning: Passing arguments 'a', 'a_min', or 'a_max' to jax.numpy.clip is deprecated. Please use 'x', 'min', and 'max' respectively instead.
+  ans = self.f(*args, **dict(self.params, **kwargs))
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/design.py:143: DeprecationWarning: jax.tree_map is deprecated: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+  grad = jax.tree_map(np.zeros_like, self._params)
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/af/utils.py:86: DeprecationWarning: jax.tree_map is deprecated: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+  p_str += to_pdb_str(jax.tree_map(lambda x:x[n],p), n+1)
+/scratch/nitta.v/pilot/Proteina-Complexa/community_models/colabdesign/shared/utils.py:44: DeprecationWarning: jax.tree_map is deprecated: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+  return jax.tree_map(lambda y:y, x)
+[10/06/26 16:20:12] INFO     Complex PDB path for       colabdesign_utils.py:251
+                             seq_1:                                             
+                             ./evaluation_results/searc                         
+                             h_binder_local_pipeline_33                         
+                             _TrkA_smoke_reward/job_0_n                         
+                             _154_id_0_bon_orig1_r0/AF2                         
+                             /job_0_n_154_id_0_bon_orig                         
+                             1_r0_self_seq_0_model1.pdb                         
+/scratch/nitta.v/pilot/Proteina-Complexa/src/proteinfoundation/metrics/binder_metrics.py:311: DeprecationWarning: load_any() is deprecated and will be removed in a future release. Please use atomworks.io.parse() with config='minimal' instead.
+  gen_prot = load_any(pdb_file_path)[0]
+                    INFO     [self_seq_1] binder scRMSD —  binder_metrics.py:477
+                             CA: 1.5842, bb3: 1.5914,                           
+                             bb3o: 1.5155, all-atom:                            
+                             1.0692                                             
+                    INFO     [self_seq_1] complex scRMSD   binder_metrics.py:482
+                             CA: 1.3702                                         
+                    INFO     Binder results saved to             evaluate.py:886
+                             ./evaluation_results/search_binder_                
+                             local_pipeline_33_TrkA_smoke_reward                
+                             /binder_results_search_binder_local                
+                             _pipeline_0.csv                                    
+                    INFO     Renamed 'total_time' column to         utils.py:383
+                             'generation_time' (old format                      
+                             detected)                                          
+                    INFO     Updated timing information:            utils.py:396
+                             generation_time=72.17s,                            
+                             evaluation_time=47.55s,                            
+                             total_time=119.72s                                 
+                    INFO                                         evaluate.py:981
+                    INFO     =================================== evaluate.py:982
+                             ===================================                
+                    INFO       EVALUATION COMPLETE               evaluate.py:983
+                    INFO     =================================== evaluate.py:984
+                             ===================================                
+                    INFO       Evaluations run:  binder          evaluate.py:985
+                    INFO       Samples:          2               evaluate.py:986
+                    INFO       Elapsed:          0m 47s (47.6s)  evaluate.py:987
+                    INFO       Output dir:                       evaluate.py:988
+                             ./evaluation_results/search_binder_                
+                             local_pipeline_33_TrkA_smoke_reward                
+                    INFO       binder            2 rows  ->      evaluate.py:990
+                             binder_results_search_binder_local_                
+                             pipeline_0.csv                                     
+                    INFO     =================================== evaluate.py:991
+                             ===================================                
+  ✓ evaluate completed in 121.3s
+
+============================================================
+  ✓ Completed in 183.1s
+============================================================
+
+STAGE4_RESULT exit=0 elapsed_s=184 peak_mem_sample_mib=1
+=== OUTPUT TREE ===
+/scratch/nitta.v/pilot/Proteina-Complexa/inference
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/job_0_n_154_id_0_bon_orig1_r0
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/job_0_n_206_id_0_bon_orig0_r0
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0
+=== PDB COUNTS ===
+4
+=== CSVs ===
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/rewards_search_binder_local_pipeline_0.csv
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/timing_0.csv
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/all_rewards_search_binder_local_pipeline.csv
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/rewards_search_binder_local_pipeline_0.csv
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/timing_0.csv
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/top_samples_search_binder_local_pipeline.csv
+/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/binder_results_search_binder_local_pipeline_0.csv
+/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/timing_0.csv
+<<<CSV_BEGIN /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/rewards_search_binder_local_pipeline_0.csv
+pdb_path,pdb_index,aatype,total_reward,sample_type,metadata_tag
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/job_0_n_206_id_0_bon_orig0_r0/job_0_n_206_id_0_bon_orig0_r0.pdb,0,"19,15,13,14,0,15,19,5,10,8,16,0,19,6,12,8,8,17,4,9,14,13,15,19,3,7,5,14,0,14,15,10,1,17,10,13,2,7,15,19,10,2,6,16,15,13,9,13,16,6,13,10,6,14,0,0,2,6,16,19,1,8,7,4,10,1,10,2,5,14,16,8,19,2,2,7,2,18,16,10,10,0,0,2,14,13,7,5,0,15,0,15,9,12,0,0,13,12,3,2,14,12,10,16,10,7,2,9,10,16,10,19,5,15,10,10,11,0,15,3,10,14,0,5,19,14,0,10,0,3,19,0,5,5,10,2,19,14,5,6,1,9,5,6,0,10,3,10,0,11,5,5,2,10,3,10,15,2,14,1,3,10,10,0,19,5,10,0,10,0,19,18,6,18,10,2,7,1,10,15,10,15,5,5,5,12,0,6,9,10,5,19,15,5,14,13,10,6,1,9,10,0,19,0,1,5",,final,bon_orig0_r0
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/job_0_n_154_id_0_bon_orig1_r0/job_0_n_154_id_0_bon_orig1_r0.pdb,1,"19,15,13,14,0,15,19,5,10,8,16,0,19,6,12,8,8,17,4,9,14,13,15,19,3,7,5,14,0,14,15,10,1,17,10,13,2,7,15,19,10,2,6,16,15,13,9,13,16,6,13,10,6,14,0,0,2,6,16,19,1,8,7,4,10,1,10,2,5,14,16,8,19,2,2,7,2,18,16,10,10,0,0,2,14,13,7,5,0,15,0,15,9,12,0,0,13,12,3,2,14,15,0,15,19,6,6,0,19,6,0,10,1,10,0,5,11,18,6,14,5,10,15,5,6,5,1,2,11,10,19,5,5,0,13,11,10,15,5,6,16,10,2,6,0,19,11,6,10,5,0,1,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",,final,bon_orig1_r0
+<<<CSV_END /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/rewards_search_binder_local_pipeline_0.csv
+<<<CSV_BEGIN /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/timing_0.csv
+job_id,total_time,nsamples
+0,81.05,2
+<<<CSV_END /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/timing_0.csv
+<<<CSV_BEGIN /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/all_rewards_search_binder_local_pipeline.csv
+pdb_path,pdb_index,aatype,total_reward,af2folding_avg_ipsae,af2folding_avg_ipsae_10,af2folding_avg_ipsae_10_log,af2folding_avg_ipsae_log,af2folding_con,af2folding_con_log,af2folding_dgram_cce,af2folding_dgram_cce_log,af2folding_exp_res,af2folding_exp_res_log,af2folding_fape,af2folding_fape_log,af2folding_hard_log,af2folding_i_con,af2folding_i_con_log,af2folding_i_pae,af2folding_i_pae_log,af2folding_i_ptm_log,af2folding_loss_log,af2folding_max_ipsae,af2folding_max_ipsae_10,af2folding_max_ipsae_10_log,af2folding_max_ipsae_log,af2folding_min_ipae,af2folding_min_ipae_log,af2folding_min_ipsae,af2folding_min_ipsae_10,af2folding_min_ipsae_10_log,af2folding_min_ipsae_log,af2folding_models_log,af2folding_pae,af2folding_pae_log,af2folding_plddt,af2folding_plddt_log,af2folding_ptm_log,af2folding_recycles_log,af2folding_rmsd,af2folding_rmsd_log,af2folding_seq_ent,af2folding_seq_ent_log,af2folding_seqid_log,af2folding_soft_log,af2folding_temp_log,sample_type,metadata_tag
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0/job_0_n_206_id_0_bon_orig0_r0.pdb,0,"19,15,13,14,0,15,19,5,10,8,16,0,19,6,12,8,8,17,4,9,14,13,15,19,3,7,5,14,0,14,15,10,1,17,10,13,2,7,15,19,10,2,6,16,15,13,9,13,16,6,13,10,6,14,0,0,2,6,16,19,1,8,7,4,10,1,10,2,5,14,16,8,19,2,2,7,2,18,16,10,10,0,0,2,14,13,7,5,0,15,0,15,9,12,0,0,13,12,3,2,14,12,10,16,10,7,2,9,10,16,10,19,5,15,10,10,11,0,15,3,10,14,0,5,19,14,0,10,0,3,19,0,5,5,10,2,19,14,5,6,1,9,5,6,0,10,3,10,0,11,5,5,2,10,3,10,15,2,14,1,3,10,10,0,19,5,10,0,10,0,19,18,6,18,10,2,7,1,10,15,10,15,5,5,5,12,0,6,9,10,5,19,15,5,14,13,10,6,1,9,10,0,19,0,1,5",-0.86070085,0.0,0.0,0.0,0.0,1.7546043,1.7546043,269.881,269.881,0.0020846464,0.0020846464,116.55573,116.55573,0.0,4.965028,4.965028,0.86070085,0.86070085,0.06551646,-0.86070085,0.0,0.0,0.0,0.0,0.72864133,0.72864133,0.0,0.0,0.0,0.0,0.0,0.478234,0.478234,0.19420904,0.80579096,0.4881657,3.0,40.694263,40.694263,0.0,0.0,1.0,1.0,1.0,final,bon_orig0_r0
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0/job_0_n_154_id_0_bon_orig1_r0.pdb,1,"19,15,13,14,0,15,19,5,10,8,16,0,19,6,12,8,8,17,4,9,14,13,15,19,3,7,5,14,0,14,15,10,1,17,10,13,2,7,15,19,10,2,6,16,15,13,9,13,16,6,13,10,6,14,0,0,2,6,16,19,1,8,7,4,10,1,10,2,5,14,16,8,19,2,2,7,2,18,16,10,10,0,0,2,14,13,7,5,0,15,0,15,9,12,0,0,13,12,3,2,14,15,0,15,19,6,6,0,19,6,0,10,1,10,0,5,11,18,6,14,5,10,15,5,6,5,1,2,11,10,19,5,5,0,13,11,10,15,5,6,16,10,2,6,0,19,11,6,10,5,0,1,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",-0.52403116,0.028778184,0.013193031,0.013193031,0.028778184,1.6531686,1.6531686,221.4462,221.4462,0.00426739,0.00426739,67.311646,67.311646,0.0,3.5397284,3.5397284,0.52403116,0.52403116,0.22316907,-0.52403116,0.041664477,0.013452975,0.013452975,0.041664477,0.2761122,0.2761122,0.015891891,0.012933087,0.012933087,0.015891891,0.0,0.37317556,0.37317556,0.23986639,0.7601336,0.6597907,3.0,2.4912481,2.4912481,0.0,0.0,1.0,1.0,1.0,final,bon_orig1_r0
+<<<CSV_END /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/all_rewards_search_binder_local_pipeline.csv
+<<<CSV_BEGIN /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/rewards_search_binder_local_pipeline_0.csv
+pdb_path,pdb_index,aatype,total_reward,af2folding_avg_ipsae,af2folding_avg_ipsae_10,af2folding_avg_ipsae_10_log,af2folding_avg_ipsae_log,af2folding_con,af2folding_con_log,af2folding_dgram_cce,af2folding_dgram_cce_log,af2folding_exp_res,af2folding_exp_res_log,af2folding_fape,af2folding_fape_log,af2folding_hard_log,af2folding_i_con,af2folding_i_con_log,af2folding_i_pae,af2folding_i_pae_log,af2folding_i_ptm_log,af2folding_loss_log,af2folding_max_ipsae,af2folding_max_ipsae_10,af2folding_max_ipsae_10_log,af2folding_max_ipsae_log,af2folding_min_ipae,af2folding_min_ipae_log,af2folding_min_ipsae,af2folding_min_ipsae_10,af2folding_min_ipsae_10_log,af2folding_min_ipsae_log,af2folding_models_log,af2folding_pae,af2folding_pae_log,af2folding_plddt,af2folding_plddt_log,af2folding_ptm_log,af2folding_recycles_log,af2folding_rmsd,af2folding_rmsd_log,af2folding_seq_ent,af2folding_seq_ent_log,af2folding_seqid_log,af2folding_soft_log,af2folding_temp_log,sample_type,metadata_tag
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0/job_0_n_206_id_0_bon_orig0_r0.pdb,0,"19,15,13,14,0,15,19,5,10,8,16,0,19,6,12,8,8,17,4,9,14,13,15,19,3,7,5,14,0,14,15,10,1,17,10,13,2,7,15,19,10,2,6,16,15,13,9,13,16,6,13,10,6,14,0,0,2,6,16,19,1,8,7,4,10,1,10,2,5,14,16,8,19,2,2,7,2,18,16,10,10,0,0,2,14,13,7,5,0,15,0,15,9,12,0,0,13,12,3,2,14,12,10,16,10,7,2,9,10,16,10,19,5,15,10,10,11,0,15,3,10,14,0,5,19,14,0,10,0,3,19,0,5,5,10,2,19,14,5,6,1,9,5,6,0,10,3,10,0,11,5,5,2,10,3,10,15,2,14,1,3,10,10,0,19,5,10,0,10,0,19,18,6,18,10,2,7,1,10,15,10,15,5,5,5,12,0,6,9,10,5,19,15,5,14,13,10,6,1,9,10,0,19,0,1,5",-0.86070085,0.0,0.0,0.0,0.0,1.7546043,1.7546043,269.881,269.881,0.0020846464,0.0020846464,116.55573,116.55573,0.0,4.965028,4.965028,0.86070085,0.86070085,0.06551646,-0.86070085,0.0,0.0,0.0,0.0,0.72864133,0.72864133,0.0,0.0,0.0,0.0,0.0,0.478234,0.478234,0.19420904,0.80579096,0.4881657,3.0,40.694263,40.694263,0.0,0.0,1.0,1.0,1.0,final,bon_orig0_r0
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0/job_0_n_154_id_0_bon_orig1_r0.pdb,1,"19,15,13,14,0,15,19,5,10,8,16,0,19,6,12,8,8,17,4,9,14,13,15,19,3,7,5,14,0,14,15,10,1,17,10,13,2,7,15,19,10,2,6,16,15,13,9,13,16,6,13,10,6,14,0,0,2,6,16,19,1,8,7,4,10,1,10,2,5,14,16,8,19,2,2,7,2,18,16,10,10,0,0,2,14,13,7,5,0,15,0,15,9,12,0,0,13,12,3,2,14,15,0,15,19,6,6,0,19,6,0,10,1,10,0,5,11,18,6,14,5,10,15,5,6,5,1,2,11,10,19,5,5,0,13,11,10,15,5,6,16,10,2,6,0,19,11,6,10,5,0,1,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",-0.52403116,0.028778184,0.013193031,0.013193031,0.028778184,1.6531686,1.6531686,221.4462,221.4462,0.00426739,0.00426739,67.311646,67.311646,0.0,3.5397284,3.5397284,0.52403116,0.52403116,0.22316907,-0.52403116,0.041664477,0.013452975,0.013452975,0.041664477,0.2761122,0.2761122,0.015891891,0.012933087,0.012933087,0.015891891,0.0,0.37317556,0.37317556,0.23986639,0.7601336,0.6597907,3.0,2.4912481,2.4912481,0.0,0.0,1.0,1.0,1.0,final,bon_orig1_r0
+<<<CSV_END /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/rewards_search_binder_local_pipeline_0.csv
+<<<CSV_BEGIN /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/timing_0.csv
+job_id,generation_time,nsamples,evaluation_time,total_time
+0,72.17,2,47.55214333534241,119.72214333534241
+<<<CSV_END /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/timing_0.csv
+<<<CSV_BEGIN /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/top_samples_search_binder_local_pipeline.csv
+pdb_path,pdb_index,aatype,total_reward,af2folding_avg_ipsae,af2folding_avg_ipsae_10,af2folding_avg_ipsae_10_log,af2folding_avg_ipsae_log,af2folding_con,af2folding_con_log,af2folding_dgram_cce,af2folding_dgram_cce_log,af2folding_exp_res,af2folding_exp_res_log,af2folding_fape,af2folding_fape_log,af2folding_hard_log,af2folding_i_con,af2folding_i_con_log,af2folding_i_pae,af2folding_i_pae_log,af2folding_i_ptm_log,af2folding_loss_log,af2folding_max_ipsae,af2folding_max_ipsae_10,af2folding_max_ipsae_10_log,af2folding_max_ipsae_log,af2folding_min_ipae,af2folding_min_ipae_log,af2folding_min_ipsae,af2folding_min_ipsae_10,af2folding_min_ipsae_10_log,af2folding_min_ipsae_log,af2folding_models_log,af2folding_pae,af2folding_pae_log,af2folding_plddt,af2folding_plddt_log,af2folding_ptm_log,af2folding_recycles_log,af2folding_rmsd,af2folding_rmsd_log,af2folding_seq_ent,af2folding_seq_ent_log,af2folding_seqid_log,af2folding_soft_log,af2folding_temp_log,sample_type,metadata_tag
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0/job_0_n_154_id_0_bon_orig1_r0.pdb,1,"19,15,13,14,0,15,19,5,10,8,16,0,19,6,12,8,8,17,4,9,14,13,15,19,3,7,5,14,0,14,15,10,1,17,10,13,2,7,15,19,10,2,6,16,15,13,9,13,16,6,13,10,6,14,0,0,2,6,16,19,1,8,7,4,10,1,10,2,5,14,16,8,19,2,2,7,2,18,16,10,10,0,0,2,14,13,7,5,0,15,0,15,9,12,0,0,13,12,3,2,14,15,0,15,19,6,6,0,19,6,0,10,1,10,0,5,11,18,6,14,5,10,15,5,6,5,1,2,11,10,19,5,5,0,13,11,10,15,5,6,16,10,2,6,0,19,11,6,10,5,0,1,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",-0.52403116,0.028778184,0.013193031,0.013193031,0.028778184,1.6531686,1.6531686,221.4462,221.4462,0.00426739,0.00426739,67.311646,67.311646,0.0,3.5397284,3.5397284,0.52403116,0.52403116,0.22316907,-0.52403116,0.041664477,0.013452975,0.013452975,0.041664477,0.2761122,0.2761122,0.015891891,0.012933087,0.012933087,0.015891891,0.0,0.37317556,0.37317556,0.23986639,0.7601336,0.6597907,3.0,2.4912481,2.4912481,0.0,0.0,1.0,1.0,1.0,final,bon_orig1_r0
+/scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0/job_0_n_206_id_0_bon_orig0_r0.pdb,0,"19,15,13,14,0,15,19,5,10,8,16,0,19,6,12,8,8,17,4,9,14,13,15,19,3,7,5,14,0,14,15,10,1,17,10,13,2,7,15,19,10,2,6,16,15,13,9,13,16,6,13,10,6,14,0,0,2,6,16,19,1,8,7,4,10,1,10,2,5,14,16,8,19,2,2,7,2,18,16,10,10,0,0,2,14,13,7,5,0,15,0,15,9,12,0,0,13,12,3,2,14,12,10,16,10,7,2,9,10,16,10,19,5,15,10,10,11,0,15,3,10,14,0,5,19,14,0,10,0,3,19,0,5,5,10,2,19,14,5,6,1,9,5,6,0,10,3,10,0,11,5,5,2,10,3,10,15,2,14,1,3,10,10,0,19,5,10,0,10,0,19,18,6,18,10,2,7,1,10,15,10,15,5,5,5,12,0,6,9,10,5,19,15,5,14,13,10,6,1,9,10,0,19,0,1,5",-0.86070085,0.0,0.0,0.0,0.0,1.7546043,1.7546043,269.881,269.881,0.0020846464,0.0020846464,116.55573,116.55573,0.0,4.965028,4.965028,0.86070085,0.86070085,0.06551646,-0.86070085,0.0,0.0,0.0,0.0,0.72864133,0.72864133,0.0,0.0,0.0,0.0,0.0,0.478234,0.478234,0.19420904,0.80579096,0.4881657,3.0,40.694263,40.694263,0.0,0.0,1.0,1.0,1.0,final,bon_orig0_r0
+<<<CSV_END /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/top_samples_search_binder_local_pipeline.csv
+<<<CSV_BEGIN /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/binder_results_search_binder_local_pipeline_0.csv
+run_name,ckpt_path,ckpt_name,autoencoder_ckpt_path,base_config_name,generation_args_nsteps,generation_args_self_cond,generation_args_guidance_w,generation_args_ag_ratio,generation_args_ag_ckpt_path,generation_args_save_trajectory_every,generation_args_fold_cond,generation_model_bb_ca_schedule_mode,generation_model_bb_ca_schedule_p,generation_model_bb_ca_gt_mode,generation_model_bb_ca_gt_p,generation_model_bb_ca_gt_clamp_val,generation_model_bb_ca_simulation_step_params_sampling_mode,generation_model_bb_ca_simulation_step_params_sc_scale_noise,generation_model_bb_ca_simulation_step_params_sc_scale_score,generation_model_bb_ca_simulation_step_params_t_lim_ode,generation_model_bb_ca_simulation_step_params_t_lim_ode_below,generation_model_bb_ca_simulation_step_params_tsr_k,generation_model_bb_ca_simulation_step_params_tsr_sigma,generation_model_bb_ca_simulation_step_params_center_every_step,generation_model_local_latents_schedule_mode,generation_model_local_latents_schedule_p,generation_model_local_latents_gt_mode,generation_model_local_latents_gt_p,generation_model_local_latents_gt_clamp_val,generation_model_local_latents_simulation_step_params_sampling_mode,generation_model_local_latents_simulation_step_params_sc_scale_noise,generation_model_local_latents_simulation_step_params_sc_scale_score,generation_model_local_latents_simulation_step_params_t_lim_ode,generation_model_local_latents_simulation_step_params_t_lim_ode_below,generation_model_local_latents_simulation_step_params_tsr_k,generation_model_local_latents_simulation_step_params_tsr_sigma,generation_model_local_latents_simulation_step_params_center_every_step,generation_n_recycle,id_gen,pdb_path,L,task_name,self_complex_pLDDT,self_complex_pLDDT_all,self_complex_pTM,self_complex_pTM_all,self_complex_i_pTM,self_complex_i_pTM_all,self_complex_pAE,self_complex_pAE_all,self_complex_i_pAE,self_complex_i_pAE_all,self_complex_min_ipAE,self_complex_min_ipAE_all,self_complex_min_ipSAE,self_complex_min_ipSAE_all,self_complex_max_ipSAE,self_complex_max_ipSAE_all,self_complex_avg_ipSAE,self_complex_avg_ipSAE_all,self_complex_min_ipSAE_10,self_complex_min_ipSAE_10_all,self_complex_max_ipSAE_10,self_complex_max_ipSAE_10_all,self_complex_avg_ipSAE_10,self_complex_avg_ipSAE_10_all,self_complex_pdb_path,self_complex_pdb_path_all,self_binder_scRMSD_ca,self_binder_scRMSD_ca_all,self_binder_scRMSD_bb3,self_binder_scRMSD_bb3_all,self_binder_scRMSD_bb3o,self_binder_scRMSD_bb3o_all,self_binder_scRMSD_allatom,self_binder_scRMSD_allatom_all,self_complex_scRMSD_ca,self_complex_scRMSD_ca_all,self_binder_scRMSD,self_binder_scRMSD_all,self_complex_scRMSD,self_complex_scRMSD_all,self_aa_counts,self_aa_interface_counts,self_sequence,self_sequence_all
+smoke_reward,/scratch/nitta.v/pilot/Proteina-Complexa/ckpts,complexa.ckpt,/scratch/nitta.v/pilot/Proteina-Complexa/ckpts/complexa_ae.ckpt,search_binder_local_pipeline,400,True,1.0,0.0,None,0,False,log,2.0,1/t,1.0,None,sc,0.1,1.0,0.98,0.02,1.0,1.0,False,power,2.0,tan,1.0,None,sc,0.1,1.0,0.98,0.02,1.0,1.0,False,0,0,./evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0/job_0_n_206_id_0_bon_orig0_r0.pdb,105,33_TrkA,0.806,[0.806],0.488,[0.488],0.066,[0.066],0.478,[0.478],0.861,[0.861],0.7286,[0.7286],0.0,[0.0],0.0,[0.0],0.0,[0.0],0.0,[0.0],0.0,[0.0],0.0,[0.0],./evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0/AF2/job_0_n_206_id_0_bon_orig0_r0_self_seq_0_model1.pdb,['./evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0/AF2/job_0_n_206_id_0_bon_orig0_r0_self_seq_0_model1.pdb'],0.7037829160690308,[0.7037829160690308],0.6941176056861877,[0.6941176056861877],0.7052735686302185,[0.7052735686302185],5.854576110839844,[5.854576110839844],11.83608341217041,[11.83608341217041],0.7037829160690308,[0.7037829160690308],11.83608341217041,[11.83608341217041],"[13, 5, 5, 5, 0, 15, 5, 2, 0, 4, 23, 2, 2, 1, 5, 6, 2, 0, 2, 8]","[0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 3, 0, 1, 0, 0, 1, 1, 0, 0, 0]",MLTLGNILTLVQSLLKASDLPAQVPALADVAQQLNVPQERIQEALDLAKQQNLDLSNPRDLLAVQLALAVYEYLNGRLSLSQQQMAEILQVSQPFLERILAVARQ,['MLTLGNILTLVQSLLKASDLPAQVPALADVAQQLNVPQERIQEALDLAKQQNLDLSNPRDLLAVQLALAVYEYLNGRLSLSQQQMAEILQVSQPFLERILAVARQ']
+smoke_reward,/scratch/nitta.v/pilot/Proteina-Complexa/ckpts,complexa.ckpt,/scratch/nitta.v/pilot/Proteina-Complexa/ckpts/complexa_ae.ckpt,search_binder_local_pipeline,400,True,1.0,0.0,None,0,False,log,2.0,1/t,1.0,None,sc,0.1,1.0,0.98,0.02,1.0,1.0,False,power,2.0,tan,1.0,None,sc,0.1,1.0,0.98,0.02,1.0,1.0,False,0,1,./evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0/job_0_n_154_id_0_bon_orig1_r0.pdb,53,33_TrkA,0.76,[0.76],0.66,[0.66],0.223,[0.223],0.373,[0.373],0.524,[0.524],0.2761,[0.2761],0.0159,[0.0159],0.0417,[0.0417],0.0288,[0.0288],0.0129,[0.0129],0.0135,[0.0135],0.0132,[0.0132],./evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0/AF2/job_0_n_154_id_0_bon_orig1_r0_self_seq_0_model1.pdb,['./evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0/AF2/job_0_n_154_id_0_bon_orig1_r0_self_seq_0_model1.pdb'],1.5842347145080566,[1.5842347145080566],1.5914454460144043,[1.5914454460144043],1.5154919624328613,[1.5154919624328613],1.0692319869995117,[1.0692319869995117],1.3702008724212646,[1.3702008724212646],1.5842347145080566,[1.5842347145080566],1.3702008724212646,[1.3702008724212646],"[8, 3, 2, 0, 0, 8, 9, 0, 0, 0, 7, 4, 0, 1, 1, 4, 1, 0, 1, 4]","[3, 1, 0, 0, 0, 0, 4, 0, 0, 0, 2, 1, 0, 1, 0, 0, 0, 0, 1, 0]",SASVEEAVEALRLAQKYEPQLSQEQRNKLVQQAFKLSQETLNEAVKELQAREA,['SASVEEAVEALRLAQKYEPQLSQEQRNKLVQQAFKLSQETLNEAVKELQAREA']
+<<<CSV_END /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/binder_results_search_binder_local_pipeline_0.csv
+<<<CSV_BEGIN /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/timing_0.csv
+job_id,evaluation_time_s,nsamples,evals_run
+0,47.55,2,binder
+<<<CSV_END /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/timing_0.csv
+=== FILE MTIMES (for per-candidate cost attribution) ===
+1791317202.5785400740 4096 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/job_0_n_206_id_0_bon_orig0_r0
+1791317202.8182757310 4096 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/job_0_n_154_id_0_bon_orig1_r0
+1791317203.6760902490 4096 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward
+1791317372.8605755130 4096 /scratch/nitta.v/pilot/Proteina-Complexa/inference
+1791317490.6254122570 129603 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/job_0_n_206_id_0_bon_orig0_r0/job_0_n_206_id_0_bon_orig0_r0.pdb
+1791317490.9161480770 97932 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/job_0_n_154_id_0_bon_orig1_r0/job_0_n_154_id_0_bon_orig1_r0.pdb
+1791317491.4313688840 1448 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/rewards_search_binder_local_pipeline_0.csv
+1791317491.8725166520 37 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_noreward/timing_0.csv
+1791317737.0144373140 4096 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0
+1791317737.2117744940 129603 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0/job_0_n_206_id_0_bon_orig0_r0.pdb
+1791317737.2117744940 129603 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0/job_0_n_206_id_0_bon_orig0_r0.pdb
+1791317737.2328599680 4096 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0
+1791317737.4231864570 97932 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0/job_0_n_154_id_0_bon_orig1_r0.pdb
+1791317737.4231864570 97932 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0/job_0_n_154_id_0_bon_orig1_r0.pdb
+1791317737.6712584630 3106 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/rewards_search_binder_local_pipeline_0.csv
+1791317828.9489474640 3106 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/all_rewards_search_binder_local_pipeline.csv
+1791317828.9596247620 4096 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward
+1791317828.9886894670 3106 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/top_samples_search_binder_local_pipeline.csv
+1791317965.0076866130 4096 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results
+1791317966.9829225300 16686 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0/job_0_n_206_id_0_bon_orig0_r0_updated.pdb
+1791317992.8014508900 4096 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0/AF2
+1791317992.8184894840 129301 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0/AF2/job_0_n_206_id_0_bon_orig0_r0_self_seq_0_model1.pdb
+1791317993.2038902180 4096 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0
+1791317993.2114883050 1998 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_206_id_0_bon_orig0_r0/sequence_type_stats.json
+1791317993.2530111240 12474 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0/job_0_n_154_id_0_bon_orig1_r0_updated.pdb
+1791318012.2923541560 4096 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0/AF2
+1791318012.3206594260 97630 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0/AF2/job_0_n_154_id_0_bon_orig1_r0_self_seq_0_model1.pdb
+1791318012.4113481600 4096 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0
+1791318012.4213660090 1929 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/job_0_n_154_id_0_bon_orig1_r0/sequence_type_stats.json
+1791318012.4605321050 5743 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/binder_results_search_binder_local_pipeline_0.csv
+1791318012.4952791310 106 /scratch/nitta.v/pilot/Proteina-Complexa/inference/search_binder_local_pipeline_33_TrkA_smoke_reward/timing_0.csv
+1791318012.5012737670 4096 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward
+1791318012.5135301900 61 /scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_smoke_reward/timing_0.csv
+=== peak mem from telemetry ===
+TELEMETRY_PEAK_MEM_USED_MIB  8650
+ALL_STAGE_EXITS rc1=0 rc2=0 rc3=0 rc4=0
+PROGRESS complete 2026-10-06T16:20:16-04:00

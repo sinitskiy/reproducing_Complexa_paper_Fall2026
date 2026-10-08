@@ -1,0 +1,100 @@
+[
+ {
+  "seq": "self",
+  "cand": 2,
+  "len": 58,
+  "idx": 0,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_159_id_0_bon_orig13_r0/AF2/job_0_n_159_id_0_bon_orig13_r0_self_seq_8_model1.pdb"
+ },
+ {
+  "seq": "self",
+  "cand": 3,
+  "len": 81,
+  "idx": 0,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_182_id_0_bon_orig13_r0/AF2/job_0_n_182_id_0_bon_orig13_r0_self_seq_8_model1.pdb"
+ },
+ {
+  "seq": "self",
+  "cand": 6,
+  "len": 52,
+  "idx": 0,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_153_id_0_bon_orig4_r0/AF2/job_0_n_153_id_0_bon_orig4_r0_self_seq_8_model1.pdb"
+ },
+ {
+  "seq": "mpnn",
+  "cand": 2,
+  "len": 58,
+  "idx": 0,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_159_id_0_bon_orig13_r0/AF2/job_0_n_159_id_0_bon_orig13_r0_mpnn_seq_0_model1.pdb"
+ },
+ {
+  "seq": "mpnn",
+  "cand": 2,
+  "len": 58,
+  "idx": 2,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_159_id_0_bon_orig13_r0/AF2/job_0_n_159_id_0_bon_orig13_r0_mpnn_seq_2_model1.pdb"
+ },
+ {
+  "seq": "mpnn",
+  "cand": 2,
+  "len": 58,
+  "idx": 3,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_159_id_0_bon_orig13_r0/AF2/job_0_n_159_id_0_bon_orig13_r0_mpnn_seq_3_model1.pdb"
+ },
+ {
+  "seq": "mpnn",
+  "cand": 2,
+  "len": 58,
+  "idx": 4,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_159_id_0_bon_orig13_r0/AF2/job_0_n_159_id_0_bon_orig13_r0_mpnn_seq_4_model1.pdb"
+ },
+ {
+  "seq": "mpnn",
+  "cand": 2,
+  "len": 58,
+  "idx": 5,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_159_id_0_bon_orig13_r0/AF2/job_0_n_159_id_0_bon_orig13_r0_mpnn_seq_5_model1.pdb"
+ },
+ {
+  "seq": "mpnn",
+  "cand": 2,
+  "len": 58,
+  "idx": 6,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_159_id_0_bon_orig13_r0/AF2/job_0_n_159_id_0_bon_orig13_r0_mpnn_seq_6_model1.pdb"
+ },
+ {
+  "seq": "mpnn",
+  "cand": 2,
+  "len": 58,
+  "idx": 7,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_159_id_0_bon_orig13_r0/AF2/job_0_n_159_id_0_bon_orig13_r0_mpnn_seq_7_model1.pdb"
+ },
+ {
+  "seq": "mpnn",
+  "cand": 7,
+  "len": 68,
+  "idx": 1,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_169_id_0_bon_orig7_r0/AF2/job_0_n_169_id_0_bon_orig7_r0_mpnn_seq_1_model1.pdb"
+ },
+ {
+  "seq": "mpnn",
+  "cand": 7,
+  "len": 68,
+  "idx": 2,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_169_id_0_bon_orig7_r0/AF2/job_0_n_169_id_0_bon_orig7_r0_mpnn_seq_2_model1.pdb"
+ },
+ {
+  "seq": "mpnn",
+  "cand": 20,
+  "len": 56,
+  "idx": 6,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_157_id_0_bon_orig14_r0/AF2/job_0_n_157_id_0_bon_orig14_r0_mpnn_seq_6_model1.pdb"
+ },
+ {
+  "seq": "mpnn",
+  "cand": 27,
+  "len": 73,
+  "idx": 6,
+  "path": "/scratch/nitta.v/pilot/Proteina-Complexa/evaluation_results/search_binder_local_pipeline_33_TrkA_main_bon32/job_0_n_174_id_0_bon_orig2_r0/AF2/job_0_n_174_id_0_bon_orig2_r0_mpnn_seq_6_model1.pdb"
+ }
+]
