@@ -1,0 +1,13 @@
+{
+  "source": "measured, this session",
+  "job_id": "10882136",
+  "node": "d4054",
+  "python": "3.13.9",
+  "torch": "2.11.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91900,
+  "driver": "570.86.15",
+  "gpu_name": "NVIDIA H200",
+  "compute_capability": "9.0",
+  "vram_total_mib": 143167
+}

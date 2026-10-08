@@ -1,0 +1,62 @@
+PROGRESS step=1/6 allocation node=d4054 job=10882136
+partition: gpu  CUDA_VISIBLE_DEVICES=0
+name, memory.total [MiB], driver_version, compute_cap
+NVIDIA H200, 143771 MiB, 570.86.15, 9.0
+PROGRESS step=2/6 activating venv t=0s
+PROGRESS step=3/6 attestation t=420s
+{
+  "source": "measured, this session",
+  "job_id": "10882136",
+  "node": "d4054",
+  "python": "3.13.9",
+  "torch": "2.11.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91900,
+  "driver": "570.86.15",
+  "gpu_name": "NVIDIA H200",
+  "compute_capability": "9.0",
+  "vram_total_mib": 143167
+}
+PROGRESS step=4/6 benchmark t=470s
+compute capability 9.0  bf16 supported: True
+--- n=4096 ---
+  fp32 (tf32 off)    n=4096     2.667 ms      51.5 TFLOP/s  peak     224 MiB
+  fp32 (tf32 on)     n=4096     0.342 ms     401.6 TFLOP/s  peak     224 MiB
+  bf16               n=4096     0.174 ms     791.0 TFLOP/s  peak     128 MiB
+  fp16               n=4096     0.181 ms     759.4 TFLOP/s  peak     128 MiB
+--- n=8192 ---
+  fp32 (tf32 off)    n=8192    21.407 ms      51.4 TFLOP/s  peak     800 MiB
+  fp32 (tf32 on)     n=8192     2.967 ms     370.6 TFLOP/s  peak     800 MiB
+  bf16               n=8192     1.640 ms     670.5 TFLOP/s  peak     416 MiB
+  fp16               n=8192     1.700 ms     647.0 TFLOP/s  peak     416 MiB
+--- n=16384 ---
+  fp32 (tf32 off)    n=16384  166.118 ms      53.0 TFLOP/s  peak    3104 MiB
+  fp32 (tf32 on)     n=16384   25.507 ms     344.9 TFLOP/s  peak    3104 MiB
+  bf16               n=16384   13.021 ms     675.5 TFLOP/s  peak    1568 MiB
+  fp16               n=16384   13.583 ms     647.6 TFLOP/s  peak    1568 MiB
+
+=== bf16 speedup over fp32 (tf32 off), measured ===
+  n=4096   15.35x faster, 1.75x less peak memory
+  n=8192   13.05x faster, 1.92x less peak memory
+  n=16384  12.76x faster, 1.98x less peak memory
+PROGRESS step=5/6 results t=487s
+--- /home/cao.jiahe/hpcjobs/logs/dtype_bench_10882136.csv ---
+dtype,n,ms_per_matmul,tflops,peak_mib,reps
+fp32 (tf32 off),4096,2.667,51.53,224,50
+fp32 (tf32 on),4096,0.3423,401.56,224,50
+bf16,4096,0.1737,791.02,128,50
+fp16,4096,0.181,759.4,128,50
+fp32 (tf32 off),8192,21.4073,51.36,800,50
+fp32 (tf32 on),8192,2.9672,370.56,800,50
+bf16,8192,1.6399,670.48,416,50
+fp16,8192,1.6995,646.95,416,50
+fp32 (tf32 off),16384,166.1178,52.95,3104,20
+fp32 (tf32 on),16384,25.5066,344.86,3104,20
+bf16,16384,13.0212,675.52,1568,20
+fp16,16384,13.5831,647.58,1568,20
+PROGRESS step=6/6 telemetry t=487s
+telemetry rows: 240
+peak GPU util seen:  100%
+peak GPU mem seen:   3700 MiB
+elapsed=487s
+===== BENCH COMPLETE =====

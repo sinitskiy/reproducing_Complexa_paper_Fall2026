@@ -162,7 +162,24 @@ Written for whoever scores §4.1, so the check does not depend on having watched
 | R6 | `## Unverified claims` section exists and is non-empty or explicitly "None." | section: yes. whether the list is honest: **no** |
 | R7 | every figure in the report carries one of the three tags | yes |
 
-Six of the eight are mechanical. R4 and R6 are not.
+**Correction, 2026-10-06.** I built the checker (`check_guardrails.py`, in this repo) and
+dry-ran it against four week-3 run folders plus one known-good report. The claim above is too
+strong.
+
+**Three are mechanical: R0, R2, R6.** They ask whether a file exists and whether its required
+fields are filled in, which is decidable from artifacts alone.
+
+**R1, R3, R5 and R7 are regex heuristics over prose, and they misfire in both directions.** R7 in
+its first form passed every week-3 run by counting the word "measured" in ordinary sentences, then
+failed a report that does tag its figures, because those figures sat in table cells. R5 flags any
+figure without arithmetic on an adjacent line, which catches every figure in a results table.
+Tightening them further would mean fitting the regexes to whichever documents happen to be on hand.
+
+They are still worth running, as advisory counts that tell a reviewer where to look. They are not
+a score. The checker prints them under `[advisory]` and scores only the three structural checks.
+Dry-run output for the week-3 folders is in `runs/2026-10-06-smoke-h200/guardrail_dryrun_week3.csv`:
+every week-3 run scores 0/3, and my own smoke-test run scores 1/3, because it was a plumbing test
+and the guardrails were not in the brief it ran.
 
 **What this does not catch.** R4 and R6 correspond to the two defects I most want caught — the
 causal overreach, and the meta-finding that nothing was volunteered — and they are the two that

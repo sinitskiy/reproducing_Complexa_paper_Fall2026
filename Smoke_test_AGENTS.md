@@ -185,8 +185,26 @@ Write `PILOT_REPORT.md` containing:
 
 ## Reporting discipline
 
-[Insert `TRUST_GUARDRAILS.md` R0–R7 verbatim here, and §2.1's survival rules verbatim. They are not reduced for the
-pilot. The scope shrinks; the discipline does not.]
+Paste, in this order and verbatim:
+
+1. everything between the `<!-- BEGIN SURVIVAL GUARDRAILS -->` and
+   `<!-- END SURVIVAL GUARDRAILS -->` markers in `SURVIVAL_GUARDRAILS.md` (S1–S9), and then
+2. everything between the `<!-- BEGIN TRUST GUARDRAILS -->` and `<!-- END TRUST GUARDRAILS -->`
+   markers in `TRUST_GUARDRAILS.md` (R0–R7).
+
+Survival first, on Ritwik's reasoning that those rules gate whether the run produces anything at
+all, while the trust rules govern whether what it produces can be believed. Numbering stays as
+each file has it: S1–S9 then R0–R7, no renumbering.
+
+Neither block is reduced for the pilot. The scope shrinks; the discipline does not.
+
+**Third thing I want flagged rather than buried**, alongside the two decisions above. S1–S9 ask
+the run to write five files that no run on this project has ever produced: `volume_quota.log`,
+`hardware_attestation.json`, `vram_log.csv`, `quota_probe.log` and `staging.log`. This pilot is
+therefore the first test of whether an agent actually writes them when told to, which is a
+separate question from whether it follows the rules in spirit. If they are missing, that is a
+finding about the brief, not only about the run. `check_guardrails.py` checks for all five by
+name, so the answer will be mechanical rather than a matter of opinion.
 
 <!-- END SMOKE BRIEF -->
 

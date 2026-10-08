@@ -1,0 +1,2 @@
+{"runner": "hpc", "job_id": "10881573", "script": "smoke_gpu.sbatch", "submitted_utc": "2026-10-07T00:39:35.599800+00:00", "partition": "gpu", "gres": "gpu:h200:1", "array": "", "label": "3.1 smoke test, Jiahe, h200"}
+{"runner": "hpc", "job_id": "10882136", "script": "dtype_bench.sbatch", "submitted_utc": "2026-10-07T00:52:54.852019+00:00", "partition": "gpu", "gres": "gpu:h200:1", "array": "", "label": "dtype bench, H200"}

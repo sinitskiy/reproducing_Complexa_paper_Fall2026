@@ -1,0 +1,34 @@
+target   method                       cat   | unique at 25/50/75/100% of spend | last quarter's share
+IFNAR2   1 independent sampling       mpnn  |   10   15   16   21                  |    24%
+IFNAR2   1 independent sampling       self  |    4    6    8   11                  |    27%
+IFNAR2   2 beam search                mpnn  |    5    7    9    9                  |     0%
+IFNAR2   2 beam search                self  |    5    7    9    9                  |     0%
+IFNAR2   3 steered resampling (FK)    mpnn  |    5   10   14   16                  |    12%
+IFNAR2   3 steered resampling (FK)    self  |    3    4    9   11                  |    18%
+IFNAR2   4 tree search (MCTS)         mpnn  |    4    7   10   12                  |    17%
+IFNAR2   4 tree search (MCTS)         self  |    4    6    9   11                  |    18%
+IFNAR2   5 model-seeded refinement (r mpnn  |    4    7   12   17                  |    29%
+IFNAR2   5 model-seeded refinement (r self  |    2    4    9   15                  |    40%
+TrkA     1 independent sampling       mpnn  |    1    4    6    8                  |    25%
+TrkA     1 independent sampling       self  |    1    1    3    3                  |     0%
+TrkA     2 beam search                mpnn  |    2    4    5    5                  |     0%
+TrkA     2 beam search                self  |    2    5    6    6                  |     0%
+TrkA     3 steered resampling (FK)    mpnn  |    4    6    7    8                  |    12%
+TrkA     3 steered resampling (FK)    self  |    3    5    6    7                  |    14%
+TrkA     4 tree search (MCTS)         mpnn  |    2    2    4    6                  |    33%
+TrkA     4 tree search (MCTS)         self  |    2    2    4    6                  |    33%
+TrkA     5 model-seeded refinement (r mpnn  |    1    4    7    8                  |    12%
+TrkA     5 model-seeded refinement (r self  |    1    3    4    5                  |    20%
+VEGFA    1 independent sampling       mpnn  |    1    1    1    1                  |     0%
+VEGFA    1 independent sampling       self  |    0    1    1    1                  |     0%
+VEGFA    2 beam search                mpnn  |    2    2    3    3                  |     0%
+VEGFA    2 beam search                self  |    2    2    2    2                  |     0%
+VEGFA    3 steered resampling (FK)    mpnn  |    0    2    3    4                  |    25%
+VEGFA    3 steered resampling (FK)    self  |    1    3    3    3                  |     0%
+VEGFA    4 tree search (MCTS)         mpnn  |    0    0    0    0                  |     0%
+VEGFA    4 tree search (MCTS)         self  |    1    1    1    1                  |     0%
+VEGFA    5 model-seeded refinement (r mpnn  |    0    0    1    1                  |     0%
+VEGFA    5 model-seeded refinement (r self  |    0    0    0    0                  |     0%
+
+Across all 30 cells: 38 of 210 unique successes (18%) arrived in the final quarter of each cell's own compute.
+A flat curve would put roughly 0%% there; a linear one roughly 25%%.
