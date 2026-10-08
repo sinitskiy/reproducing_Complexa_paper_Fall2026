@@ -1,0 +1,21 @@
+{
+  "source": "Transcribed from RUN_REPORT.md Part 1.1, job 10891301 (gpu01_attest, 2026-10-07T09:39:46Z) -- no raw .out log preserved under version control",
+  "slurm_job_id": "10891301",
+  "gpu_present": true,
+  "gpu_vendor": "NVIDIA",
+  "gpu_model": "H200",
+  "vram_total_mib_nvidia_smi": 143771,
+  "vram_total_mib_torch": 143167,
+  "compute_capability": "9.0",
+  "bf16_supported": true,
+  "driver_version": "570.86.15",
+  "cuda_runtime_version": "12.8",
+  "torch_version": "2.7.0+cu126",
+  "torch_cuda_build": "12.6",
+  "matmul_4096_float32_s_per_op": 0.00267,
+  "matmul_4096_bfloat16_s_per_op": 0.00018,
+  "repo_commit": "6c6bd71a72741a4d8c139ab54e2fd0012eb0bdd9",
+  "repo_branch": "dev",
+  "python_version": "3.12.15",
+  "note": "bf16 measured in this attestation only; all design runs in this report use float32"
+}
