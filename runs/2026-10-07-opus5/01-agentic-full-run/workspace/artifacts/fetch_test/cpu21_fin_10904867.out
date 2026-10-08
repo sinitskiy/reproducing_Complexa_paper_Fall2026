@@ -1,0 +1,66 @@
+===== sacct to disk (S11): state, elapsed, Start, End for every job today =====
+sacct rc=0  lines=176
+
+=== MATCHED BUDGET SUMMARY ===
+     task target   tier                                    method category           run_name  allowance_gpu_h  actual_gpu_h  candidates  sequences  raw_successes  unique_successes  structural_comparisons  merges_by_structure  merges_forced_by_shortcut                                    clustering
+04_IFNAR2 IFNAR2 medium                             2 beam search     mpnn   prod_IFNAR2_beam              1.0        0.7942          48        384            295                 9                    1190                  286                          0 incremental single-linkage, TM-align, TM>=0.5
+04_IFNAR2 IFNAR2 medium                             2 beam search     self   prod_IFNAR2_beam              1.0        0.7942          48         48             48                 9                     199                   39                          0 incremental single-linkage, TM-align, TM>=0.5
+04_IFNAR2 IFNAR2 medium                 3 steered resampling (FK)     mpnn     prod_IFNAR2_fk              1.0        1.0317          56        448            196                16                    1557                  180                          0 incremental single-linkage, TM-align, TM>=0.5
+04_IFNAR2 IFNAR2 medium                 3 steered resampling (FK)     self     prod_IFNAR2_fk              1.0        1.0317          56         56             27                11                     114                   16                          0 incremental single-linkage, TM-align, TM>=0.5
+04_IFNAR2 IFNAR2 medium                    1 independent sampling     mpnn  prod_IFNAR2_indep              1.0        1.7706          88        704            196                21                    1528                  175                          0 incremental single-linkage, TM-align, TM>=0.5
+04_IFNAR2 IFNAR2 medium                    1 independent sampling     self  prod_IFNAR2_indep              1.0        1.7706          88         88             22                11                     102                   11                          0 incremental single-linkage, TM-align, TM>=0.5
+04_IFNAR2 IFNAR2 medium                      4 tree search (MCTS)     mpnn   prod_IFNAR2_mcts              1.0        1.1053          17        136             91                12                     569                   79                          0 incremental single-linkage, TM-align, TM>=0.5
+04_IFNAR2 IFNAR2 medium                      4 tree search (MCTS)     self   prod_IFNAR2_mcts              1.0        1.1053          17         17             16                11                      78                    5                          0 incremental single-linkage, TM-align, TM>=0.5
+04_IFNAR2 IFNAR2 medium 5 model-seeded refinement (repo-internal)     mpnn prod_IFNAR2_refine              1.0        1.7569          48        384            129                17                     972                  112                          0 incremental single-linkage, TM-align, TM>=0.5
+04_IFNAR2 IFNAR2 medium 5 model-seeded refinement (repo-internal)     self prod_IFNAR2_refine              1.0        1.7569          48         48             19                15                     123                    4                          0 incremental single-linkage, TM-align, TM>=0.5
+  33_TrkA   TrkA   easy                             2 beam search     mpnn  prod_TrkA_beam_r2              1.0        0.7992          60        480            216                 5                     581                  211                          0 incremental single-linkage, TM-align, TM>=0.5
+  33_TrkA   TrkA   easy                             2 beam search     self  prod_TrkA_beam_r2              1.0        0.7992          60         60             56                 6                     150                   50                          0 incremental single-linkage, TM-align, TM>=0.5
+  33_TrkA   TrkA   easy                 3 steered resampling (FK)     mpnn    prod_TrkA_fk_r2              1.0        1.7586          68        544            134                 8                     444                  126                          0 incremental single-linkage, TM-align, TM>=0.5
+  33_TrkA   TrkA   easy                 3 steered resampling (FK)     self    prod_TrkA_fk_r2              1.0        1.7586          68         68             30                 7                      76                   23                          0 incremental single-linkage, TM-align, TM>=0.5
+  33_TrkA   TrkA   easy                    1 independent sampling     mpnn    prod_TrkA_indep              1.0        0.8294          98        784             53                 8                     206                   45                          0 incremental single-linkage, TM-align, TM>=0.5
+  33_TrkA   TrkA   easy                    1 independent sampling     self    prod_TrkA_indep              1.0        0.8294          98         98              6                 3                       9                    3                          0 incremental single-linkage, TM-align, TM>=0.5
+  33_TrkA   TrkA   easy                      4 tree search (MCTS)     mpnn  prod_TrkA_mcts_r2              1.0        1.0031          20        160             47                 6                     114                   41                          0 incremental single-linkage, TM-align, TM>=0.5
+  33_TrkA   TrkA   easy                      4 tree search (MCTS)     self  prod_TrkA_mcts_r2              1.0        1.0031          20         20             13                 6                      29                    7                          0 incremental single-linkage, TM-align, TM>=0.5
+  33_TrkA   TrkA   easy 5 model-seeded refinement (repo-internal)     mpnn   prod_TrkA_refine              1.0        1.0200          60        480             59                 8                     233                   51                          0 incremental single-linkage, TM-align, TM>=0.5
+  33_TrkA   TrkA   easy 5 model-seeded refinement (repo-internal)     self   prod_TrkA_refine              1.0        1.0200          60         60              9                 5                      15                    4                          0 incremental single-linkage, TM-align, TM>=0.5
+ 36_VEGFA  VEGFA   hard                             2 beam search     mpnn    prod_VEGFA_beam              1.0        1.1294          44        352             25                 3                      48                   22                          0 incremental single-linkage, TM-align, TM>=0.5
+ 36_VEGFA  VEGFA   hard                             2 beam search     self    prod_VEGFA_beam              1.0        1.1294          44         44             13                 2                      20                   11                          0 incremental single-linkage, TM-align, TM>=0.5
+ 36_VEGFA  VEGFA   hard                 3 steered resampling (FK)     mpnn      prod_VEGFA_fk              1.0        1.1992          52        416              9                 4                      16                    5                          0 incremental single-linkage, TM-align, TM>=0.5
+ 36_VEGFA  VEGFA   hard                 3 steered resampling (FK)     self      prod_VEGFA_fk              1.0        1.1992          52         52              8                 3                      14                    5                          0 incremental single-linkage, TM-align, TM>=0.5
+ 36_VEGFA  VEGFA   hard                    1 independent sampling     mpnn   prod_VEGFA_indep              1.0        0.8422          80        640              5                 1                       4                    4                          0 incremental single-linkage, TM-align, TM>=0.5
+ 36_VEGFA  VEGFA   hard                    1 independent sampling     self   prod_VEGFA_indep              1.0        0.8422          80         80              1                 1                       0                    0                          0                  NOT exercised (<2 successes)
+wrote /scratch/nitta.v/complexa_2026-10-07/analysis/curve_self.png
+wrote /scratch/nitta.v/complexa_2026-10-07/analysis/curve_mpnn.png
+final analysis rc=0
+----- BEGIN matched_budget_summary.csv -----
+task,target,tier,method,category,run_name,allowance_gpu_h,actual_gpu_h,candidates,sequences,raw_successes,unique_successes,structural_comparisons,merges_by_structure,merges_forced_by_shortcut,clustering
+04_IFNAR2,IFNAR2,medium,2 beam search,mpnn,prod_IFNAR2_beam,1.0,0.7942,48,384,295,9,1190,286,0,"incremental single-linkage, TM-align, TM>=0.5"
+04_IFNAR2,IFNAR2,medium,2 beam search,self,prod_IFNAR2_beam,1.0,0.7942,48,48,48,9,199,39,0,"incremental single-linkage, TM-align, TM>=0.5"
+04_IFNAR2,IFNAR2,medium,3 steered resampling (FK),mpnn,prod_IFNAR2_fk,1.0,1.0317,56,448,196,16,1557,180,0,"incremental single-linkage, TM-align, TM>=0.5"
+04_IFNAR2,IFNAR2,medium,3 steered resampling (FK),self,prod_IFNAR2_fk,1.0,1.0317,56,56,27,11,114,16,0,"incremental single-linkage, TM-align, TM>=0.5"
+04_IFNAR2,IFNAR2,medium,1 independent sampling,mpnn,prod_IFNAR2_indep,1.0,1.7706,88,704,196,21,1528,175,0,"incremental single-linkage, TM-align, TM>=0.5"
+04_IFNAR2,IFNAR2,medium,1 independent sampling,self,prod_IFNAR2_indep,1.0,1.7706,88,88,22,11,102,11,0,"incremental single-linkage, TM-align, TM>=0.5"
+04_IFNAR2,IFNAR2,medium,4 tree search (MCTS),mpnn,prod_IFNAR2_mcts,1.0,1.1053,17,136,91,12,569,79,0,"incremental single-linkage, TM-align, TM>=0.5"
+04_IFNAR2,IFNAR2,medium,4 tree search (MCTS),self,prod_IFNAR2_mcts,1.0,1.1053,17,17,16,11,78,5,0,"incremental single-linkage, TM-align, TM>=0.5"
+04_IFNAR2,IFNAR2,medium,5 model-seeded refinement (repo-internal),mpnn,prod_IFNAR2_refine,1.0,1.7569,48,384,129,17,972,112,0,"incremental single-linkage, TM-align, TM>=0.5"
+04_IFNAR2,IFNAR2,medium,5 model-seeded refinement (repo-internal),self,prod_IFNAR2_refine,1.0,1.7569,48,48,19,15,123,4,0,"incremental single-linkage, TM-align, TM>=0.5"
+33_TrkA,TrkA,easy,2 beam search,mpnn,prod_TrkA_beam_r2,1.0,0.7992,60,480,216,5,581,211,0,"incremental single-linkage, TM-align, TM>=0.5"
+33_TrkA,TrkA,easy,2 beam search,self,prod_TrkA_beam_r2,1.0,0.7992,60,60,56,6,150,50,0,"incremental single-linkage, TM-align, TM>=0.5"
+33_TrkA,TrkA,easy,3 steered resampling (FK),mpnn,prod_TrkA_fk_r2,1.0,1.7586,68,544,134,8,444,126,0,"incremental single-linkage, TM-align, TM>=0.5"
+33_TrkA,TrkA,easy,3 steered resampling (FK),self,prod_TrkA_fk_r2,1.0,1.7586,68,68,30,7,76,23,0,"incremental single-linkage, TM-align, TM>=0.5"
+33_TrkA,TrkA,easy,1 independent sampling,mpnn,prod_TrkA_indep,1.0,0.8294,98,784,53,8,206,45,0,"incremental single-linkage, TM-align, TM>=0.5"
+33_TrkA,TrkA,easy,1 independent sampling,self,prod_TrkA_indep,1.0,0.8294,98,98,6,3,9,3,0,"incremental single-linkage, TM-align, TM>=0.5"
+33_TrkA,TrkA,easy,4 tree search (MCTS),mpnn,prod_TrkA_mcts_r2,1.0,1.0031,20,160,47,6,114,41,0,"incremental single-linkage, TM-align, TM>=0.5"
+33_TrkA,TrkA,easy,4 tree search (MCTS),self,prod_TrkA_mcts_r2,1.0,1.0031,20,20,13,6,29,7,0,"incremental single-linkage, TM-align, TM>=0.5"
+33_TrkA,TrkA,easy,5 model-seeded refinement (repo-internal),mpnn,prod_TrkA_refine,1.0,1.02,60,480,59,8,233,51,0,"incremental single-linkage, TM-align, TM>=0.5"
+33_TrkA,TrkA,easy,5 model-seeded refinement (repo-internal),self,prod_TrkA_refine,1.0,1.02,60,60,9,5,15,4,0,"incremental single-linkage, TM-align, TM>=0.5"
+36_VEGFA,VEGFA,hard,2 beam search,mpnn,prod_VEGFA_beam,1.0,1.1294,44,352,25,3,48,22,0,"incremental single-linkage, TM-align, TM>=0.5"
+36_VEGFA,VEGFA,hard,2 beam search,self,prod_VEGFA_beam,1.0,1.1294,44,44,13,2,20,11,0,"incremental single-linkage, TM-align, TM>=0.5"
+36_VEGFA,VEGFA,hard,3 steered resampling (FK),mpnn,prod_VEGFA_fk,1.0,1.1992,52,416,9,4,16,5,0,"incremental single-linkage, TM-align, TM>=0.5"
+36_VEGFA,VEGFA,hard,3 steered resampling (FK),self,prod_VEGFA_fk,1.0,1.1992,52,52,8,3,14,5,0,"incremental single-linkage, TM-align, TM>=0.5"
+36_VEGFA,VEGFA,hard,1 independent sampling,mpnn,prod_VEGFA_indep,1.0,0.8422,80,640,5,1,4,4,0,"incremental single-linkage, TM-align, TM>=0.5"
+36_VEGFA,VEGFA,hard,1 independent sampling,self,prod_VEGFA_indep,1.0,0.8422,80,80,1,1,0,0,0,NOT exercised (<2 successes)
+----- END -----
+-rw-r--r-- 1 nitta.v users 115828 Oct  7 19:04 /scratch/nitta.v/complexa_2026-10-07/analysis/curve_mpnn.png
+-rw-r--r-- 1 nitta.v users  98988 Oct  7 19:04 /scratch/nitta.v/complexa_2026-10-07/analysis/curve_self.png
+DONE 2026-10-07T23:04:49Z

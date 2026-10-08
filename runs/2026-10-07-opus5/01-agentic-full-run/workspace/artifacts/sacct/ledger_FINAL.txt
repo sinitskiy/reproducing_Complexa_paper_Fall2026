@@ -1,0 +1,71 @@
+       run  state       gpus   elapsed  gpu_hrs    cumul  label
+  10890321  COMPLETED      0      209s   0.0000   0.0000  cpu01 survey+clone, CPU only, 0 GPU-h
+  10890377  COMPLETED      0        1s   0.0000   0.0000  cpu02 inspect configs+targets+ipAE scale, CPU only, 0 GPU-h
+  10890388  COMPLETED      0     1493s   0.0000   0.0000  cpu03 uv env build, CPU only, 0 GPU-h
+  10891240  COMPLETED      0        1s   0.0000   0.0000  cpu04 download CLI inspect, CPU only, 0 GPU-h
+  10891301  COMPLETED      1       47s   0.0131   0.0131  gpu01 S2 hardware attestation, H200, FIRST GPU SPEND
+  10891313  COMPLETED      0       29s   0.0000   0.0131  cpu06 atomworks version diagnosis, CPU only, 0 GPU-h
+  10891321  FAILED         0      175s   0.0000   0.0131  cpu07 atomworks pin/patch, CPU only, 0 GPU-h
+  10891384  FAILED         0       81s   0.0000   0.0131  cpu08 repair jax pin after atomworks, CPU only, 0 GPU-h
+  10891295  COMPLETED      0     1081s   0.0000   0.0131  cpu05 weight staging, CPU only, 0 GPU-h
+  10891615  COMPLETED      0        1s   0.0000   0.0131  cpu10 evaluate/analyze config inspect, CPU only, 0 GPU-h
+  10891529  FAILED         0     1439s   0.0000   0.0131  cpu09 clean rebuild + targeted fixes, CPU only, 0 GPU-h
+  10891735  COMPLETED      1     1028s   0.2856   0.2986  gpu02 TrkA calibration: singlepass vs best-of-n N=8 + evaluate
+  10891890  COMPLETED      0        6s   0.0000   0.2986  cpu11 calibration metric schema + strict success rule, CPU only, 0 GPU-h
+  10891911  COMPLETED      0        4s   0.0000   0.2986  cpu12 reward accounting + strict per-sequence success, CPU only, 0 GPU-h
+  10891983  COMPLETED      0        1s   0.0000   0.2986  cpu14 AF2 folding config for reward vs refold, CPU only, 0 GPU-h
+  10891937  FAILED         1      494s   0.1372   0.4358  gpu03 cost probe beam, TrkA N=4, generation only
+  10891988  COMPLETED      0       73s   0.0000   0.4358  cpu15 templating + chain detection, CPU only, 0 GPU-h
+  10891940  FAILED         1      692s   0.1922   0.6281  gpu03 cost probe fk, TrkA N=4, generation only
+  10891950  COMPLETED      1      399s   0.1108   0.7389  gpu03 cost probe refine, TrkA N=4, generation only
+  10891943  FAILED         1      761s   0.2114   0.9503  gpu03 cost probe mcts, TrkA N=4, generation only
+  10892428  COMPLETED      1      166s   0.0461   0.9964  gpu04 VEGFA two-chain probe, N=4 gen only (brief: VEGFA before committing budget)
+  10892732  COMPLETED      0        1s   0.0000   0.9964  cpu16 chain detection evidence, CPU only, 0 GPU-h
+  10892477  COMPLETED      1      183s   0.0508   1.0472  gpu04 IFNAR2 probe, N=4 gen only
+  10892520  COMPLETED      1     2986s   0.8294   1.8767  PROD TrkA m1 independent, allowance 1.0 GPU-h, nsamples=49 seed=1001
+  10892936  COMPLETED      1     3672s   1.0200   2.8967  PROD TrkA m5 refinement repo-internal, allowance 1.0 GPU-h, nsamples=30 seed=1005
+  10892534  TIMEOUT        1     7233s   2.0092   4.9058  PROD TrkA m2 beam, allowance 1.0 GPU-h, nsamples=17 seed=1002
+  10892902  TIMEOUT        1     7218s   2.0050   6.9108  PROD TrkA m3 fk-steering, allowance 1.0 GPU-h, nsamples=16 seed=1003
+  10892927  TIMEOUT        1     7218s   2.0050   8.9158  PROD TrkA m4 mcts, allowance 1.0 GPU-h, nsamples=17 seed=1004
+  10895384  COMPLETED      0       15s   0.0000   8.9158  cpu17 candidate counts / lookahead diagnosis, CPU only, 0 GPU-h
+  10895508  FAILED         0       11s   0.0000   8.9158  cpu13 scoring+clustering+curve, CPU only, 0 GPU-h
+  10895543  COMPLETED      0        3s   0.0000   8.9158  cpu18 install foldseek for clustering, CPU only, 0 GPU-h
+  10895565  COMPLETED      0      898s   0.0000   8.9158  cpu13 scoring+clustering+curve (foldseek now present), CPU only, 0 GPU-h
+  10896006  COMPLETED      0      509s   0.0000   8.9158  cpu13 rerun: binder-only clustering + sanity check, CPU only, 0 GPU-h
+  10896244  COMPLETED      0       58s   0.0000   8.9158  cpu20 TM-align clustering (foldseek fails on small sets), CPU only, 0 GPU-h
+  10895451  COMPLETED      1     2877s   0.7992   9.7150  PROD-R2 TrkA m2 beam, 1.0 GPU-h, nsamples=15, keep_lookahead=false, seed=1002
+  10895475  COMPLETED      1     3611s   1.0031  10.7181  PROD-R2 TrkA m4 mcts, 1.0 GPU-h, nsamples=20, keep_lookahead=false, seed=1004
+  10896284  COMPLETED      1     2859s   0.7942  11.5122  PROD IFNAR2 beam, 1.0 GPU-h allowance
+  10895455  TIMEOUT        1     6331s   1.7586  13.2708  PROD-R2 TrkA m3 fk, 1.0 GPU-h, nsamples=17, keep_lookahead=false, seed=1003
+  10896289  COMPLETED      1     3714s   1.0317  14.3025  PROD IFNAR2 fk, 1.0 GPU-h allowance
+  10899613  COMPLETED      0      166s   0.0000  14.3025  cpu22 audit which runs have folded results, CPU only, 0 GPU-h
+  10899133  CANCELLED by 104766    1        0s   0.0000  14.3025  PROD VEGFA beam, 1.0 GPU-h allowance, analyze skipped
+  10899149  CANCELLED by 104766    1        0s   0.0000  14.3025  PROD VEGFA fk, 1.0 GPU-h allowance, analyze skipped
+  10899159  CANCELLED by 104766    1        0s   0.0000  14.3025  PROD VEGFA mcts, 1.0 GPU-h allowance, analyze skipped
+  10899596  CANCELLED by 104766    1        0s   0.0000  14.3025  PROD VEGFA refine, 1.0 GPU-h allowance, analyze skipped
+  10897839  CANCELLED by 104766    1      753s   0.2092  14.5117  PROD VEGFA m1 independent, 1.0 GPU-h allowance, nsamples=40 seed=1201
+  10895487  TIMEOUT        1     6374s   1.7706  16.2822  PROD IFNAR2 m1 independent, 1.0 GPU-h, nsamples=44, seed=1101
+  10896304  COMPLETED      1     3979s   1.1053  17.3875  PROD IFNAR2 mcts, 1.0 GPU-h allowance
+  10899837  COMPLETED      1     3032s   0.8422  18.2297  PROD VEGFA indep, allowance 1.0 GPU-h ENFORCED by --time 01:20:00 (cap 1.333), analyze skipped
+  10896311  TIMEOUT        1     6325s   1.7569  19.9867  PROD IFNAR2 refine, 1.0 GPU-h allowance
+  10899854  COMPLETED      1     4066s   1.1294  21.1161  PROD VEGFA beam, allowance 1.0 GPU-h ENFORCED by --time 01:20:00 (cap 1.333), analyze skipped
+  10901383  COMPLETED      0       65s   0.0000  21.1161  cpu22 re-audit results coverage, CPU only, 0 GPU-h
+  10899881  COMPLETED      1     4317s   1.1992  22.3153  PROD VEGFA fk, allowance 1.0 GPU-h ENFORCED by --time 01:20:00 (cap 1.333), analyze skipped
+  10901508  COMPLETED      0     1459s   0.0000  22.3153  cpu13 scoring pass over all completed runs, CPU only, 0 GPU-h
+  10899922  TIMEOUT        1     4847s   1.3464  23.6617  PROD VEGFA mcts, allowance 1.0 GPU-h ENFORCED by --time 01:20:00, analyze skipped
+  10902944  COMPLETED      0      407s   0.0000  23.6617  cpu13 FINAL scoring over all 15 pairs, CPU only, 0 GPU-h
+  10903045  COMPLETED      0      188s   0.0000  23.6617  cpu21 FINAL clustering+curves+figure, CPU only, 0 GPU-h
+  10902810  TIMEOUT        1     4819s   1.3386  25.0003  PROD-R2 VEGFA mcts nsamples=5 (16 overran generation at the 1:20 cap), UNDER-RESOURCED vs other VEGFA methods
+  10904503  COMPLETED      0      334s   0.0000  25.0003  cpu13 FINAL scoring, CPU only, 0 GPU-h
+  10903164  TIMEOUT        1     4824s   1.3400  26.3403  PROD-R2 VEGFA refine nsamples=22 (10899930 hung: 6s CPU in 80min, cause unobserved)
+  10904867  COMPLETED      0      199s   0.0000  26.3403  cpu21 FINAL clustering+curves+figure, CPU only, 0 GPU-h
+  10904980  COMPLETED      1      267s   0.0742  26.4144  EVAL-ONLY VEGFA mcts_r2 (generation already done, 5 candidates on disk)
+  10905097  COMPLETED      0     3259s   0.0000  26.4144  cpu13 FINAL scoring, CPU only, 0 GPU-h
+  10905512  COMPLETED      1     1176s   0.3267  26.7411  EVAL-ONLY VEGFA refine_r2 (generation+filter done, 44 candidates on disk)
+  10905073  CANCELLED by 104766    0     5229s   0.0000  26.7411  cpu13 FINAL scoring all pairs, CPU only, 0 GPU-h
+  10905687  COMPLETED      0      218s   0.0000  26.7411  cpu21 FINAL clustering+curves+figure, CPU only, 0 GPU-h
+  10905668  COMPLETED      0     5789s   0.0000  26.7411  cpu13 FINAL scoring all 15 pairs, CPU only, 0 GPU-h
+  10906435  COMPLETED      0      289s   0.0000  26.7411  cpu21 FINAL clustering+curves, CPU only, 0 GPU-h
+
+total: 26.7411 GPU-hours across 67 runs
+note: runs showing 0 GPUs requested no gres — CPU time, not GPU time

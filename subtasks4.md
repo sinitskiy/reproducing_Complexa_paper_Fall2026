@@ -105,7 +105,7 @@ Important: rework #1 or #2 accordingly. Only after this, #3.2.
 
 ### 3.2 Complete run — Wed 4pm
 
-**Claimed by:**
+**Claimed by:**Venkat Neelraj Nitta
 
 ---
 

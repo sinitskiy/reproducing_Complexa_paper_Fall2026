@@ -1,0 +1,7 @@
+watching 10891940 on hpc (poll 45s; Ctrl-C stops watching, not the run)
+  07:02:45  failed
+
+10891940: failed
+JobID|State|Elapsed|TotalCPU|MaxRSS|ReqTRES
+10891940|FAILED|00:11:32|08:17.510||billing=116,cpu=16,gres/gpu=1,mem=96G,node=1
+10891940.batch|FAILED|00:11:32|08:17.509|15374484K|
