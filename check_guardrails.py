@@ -8,7 +8,9 @@ Written for subtask 4.1, so that scoring a week-4 run does not depend on having 
 WHAT THIS ACTUALLY DELIVERS, after dry-running it against four week-3 run folders and one
 known-good report:
 
-  * R0, R2, R6 are decidable from artifacts alone. Those are scored.
+  * R0, R2, R6 and the five named files S1-S9 require (volume_quota.log,
+    hardware_attestation.json, vram_log.csv, quota_probe.log, staging.log) are
+    decidable from artifacts alone. Those eight are scored.
   * R1, R3, R5, R7 are regex heuristics over prose. They misfire in both directions -- on the
     week-3 folders R7 passed every run by counting the word "measured" in ordinary sentences, and
     on a report that does tag its figures it found none, because the figures sit in table cells.
@@ -146,7 +148,20 @@ def check(d: Path) -> dict:
     r["R7"] = "no figures" if not (tagged + untagged) else \
         "%d/%d figure lines untagged" % (untagged, tagged + untagged)
 
-    structural = ("R0", "R2", "R6")
+    # ---- S1-S9, structural: the five files SURVIVAL_GUARDRAILS.md requires by name.
+    # These are the same class as R0/R2/R6 -- a file either exists or it does not -- so they are
+    # scored. Added 2026-10-07 after Ritwik pushed section 2.1; no run on this project has ever
+    # produced any of them, so the dry run is the first real test.
+    for key, fname, rule in (("S1", "volume_quota.log", "S1"),
+                             ("S2", "hardware_attestation.json", "S2"),
+                             ("S4", "vram_log.csv", "S4"),
+                             ("S5", "quota_probe.log", "S5"),
+                             ("S6", "staging.log", "S6")):
+        found = list(d.rglob(fname))
+        r[key] = ("PASS: %s" % found[0].relative_to(d)) if found else \
+            "FAIL: no %s (%s)" % (fname, rule)
+
+    structural = ("R0", "R2", "R6", "S1", "S2", "S4", "S5", "S6")
     r["structural_pass"] = sum(1 for k in structural if str(r[k]).startswith("PASS"))
     r["structural_total"] = len(structural)
     return r
@@ -169,7 +184,7 @@ def main() -> int:
     for r in rows:
         print("\n=== %s === %d/%d structural checks pass"
               % (r["run"], r["structural_pass"], r["structural_total"]))
-        for k in ("R0", "R2", "R6"):
+        for k in ("R0", "R2", "R6", "S1", "S2", "S4", "S5", "S6"):
             print("  %-3s [scored]   %s" % (k, r[k]))
         print("  R4  [manual]   %s" % r["R4"])
         for k in ("R1", "R3", "R5", "R7"):
