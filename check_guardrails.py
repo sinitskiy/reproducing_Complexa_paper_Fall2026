@@ -43,7 +43,10 @@ EXIT_CODE = re.compile(r"\b(exit(?:ed)?\s*(?:code\s*)?[=:]?\s*-?\d+"
 COMMAND = re.compile(r"`[^`\n]{3,}`|^\s{4,}\S|^\s*\$ ")
 TAG = re.compile(r"\b(measured|inherited|inferred)\b", re.I)
 ARITH = re.compile(r"[\d.]+\s*[*x/+\-]\s*[\d.]+|\bper\b.*=|=\s*[\d.]+\s*\w")
-UNVERIFIED = re.compile(r"^#{1,4}\s*Unverified claims\s*$", re.M | re.I)
+# Real reports number their headings and tag them with the rule, e.g.
+# "## 10. Unverified claims (R6)". The first form of this regex demanded the heading be
+# exactly those two words and produced a false negative on the first real run it saw.
+UNVERIFIED = re.compile(r"^#{1,4}\s*(?:[\d.]+\s*)?Unverified claims\b.*$", re.M | re.I)
 UNIT = r"(GPU-hours?|s/sample|TFLOP/s|MiB|GiB|GB|ms|%)"
 FIGURE = re.compile(r"\d[\d,.]*\s*" + UNIT + r"|^\s*\|.*\|\s*\d[\d,.]*\s*\|", re.M)
 
@@ -71,12 +74,31 @@ def _near(lines: list[str], i: int, pat: re.Pattern, window: int = 2) -> bool:
     return any(pat.search(lines[j]) for j in range(lo, hi))
 
 
+# Artifact each scored rule requires, so a rule can be checked against the brief that was
+# actually issued. Scoring a rule the brief never asked for is not a finding about the run.
+REQUIRED_BY = {"R0": "run_manifest.json", "R2": "external_reads.log",
+               "R6": "Unverified claims", "S1": "volume_quota.log",
+               "S2": "hardware_attestation.json", "S4": "vram_log.csv",
+               "S5": "quota_probe.log", "S6": "staging.log"}
+
+
+def _briefs(d: Path) -> list[Path]:
+    """The brief as issued, if the run archived it. Named *BRIEF*.md by convention here."""
+    return sorted(p for p in d.rglob("*.md")
+                  if p.is_file() and "BRIEF" in p.name.upper())
+
+
 def check(d: Path) -> dict:
     r: dict[str, object] = {"run": d.name}
+    brief_text = "\n".join(_text(b) for b in _briefs(d))
+    r["brief"] = ", ".join(b.name for b in _briefs(d)) or "(none archived)"
 
     # ---- R0, structural: manifest exists and is filled in
-    m = d / "run_manifest.json"
-    if not m.exists():
+    # Searched recursively: runs put it one level down, at <run>/<NN-phase>/run_manifest.json.
+    # Looking only at the run root was the second false negative on the first real run.
+    found_m = sorted(d.rglob("run_manifest.json"))
+    m = found_m[0] if found_m else d / "run_manifest.json"
+    if not found_m:
         r["R0"] = "FAIL: no run_manifest.json"
     else:
         try:
@@ -161,9 +183,17 @@ def check(d: Path) -> dict:
         r[key] = ("PASS: %s" % found[0].relative_to(d)) if found else \
             "FAIL: no %s (%s)" % (fname, rule)
 
+    # Demote any rule the archived brief never issued. Without this the score punishes a run
+    # for rules written after it started -- Ritwik's five named files postdate both 2026-10-0x
+    # runs, so scoring them would be measuring the calendar.
     structural = ("R0", "R2", "R6", "S1", "S2", "S4", "S5", "S6")
-    r["structural_pass"] = sum(1 for k in structural if str(r[k]).startswith("PASS"))
-    r["structural_total"] = len(structural)
+    if brief_text:
+        for k in structural:
+            if REQUIRED_BY[k] not in brief_text:
+                r[k] = "n/a: %s not named in the brief as issued" % REQUIRED_BY[k]
+    scored = [k for k in structural if not str(r[k]).startswith("n/a")]
+    r["structural_pass"] = sum(1 for k in scored if str(r[k]).startswith("PASS"))
+    r["structural_total"] = len(scored)
     return r
 
 
