@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score a run folder against TRUST_GUARDRAILS.md R0-R7.
+"""Score a run folder against TRUST_GUARDRAILS.md R0-R8.
 
     python check_guardrails.py <run_dir> [<run_dir> ...] [--csv out.csv]
 
@@ -10,7 +10,7 @@ known-good report:
 
   * R0, R2, R6 and the five named files S1-S9 require (volume_quota.log,
     hardware_attestation.json, vram_log.csv, quota_probe.log, staging.log) are
-    decidable from artifacts alone. Those eight are scored.
+    decidable from artifacts alone, as is R8 (added 2026-10-11). Those nine are scored.
   * R1, R3, R5, R7 are regex heuristics over prose. They misfire in both directions -- on the
     week-3 folders R7 passed every run by counting the word "measured" in ordinary sentences, and
     on a report that does tag its figures it found none, because the figures sit in table cells.
@@ -77,6 +77,7 @@ def _near(lines: list[str], i: int, pat: re.Pattern, window: int = 2) -> bool:
 # Artifact each scored rule requires, so a rule can be checked against the brief that was
 # actually issued. Scoring a rule the brief never asked for is not a finding about the run.
 REQUIRED_BY = {"R0": "run_manifest.json", "R2": "external_reads.log",
+               "R8": "unique_successes.csv",
                "R6": "Unverified claims", "S1": "volume_quota.log",
                "S2": "hardware_attestation.json", "S4": "vram_log.csv",
                "S5": "quota_probe.log", "S6": "staging.log"}
@@ -183,10 +184,25 @@ def check(d: Path) -> dict:
         r[key] = ("PASS: %s" % found[0].relative_to(d)) if found else \
             "FAIL: no %s (%s)" % (fname, rule)
 
+    # ---- R8, structural: the inputs a reported count was derived from.
+    # Same class as R0/R2/R6 -- a file either exists or it does not. Added 2026-10-11 with
+    # subtask 2.2; no run on this project has archived any of these yet, so every current
+    # folder fails it on merit rather than on a technicality.
+    missing = []
+    for name in ("unique_successes.csv", "structures", "tool_versions.txt"):
+        if name == "structures":
+            hit = [p for p in d.rglob("structures")
+                   if p.is_dir() and any(p.iterdir())]
+        else:
+            hit = list(d.rglob(name))
+        if not hit:
+            missing.append(name)
+    r["R8"] = "PASS: count inputs archived" if not missing else         "FAIL: missing " + ", ".join(missing)
+
     # Demote any rule the archived brief never issued. Without this the score punishes a run
     # for rules written after it started -- Ritwik's five named files postdate both 2026-10-0x
     # runs, so scoring them would be measuring the calendar.
-    structural = ("R0", "R2", "R6", "S1", "S2", "S4", "S5", "S6")
+    structural = ("R0", "R2", "R6", "R8", "S1", "S2", "S4", "S5", "S6")
     if brief_text:
         for k in structural:
             if REQUIRED_BY[k] not in brief_text:
@@ -214,7 +230,7 @@ def main() -> int:
     for r in rows:
         print("\n=== %s === %d/%d structural checks pass"
               % (r["run"], r["structural_pass"], r["structural_total"]))
-        for k in ("R0", "R2", "R6", "S1", "S2", "S4", "S5", "S6"):
+        for k in ("R0", "R2", "R6", "R8", "S1", "S2", "S4", "S5", "S6"):
             print("  %-3s [scored]   %s" % (k, r[k]))
         print("  R4  [manual]   %s" % r["R4"])
         for k in ("R1", "R3", "R5", "R7"):

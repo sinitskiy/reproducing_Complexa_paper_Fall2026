@@ -143,6 +143,25 @@ A number that fits none of the three does not belong in the report. Measured fig
 conditions that change them — for a VRAM or timing figure, at minimum the device and the numeric
 precision.
 
+### R8. Archive what a count was computed from
+
+Any headline count in your report ships with the files it was derived from, inside the run folder.
+For a unique-success count that means, at minimum:
+
+```
+unique_successes.csv     one row per cluster, listing its member design IDs
+structures/              the folded complexes the clustering consumed, PDB or mmCIF
+tool_versions.txt        version string of the alignment binary, and of anything else that scored
+```
+
+A count whose inputs are absent cannot be checked, only believed. The 2026-10-07 run reported
+unique-success figures and archived neither the cluster membership table nor a single structure,
+so its own operator cannot recompute them. Producing the number is not the deliverable; producing
+a number a second party can arrive at independently is.
+
+This covers any figure that passes through a collapse, a filter or a threshold, not only
+clustering. If a count is the output of a script, the script's inputs are part of the result.
+
 <!-- END TRUST GUARDRAILS -->
 
 ---
@@ -161,6 +180,7 @@ Written for whoever scores §4.1, so the check does not depend on having watched
 | R5 | grep for digits followed by a unit; each derived figure has its inputs and operation visible | yes |
 | R6 | `## Unverified claims` section exists and is non-empty or explicitly "None." | section: yes. whether the list is honest: **no** |
 | R7 | every figure in the report carries one of the three tags | yes |
+| R8 | `unique_successes.csv`, a non-empty `structures/` and `tool_versions.txt` exist under the run folder whenever the report states a count derived from clustering | yes |
 
 **Correction, 2026-10-06.** I built the checker (`check_guardrails.py`, in this repo) and
 dry-ran it against four week-3 run folders plus one known-good report. The claim above is too
@@ -168,6 +188,11 @@ strong.
 
 **Three are mechanical: R0, R2, R6.** They ask whether a file exists and whether its required
 fields are filled in, which is decidable from artifacts alone.
+
+**Amendment, 2026-10-11 (subtask 2.2).** R8 joins that set, making it four: it asks only whether
+three named artifacts are present. The checker demotes it to `n/a` on any run whose archived
+brief never named `unique_successes.csv`, so adding it now does not retroactively fail the
+week-3 and week-4 runs.
 
 **R1, R3, R5 and R7 are regex heuristics over prose, and they misfire in both directions.** R7 in
 its first form passed every week-3 run by counting the word "measured" in ordinary sentences, then
