@@ -25,7 +25,7 @@ urgent rather than less. Every `+` in the week-4 table assumes the `AGENTS.md` e
 `EVALUATION_PROTOCOL.md` governs instead, its seven-criterion endpoint is not what either run
 measured, and that table needs rewriting rather than re-scoring. Gates §2 and §4.
 
-**Claimed by:**
+**Claimed by:** Jiahe Cao
 
 ---
 
@@ -95,7 +95,7 @@ The companion to 2.1 on the brief side. The 2026-10-07 run archived neither
 `unique_successes_tmalign.csv` nor a single PDB, so its counts cannot be recomputed by anyone,
 including the operator who produced them. Small item, pairs naturally with 2.1 or 2.3.
 
-**Claimed by:**
+**Claimed by:** Jiahe Cao
 
 ### 2.3 Why R2 was issued and not honoured — Mon
 
