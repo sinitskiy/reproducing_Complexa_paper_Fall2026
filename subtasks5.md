@@ -105,7 +105,7 @@ most consequential finding, so this is the guardrail failure that matters most. 
 and one line in next week's brief about where that log goes, rather than being recorded as a run
 failure.
 
-**Claimed by:**
+**Claimed by:** Vishak Shashikumar
 
 ---
 
