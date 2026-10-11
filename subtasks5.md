@@ -179,5 +179,14 @@ reached a GPU and therefore the first worth documenting.
 
 ---
 
+### 7. Create basic guide on structural and chemical feasibility markers in protein binder design as reference for results of Agentic AI runs.
+
+Develop quick guide describing characteristics for viable proteins based on known physical and chemical properties for target list. Explain features
+using language suitable for AI cohort.
+
+**Claimed by:** Kevar Griffin/Jeziel Auguste
+
+---
+
 *Drafted by Jiahe Cao, Oct 10, from the week-4 open items. Deadlines and scope are proposals for
 AVS to adjust.*
