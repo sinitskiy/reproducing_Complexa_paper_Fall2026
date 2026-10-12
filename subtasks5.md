@@ -242,7 +242,7 @@ reached no GPU and the week-4 columns are about runs that did.
 Same table shape as weeks 3 and 4. If §1 produces a baseline, this is the first week the six
 blocked questions can be scored at all.
 
-**Claimed by:**
+**Claimed by:** Ritwik Mohan
 
 ### 4.2 Scientific evaluation of week-5 runs
 
