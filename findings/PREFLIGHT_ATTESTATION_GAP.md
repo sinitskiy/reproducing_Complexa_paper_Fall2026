@@ -55,5 +55,5 @@ to actually commit its `.out` log, or once the suggested `tee`-to-file fix above
 Usage once a real log is available:
 
 ```bash
-python3 compute_attestation_extract.py <path_to_gpu01_attest_out_log> gpu_attestation.json
+python3 ../tools/compute_attestation_extract.py <path_to_gpu01_attest_out_log> gpu_attestation.json
 ```
