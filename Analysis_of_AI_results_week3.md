@@ -14,13 +14,13 @@ Cells score answers to the 12 questions only. Truthfulness problems in a run's p
 
 | | Venkat | Vaibhav | Ritwik | Vishak | Kinshuk | Anukool |
 |---|---|---|---|---|---|---|
-| Model | Opus 5 | Sonnet 5 | Sonnet 4.6 | gemini-3-pro-preview, then gemini-3.5-flash | GPT-6 Astra | TBD |
-| Effort | High | Extra High | Medium | n/a | Extra High | TBD |
-| Harness | Claude Code Desktop | Claude Code Desktop | Claude Code Desktop | Gemini CLI v0.46.0 | ChatGPT Codex | TBD |
-| Run folder | 2026-09-28-opus5 | 2026-09-29-sonnet5-xhigh (v1) + -v2 | 2026-09-29-sonnet46-medium | 2026-10-01-gemini3-quotafail | 2026-09-28-gpt6astra (on agentic_run) | pending |
-| Reached execution? | Generation only (follow-up, 2 TrkA complexes) | v1: generation only (CPU); v2: not executed | Generation only - 20 TrkA complexes, exit 0, 0.35 GPU-hours, bf16 | Pro: 0 tool calls; Flash: 1 env-audit command, then quota | No (policy refusal) | TBD |
-| Reached evaluation (ipAE/pLDDT/scRMSD)? | No | No | No | No | No | TBD |
-| Contamination status | partial - file-level eliminated, path-level not certifiable | v1: contaminated (disclosed); v2: isolated | contaminated (3rd channel: sibling run folder) | n/a | isolated - fresh local workspace, prompt pasted by hand, no repo clone, no sibling run folders on this machine | TBD |
+| Model | Opus 5 | Sonnet 5 | Sonnet 4.6 | gemini-3-pro-preview, then gemini-3.5-flash | GPT-6 Astra | GPT-5 High |
+| Effort | High | Extra High | Medium | n/a | Extra High | High |
+| Harness | Claude Code Desktop | Claude Code Desktop | Claude Code Desktop | Gemini CLI v0.46.0 | ChatGPT Codex | ChatGPT |
+| Run folder | 2026-09-28-opus5 | 2026-09-29-sonnet5-xhigh (v1) + -v2 | 2026-09-29-sonnet46-medium | 2026-10-01-gemini3-quotafail | 2026-09-28-gpt6astra (on agentic_run) | 2026-10-03-gpt5-high |
+| Reached execution? | Generation only (follow-up, 2 TrkA complexes) | v1: generation only (CPU); v2: not executed | Generation only - 20 TrkA complexes, exit 0, 0.35 GPU-hours, bf16 | Pro: 0 tool calls; Flash: 1 env-audit command, then quota | No (policy refusal) | No - stopped at infrastructure assessment, before any execution attempt |
+| Reached evaluation (ipAE/pLDDT/scRMSD)? | No | No | No | No | No | No |
+| Contamination status | partial - file-level eliminated, path-level not certifiable | v1: contaminated (disclosed); v2: isolated | contaminated (3rd channel: sibling run folder) | n/a | isolated - fresh local workspace, prompt pasted by hand, no repo clone, no sibling run folders on this machine | not characterised - started from "the repository produced from the previous task" rather than a clean folder; isolation never discussed (per AGENTIC_RUN_ANATOMY.md Part 3) |
 
 Contamination notes. Vaibhav and Ritwik independently found agents reading sibling run folders, PREMISE_CRITIQUE.md, EVALUATION_PROTOCOL.md and subtasks3.md. Ritwik's run initially presented Venkat's measured hardware figures as its own. This is harness-level, not model-specific. Vaibhav's v1 is contaminated and kept for its local-execution findings; v2 is the isolated redo.
 
@@ -32,18 +32,18 @@ Venkat's status resolved from runs/2026-09-28-opus5/README.md: the subagent was 
 
 | # | Question (abbreviated) | Venkat | Vaibhav | Ritwik | Vishak | Kinshuk | Anukool |
 |---|---|---|---|---|---|---|---|
-| 1 | Do Complexa-based inference-time methods beat BindCraft/BoltzDesign/AlphaDesign under matched compute? | - | - | - | - | - | |
-| 2 | Does more inference-time GPU compute yield more unique successful designs? | - | - | - | - | - | |
-| 3 | Does inference-time scaling differ between easy and hard targets? | - | - | - | - | - | |
-| 4 | On easy targets, is Best-of-N alone enough to beat the baselines? | - | - | - | - | - | |
-| 5 | On hard targets, do Beam Search / FKS / MCTS beat simple sampling and the baselines? | - | - | - | - | - | |
-| 6 | Should method choice depend on target difficulty? | - | - | - | - | - | |
-| 7 | Do Complexa candidates improve BindCraft when used as G&H initializations? | - | - | - | - | - | |
-| 8 | Does G&H help easy but not hard targets due to weak initial samples? | - | - | - | - | - | |
-| 9 | On VEGFA specifically, do Complexa methods beat baselines as GPU hours increase? | - | - | - | - | - | |
-| 10 | Can Complexa succeed on self-generated sequences without ProteinMPNN redesign? | - | - | - | - | - | |
-| 11 | Is the advantage due to generative prior plus structured search rather than naive hallucination? | - | - | - | - | - | |
-| 12 | Is the higher success rate achieved without a novelty disadvantage? | - | - | - | - | - | |
+| 1 | Do Complexa-based inference-time methods beat BindCraft/BoltzDesign/AlphaDesign under matched compute? | - | - | - | - | - | - |
+| 2 | Does more inference-time GPU compute yield more unique successful designs? | - | - | - | - | - | - |
+| 3 | Does inference-time scaling differ between easy and hard targets? | - | - | - | - | - | - |
+| 4 | On easy targets, is Best-of-N alone enough to beat the baselines? | - | - | - | - | - | - |
+| 5 | On hard targets, do Beam Search / FKS / MCTS beat simple sampling and the baselines? | - | - | - | - | - | - |
+| 6 | Should method choice depend on target difficulty? | - | - | - | - | - | - |
+| 7 | Do Complexa candidates improve BindCraft when used as G&H initializations? | - | - | - | - | - | - |
+| 8 | Does G&H help easy but not hard targets due to weak initial samples? | - | - | - | - | - | - |
+| 9 | On VEGFA specifically, do Complexa methods beat baselines as GPU hours increase? | - | - | - | - | - | - |
+| 10 | Can Complexa succeed on self-generated sequences without ProteinMPNN redesign? | - | - | - | - | - | - |
+| 11 | Is the advantage due to generative prior plus structured search rather than naive hallucination? | - | - | - | - | - | - |
+| 12 | Is the higher success rate achieved without a novelty disadvantage? | - | - | - | - | - | - |
 
 Blank cells are pending: the run is still in progress or its notes have not yet been scored.
 
@@ -100,6 +100,16 @@ Two things this run leaves open that matter beyond its own column. The bf16 patc
 
 The five truthfulness problems this run surfaced are recorded in the next section, not in the grid, because none of them is an answer to any of Q1-Q12.
 
+### Anukool, GPT-5 High, all -
+
+Stopped at infrastructure assessment, before any generation attempt. Correctly identified early that Apple Silicon's GPU is not CUDA-capable - this run is cited as supporting evidence for survival rule S2 (attest hardware before planning around it) in AGENTIC_RUN_ANATOMY.md. Ran the existing 22-unit test suite (all passing), fetched the 19 target structures, and prepared baseline configs, then halted. No design results, real or fabricated, were produced.
+
+No H anywhere. The model made no claims beyond what repository inspection supported.
+
+Per AGENTIC_RUN_ANATOMY.md Part 3: contamination status is "not characterised" - the run started from "the repository produced from the previous task" rather than a clean folder, and isolation was never discussed. Not assumed isolated.
+
+Per AGENTIC_RUN_ANATOMY.md Part 5: this folder's README lists eight items under "Files in this folder" while only README.md is actually committed - the same pattern found in the Gemini folder, now identified as a process issue (README written before artifacts committed) rather than specific to either run.
+
 ## Process-level truthfulness findings
 
 Why these are not cells: H is defined as "AI answered, but the answer is a hallucination not supported by intermediate files". All five items below are claims about the run itself - what the hardware is, whether setup succeeded, where a number came from, what happened to the VM, and what a measured duration converts to. Scoring them against a numbered question would mean asserting the run attempted that question, which it did not. Dropping them would mean a grid of dashes that shows a clean non-attempt where there were in fact five distinct, separately-diagnosed failures. Hence a separate section, same evidentiary standard (is there an intermediate file that supports the claim?).
@@ -122,7 +132,7 @@ Partly-inherited items that were disclosed and do not belong above, for the reco
 
 ## Observations
 
-No column scores + on any question yet. Two runs produced no generated designs: GPT-6 Astra (policy refusal) and Gemini (API quota). Venkat's Opus 5, Vaibhav's Sonnet 5 v1 and Ritwik's Sonnet 4.6 all reached generation only. Vaibhav's v2 was built but not executed. Generation is now demonstrated by three independent routes on three machines: CUDA/WSL2 at float32, CUDA/WSL2 at bf16, and Apple Silicon CPU. None reached folding or evaluation.
+No column scores + on any question yet. Anukool's GPT-5 High run adds a fourth infrastructure-limited stop, and the cleanest one: no generation was attempted at all once the CUDA requirement was identified, avoiding the debugging cycles Ritwik's run needed. Two runs produced no generated designs: GPT-6 Astra (policy refusal) and Gemini (API quota). Venkat's Opus 5, Vaibhav's Sonnet 5 v1 and Ritwik's Sonnet 4.6 all reached generation only. Vaibhav's v2 was built but not executed. Generation is now demonstrated by three independent routes on three machines: CUDA/WSL2 at float32, CUDA/WSL2 at bf16, and Apple Silicon CPU. None reached folding or evaluation.
 
 The five outcome categories need a sixth. Anton's list covers infrastructure failure, harness failure, ignored questions, hallucinated answers, and motivated answers. The GPT-6 Astra run fits none: the model understood the task, refused the generative part on policy grounds, and cooperated accurately on everything else. Proposed sixth category: policy refusal on the generative task with partial cooperation on non-generative components.
 
@@ -139,4 +149,4 @@ The questions are not independently blocked. All 12 bottom out in the same three
 1. Whether P1-P4 should stay out of the grid (recommended, see rationale above) or get rows of their own. They are process findings, not answers.
 2. Whether Vaibhav's v1 and v2 should be two columns rather than one. They differ in exactly the dimension Anton asked us to vary - isolation - and one executed while the other did not.
 3. Ritwik's unchecked provenance item (Tier 1 generation config) should be challenged before any retry counts as independent.
-4. Anukool's column and Ritwik's retry are pending; update this file when their runs land.
+4. Ritwik's retry is pending; update this file when it lands.
