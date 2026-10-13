@@ -250,13 +250,31 @@ blocked questions can be scored at all.
 
 ---
 
+## 5. Evaluation framework
+
+One place that holds the trace and the results of every run, so we can tell whether the
+brief’s instructions are working. For each instruction: was it carried out, how do we know,
+and what did it cost. 
+
+### 5.1 Design the framework — Wed
+
+Schema and written design. What gets recorded from each run, and how what the agent claimed
+is compared against what actually happened.
+
+**Claimed by:** Venkat Neelraj Nitta
+
+### 5.2 Prototype — Wed
+
+Build it against the runs already on disk: ingest, completeness table, scoring where it can
+be derived, and a console that reads the records. Running it over real runs is the test of 5.1.
+
+**Claimed by:** Venkat Neelraj Nitta
+
+---
+
 ## Parallel and unblocked
 
 Nothing below waits on anything above.
-
-### 5. Project-specific questions for Takeda
-
-**Claimed by:** Everyone
 
 ### 6. Run manual for bio students
 
@@ -270,6 +288,8 @@ reached a GPU and therefore the first worth documenting.
 ## Dependency summary
 
 ```
+5.1 ──> 5.2
+
 0.1 ──> 2.x (what counts as success)
     └─> 4.x (what the table measures)
 
