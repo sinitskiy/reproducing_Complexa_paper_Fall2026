@@ -166,7 +166,7 @@ per-account, four people submitting at once queue behind each other and the spli
 sacctmgr show assoc where user=$USER format=Account,User,Partition,QOS,GrpTRES,MaxSubmitJobs -P
 ```
 
-**Claimed by:**
+**Claimed by: Poornima — DONE**
 
 ---
 
@@ -231,7 +231,7 @@ That run is week-3-shaped and still unscored. Preference is to amend
 `Analysis_of_AI_results_week3.md` rather than add a non-GPU column to the week-4 table, since it
 reached no GPU and the week-4 columns are about runs that did.
 
-**Claimed by:**
+**Claimed by: Poornima — DONE, see Analysis_of_AI_results_week3.md**
 
 ---
 
