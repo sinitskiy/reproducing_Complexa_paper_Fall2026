@@ -152,7 +152,7 @@ tool rather than a separate instrument. And BindCraft has no native way to check
 GPU-seconds, but it writes `trajectory_stats.csv` incrementally, so the five checkpoints can be
 recovered by slicing on timestamps. Confirm that before the first run, not after it.
 
-**Claimed by:**
+**Claimed by:Kinshuk Singh**
 
 ### 1.5 Confirm the GPU quota is per-user before anyone plans around parallelism — Sun
 
