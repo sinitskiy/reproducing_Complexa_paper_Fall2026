@@ -1,0 +1,17 @@
+target,arm,family,category,in_loop_predictor,unique_successes,gpu_hours_measured,source
+VEGFA,1 independent sampling,search,mpnn,AF2 (same as evaluator),1,0.7724,"week-4 run 2026-10-07, curve_points_corrected.csv"
+VEGFA,2 beam search,search,mpnn,AF2 (same as evaluator),3,0.9632,"week-4 run 2026-10-07, curve_points_corrected.csv"
+VEGFA,3 steered resampling (FK),search,mpnn,AF2 (same as evaluator),4,1.0860,"week-4 run 2026-10-07, curve_points_corrected.csv"
+VEGFA,4 tree search (MCTS),search,mpnn,AF2 (same as evaluator),0,0.3917,"week-4 run 2026-10-07, curve_points_corrected.csv"
+VEGFA,5 model-seeded refinement (repo-internal),search,mpnn,AF2 (same as evaluator),1,1.1714,"week-4 run 2026-10-07, curve_points_corrected.csv"
+VEGFA,bindcraft,hallucination,mpnn,AF2-Multimer (same as evaluator),,,PENDING subtask 1.1-1.3
+VEGFA,boltzdesign1,hallucination,mpnn,Boltz (independent of evaluator),,,PENDING subtask 1.1-1.3
+VEGFA,alphadesign,hallucination,mpnn,AF2-class (same as evaluator),,,PENDING subtask 1.1-1.3
+VEGFA,1 independent sampling,search,self,AF2 (same as evaluator),1,0.7727,"week-4 run 2026-10-07, curve_points_corrected.csv"
+VEGFA,2 beam search,search,self,AF2 (same as evaluator),2,0.9635,"week-4 run 2026-10-07, curve_points_corrected.csv"
+VEGFA,3 steered resampling (FK),search,self,AF2 (same as evaluator),3,1.0863,"week-4 run 2026-10-07, curve_points_corrected.csv"
+VEGFA,4 tree search (MCTS),search,self,AF2 (same as evaluator),1,0.3920,"week-4 run 2026-10-07, curve_points_corrected.csv"
+VEGFA,5 model-seeded refinement (repo-internal),search,self,AF2 (same as evaluator),0,1.1717,"week-4 run 2026-10-07, curve_points_corrected.csv"
+VEGFA,bindcraft,hallucination,self,AF2-Multimer (same as evaluator),,,PENDING subtask 1.1-1.3
+VEGFA,boltzdesign1,hallucination,self,Boltz (independent of evaluator),,,PENDING subtask 1.1-1.3
+VEGFA,alphadesign,hallucination,self,AF2-class (same as evaluator),,,PENDING subtask 1.1-1.3
