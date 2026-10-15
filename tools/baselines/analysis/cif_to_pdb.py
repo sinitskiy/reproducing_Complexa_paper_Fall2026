@@ -134,6 +134,21 @@ def main() -> int:
     ap.add_argument("--batch", help="results dir holding design_*/complex.cif")
     ap.add_argument("--binder-chain", default="A")
     ap.add_argument("--target-chain", default="B")
+    # Added 2026-10-15. With --batch the output used to land in
+    # <batch>/pdb unconditionally, which put gigabytes of converted
+    # structures inside push_staging/ - the directory flatten_results.py owns
+    # and prunes. Two scripts writing one directory is how 45 minutes of GPU
+    # got deleted. --out lets the caller keep them apart; the default is the
+    # old path, so nothing that does not pass it changes.
+    # --out-dir, NOT --out: there is already a positional `out`, and two actions
+    # sharing a dest is silently destructive. argparse processes the nargs="?"
+    # positional even when no positional was given, and writing its default None
+    # overwrites whatever --out had put there. Measured 2026-10-15: score_TrkA_bd
+    # passed --out and the converter wrote to the default path anyway, with no error
+    # and a cheerful "16/16 converted" naming the wrong directory. The sbatch's own
+    # "[ -d $PDBDIR ] || exit 20" is what caught it.
+    ap.add_argument("--out-dir", dest="outdir",
+                    help="where to write pdb/ (default: <batch>/pdb)")
     args = ap.parse_args()
 
     if args.batch:
@@ -161,8 +176,9 @@ def main() -> int:
             print("  designs/design_*/*/results_final/**/*_model_0.cif")
             return 1
         print(f"layout: {layout}, {len(designs)} designs")
-        outdir = root / "pdb"
-        outdir.mkdir(exist_ok=True)
+        outdir = pathlib.Path(args.outdir) if args.outdir else root / "pdb"
+        outdir.mkdir(parents=True, exist_ok=True)
+        print(f"output: {outdir}")
         bad = 0
         for cif in designs:
             # In the flat layout the design name is the parent; in the raw tree the

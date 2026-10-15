@@ -25,8 +25,14 @@ so this reads af2_self/out.sc and af2_mpnn/out.sc and runs both rules over each
 independently. Pooling them would hide which half a number came from.
 
 Usage:
-    python3 score_and_cluster.py --scored <results>/scored --pdb <results>/pdb \\
-        --tmalign <path> --out <results>/scored/summary
+    python3 score_and_cluster.py \\
+        --scored  $ROOT/scored/<target>/<tool> \\
+        --pdb     $ROOT/scored/<target>/<tool>/pdb \\
+        --tmalign <path> \\
+        --out     $ROOT/scored/<target>/<tool>/summary
+
+Scoring output moved out of results/ and push_staging/ on 2026-10-15. See the
+header of runs/30_score_designs.sbatch for why.
 """
 from __future__ import annotations
 
@@ -147,6 +153,34 @@ def ca_coords(pdb: pathlib.Path, chain: str) -> list[tuple[float, float, float]]
 
 
 def tm_score(tmalign: str, a: pathlib.Path, b: pathlib.Path) -> float | None:
+    """Pairwise TM-score. The files are whole complexes; only the binder is compared.
+
+    CLUSTERING_PREREGISTRATION.md says binder chain only, and these are binder+target
+    PDBs, so that looks like a mismatch. It is not, and the reason is worth stating
+    because it is load-bearing rather than obvious: TM-align reads only the FIRST chain
+    of a multi-chain PDB, and `cif_to_pdb.py` and `normalize_pdb_chains.py` both put the
+    binder at chain A, first.
+
+    Measured rather than assumed, on TrkA's four passing designs, whole complex against
+    an explicit binder-only extract:
+
+        design_01+design_03   0.5137   0.5137
+        design_01+design_04   0.5516   0.5516
+        design_01+design_05   0.6517   0.6517
+        design_03+design_04   0.4310   0.4310
+        design_03+design_05   0.4961   0.4961
+        design_04+design_05   0.6363   0.6363
+
+    Identical to four decimals across all six pairs, from genuinely different files
+    (the extracts are 551-785 atoms). The target never enters the comparison.
+
+    IF THE BINDER WERE NOT FIRST this would silently become catastrophic: TM-align would
+    compare two copies of the same target, score near 1.0 for every pair, and collapse
+    every design into one cluster - producing a clean-looking number that is wrong in
+    the most flattering possible direction. The binder-first invariant therefore carries
+    three separate things, not the two recorded in Finding 5: ProteinMPNN's fixed chain,
+    AF2's initial-guess chain order, and this.
+    """
     r = subprocess.run([tmalign, str(a), str(b)], capture_output=True, text=True)
     if r.returncode != 0:
         return None

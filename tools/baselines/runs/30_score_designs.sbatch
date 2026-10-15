@@ -53,16 +53,37 @@ MODE=${3:-both}
 
 ROOT=/scratch/$USER/complexa_week5
 CONDA_ROOT=$ROOT/miniconda3
-# Where the designs live. flatten_results.py stages short-pathed copies under
-# push_staging for the repo push; the run itself writes the deep boltz tree under
-# results. Prefer the staged copy when it is there, because its paths are short enough
-# to survive any later round trip, and fall back to the real tree otherwise. The
-# converter reads both, so this only picks which one.
+# Score the REAL tree, always. Never push_staging.
+#
+# This used to prefer push_staging/$TARGET/$TOOL when it held design_* entries, on the
+# grounds that its paths are short enough to survive a trip through Windows. Two things
+# were wrong with that.
+#
+#   1. The staged copy is a SNAPSHOT, refreshed only when flatten_results.py is run by
+#      hand. Measured 2026-10-15 while both generation jobs were still producing:
+#        results/IFNAR2/boltzdesign1   11 designs     push_staging   6
+#        results/VEGFA/boltzdesign1     8 designs     push_staging   5
+#      Preferring the snapshot would have scored 6 of 11 and 5 of 8 and reported a
+#      success count over the wrong denominator - with nothing erroring.
+#   2. Path length is a Windows limit. Nothing here runs on Windows. The staging exists
+#      for the repo push, which is a different job from scoring.
+#
+# Reading only results/ also means this script and flatten_results.py no longer touch a
+# common directory in either direction.
 RESULTS=$ROOT/results/$TARGET/$TOOL
-if [ -n "$(ls -d "$ROOT/push_staging/$TARGET/$TOOL"/design_* 2>/dev/null)" ]; then
-  RESULTS=$ROOT/push_staging/$TARGET/$TOOL
-fi
-SCORED=$RESULTS/scored
+# Scoring output goes in its OWN tree, never inside $RESULTS.
+#
+# $RESULTS used to be able to resolve to push_staging/$TARGET/$TOOL, which
+# flatten_results.py owns and prunes, and scoring wrote into it. On 2026-10-15 an
+# unconditional rmtree there destroyed TrkA's entire scoring output - 144 scorefile
+# rows, 128 threaded structures, the clustering summary - and cost 45 minutes of GPU.
+#
+# Three separate things now have to fail before that can recur: flatten_results.py
+# deletes only what it creates, $RESULTS no longer points at push_staging at all, and
+# the output lives in a tree nothing else writes to. Any one of them would do; the
+# first one alone depended on one script correctly predicting another's filenames.
+SCORED=$ROOT/scored/$TARGET/$TOOL
+PDBDIR=$SCORED/pdb
 export PATH="$CONDA_ROOT/bin:$ROOT/shared/bin:$PATH"
 mkdir -p "$SCORED"
 echo "designs root: $RESULTS"
@@ -142,7 +163,7 @@ echo "PROGRESS step=1/4 normalise to binder-first PDB"
 case "$TOOL" in
   boltzdesign1)
     "$AF2_PY" \
-      "$ROOT/scripts/analysis/cif_to_pdb.py" --batch "$RESULTS" 2>&1 | tail -20
+      "$ROOT/scripts/analysis/cif_to_pdb.py" --batch "$RESULTS" --out-dir "$PDBDIR" 2>&1 | tail -20
     ;;
   *)
     # AlphaDesign writes to its own repo directory, not into results/ - its config
@@ -160,11 +181,11 @@ except Exception: sys.exit(1)
       || { echo "FATAL: cannot resolve the target pdb for $TOOL/$TARGET"; exit 22; }
     echo "  source: $SRC"
     "$AF2_PY" "$ROOT/scripts/analysis/normalize_pdb_chains.py" \
-      --target "$TARGET_PDB" --batch "$SRC" --out "$RESULTS/pdb" 2>&1 | tail -20
+      --target "$TARGET_PDB" --batch "$SRC" --out "$PDBDIR" 2>&1 | tail -20
     ;;
 esac
-[ -d "$RESULTS/pdb" ] || { echo "FATAL: conversion produced no pdb/"; exit 20; }
-NPDB=$(ls "$RESULTS/pdb"/*.pdb 2>/dev/null | wc -l)
+[ -d "$PDBDIR" ] || { echo "FATAL: conversion produced no pdb/"; exit 20; }
+NPDB=$(ls "$PDBDIR"/*.pdb 2>/dev/null | wc -l)
 echo "  $NPDB complexes ready"
 [ "$NPDB" -gt 0 ] || { echo "FATAL: no pdb files"; exit 21; }
 
@@ -239,7 +260,7 @@ if [ "$MODE" = "mpnn" ] || [ "$MODE" = "both" ]; then
   ( cd "$MPNN_WORK" \
     && PYTHONPATH="$ROOT:$ROOT/dl_binder_design/include:$ROOT/dl_binder_design/mpnn_fr" \
        "$MPNN_PY" "$ROOT/dl_binder_design/mpnn_fr/dl_interface_design.py" \
-         -pdbdir "$RESULTS/pdb" -outpdbdir "$MPNN_OUT" \
+         -pdbdir "$PDBDIR" -outpdbdir "$MPNN_OUT" \
          -seqs_per_struct 8 -relax_cycles 0 -temperature 0.1 \
          -checkpoint_path "$MPNN_WEIGHTS" \
          -checkpoint_name "$SCORED/mpnn.check.point" ) > "$SCORED/mpnn.log" 2>&1
@@ -264,7 +285,7 @@ if [ "$MODE" = "mpnn" ] || [ "$MODE" = "both" ]; then
   # invites rounding it off as "close enough"; a list of which ones does not.
   if [ "$NTHREAD" -ne "$(( NPDB * 8 ))" ]; then
     echo "  SHORT BY $(( NPDB * 8 - NTHREAD )). Structures without 8 threaded sequences:"
-    for f in "$RESULTS/pdb"/*.pdb; do
+    for f in "$PDBDIR"/*.pdb; do
       b=$(basename "$f" .pdb)
       c=$(ls "$MPNN_OUT/${b}_dldesign_"*.pdb 2>/dev/null | wc -l)
       [ "$c" -ne 8 ] && echo "    $b: $c"
@@ -317,7 +338,7 @@ fold_dir () {
 
 # The native category: fold the generator's own structures as they came out.
 if [ "$MODE" = "self" ] || [ "$MODE" = "both" ]; then
-  fold_dir self "$RESULTS/pdb"
+  fold_dir self "$PDBDIR"
 fi
 # The redesigned category: fold the backbones carrying ProteinMPNN's sequences.
 if [ "$MODE" = "mpnn" ] || [ "$MODE" = "both" ]; then
