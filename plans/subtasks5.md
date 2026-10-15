@@ -116,7 +116,7 @@ per-target preprocessing.
 
 ### 1.2 IFNAR2 — same shape as 1.1
 
-**Claimed by:**
+**Claimed by:** Vaibhav Yadav
 
 ### 1.3 VEGFA — same shape as 1.1
 
