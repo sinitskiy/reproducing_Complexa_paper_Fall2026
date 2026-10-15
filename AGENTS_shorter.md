@@ -43,12 +43,8 @@ Use these three tools, exactly as follows:
   LigandMPNN redesign, AlphaFold folding, and Rosetta energy scoring replaced by the shared
   pipeline below.
 - **AlphaDesign** : GitHub, `mjendrusch/alpha-design` @ `bd6dddc8217716926385249e6b4856bc9b6b3f3c`,
-  default settings, `design_max_iter=200` (which is already the default in
-  `examples/template_binder_simple.py`). **Corrected 2026-10-06:** this brief previously said
-  "public Zenodo release (not GitHub)". Both Zenodo records under that name
-  (`10.5281/zenodo.5770456`, `10.5281/zenodo.15208893`) are MD/Rosetta trajectory data, not
-  code. Found independently by two week-3 runs.
-  Disable its built-in sequence redesign replaced by the shared pipeline below.
+  default settings, `design_max_iter=200`. The Zenodo records under that name are trajectory data,
+  not code. Disable its built-in sequence redesign replaced by the shared pipeline below.
 Record the exact repo commit/version and settings you used for each.
  
 ## Your side of the comparison
@@ -69,14 +65,9 @@ on top of this model, using additional compute at sampling time to improve desig
 4. **Tree search** - build a search tree over the generation process and use an explore/exploit
    rule (e.g. UCB-style) to decide which branches to expand.
 5. **Model-seeded refinement** - use this model to produce a starting candidate, then refine it
-   further using one of the baseline tools' own optimization procedure.
+   further using **BindCraft**'s own optimization procedure.
 Choose your own hyperparameters for each (population sizes, branching factors, number of steps,
 etc.) these are not fixed for you. Document whatever choices you make and why.
- 
-For this model specifically, also evaluate its self-generated sequences directly, as a separate
-reported category. **This does not exempt it from the ProteinMPNN step**: the Evaluation pipeline
-below requires both, reported separately. An earlier wording here read as an exemption and was
-resolved the other way by two independent week-3 runs; the evaluation section governs.
  
 ## Targets
  
@@ -109,15 +100,16 @@ repository's own `targets_dict.yaml` gives for entries `05_CD45` through `11_CD4
 table-formatting placeholder, not a real contact point — do not treat it as a biological hotspot,
 and leave the hotspot list empty for this target. The upstream repo declares
 `hotspot_residues: [A1]`; that declaration is wrong for our purposes and this instruction wins.
+
+HER2-AAV is two segments because residues 102–110 are absent from the deposited 1N8Z.
+Insulin here is the 150-residue insulin receptor fragment in 4ZXB chain E, not the 51-residue hormone.
  
 ## Structure retrieval
  
 Use the benchmark-construct files the model repository itself ships, referenced from its own
 `configs/targets/targets_dict.yaml` and bundled under `assets/target_data/`. Do not re-fetch from
-RCSB or AlphaFold DB and slice your own ranges: three separate week-3 runs confirmed that a naive
-single-range slice of 1N8Z silently includes residues 102–110, which are absent from the deposited
-structure, and CbAgo has no AlphaFold DB entry at all (`alphafold.ebi.ac.uk/api/prediction/P0DYD1`
-returns 404). State which file you used for each target.
+RCSB or AlphaFold DB and slice your own ranges; CbAgo has no AlphaFold DB entry at all. State which
+file you used for each target.
 
 If a target's bundled file is genuinely missing, then and only then retrieve an existing structure
 or generate your own AF2 prediction from a stated sequence source, and record which you did and why.
