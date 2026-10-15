@@ -62,11 +62,23 @@ for w in vanilla_model_weights ca_model_weights soluble_model_weights; do
 done
 
 echo "PROGRESS step=3/5 clone dl_binder_design  t=$(( $(date +%s) - START ))s"
-# No pinned commit on record anywhere, so this takes the default branch tip and
-# records what it got. Whoever reviews this should pin it properly; an unpinned
-# evaluator is exactly the thing EVALUATION_PROTOCOL.md section 1 wants declared.
-clone_at https://github.com/nrbennet/dl_binder_design.git dl_binder_design HEAD || exit 21
-echo "  NOTE: dl_binder_design is NOT pinned. Record the commit above and pin it."
+# PINNED 2026-10-15. The first run of this script took the default branch tip and
+# recorded cafa3853 (authored 2024-01-10), which is still that tip - upstream has not
+# committed since. Pinning it therefore changes nothing about what gets installed and
+# everything about whether the next person gets the same evaluator.
+#
+# This is the one component every arm is compared through, so section 1 of
+# EVALUATION_PROTOCOL.md - each arm declares its predictors in writing before runs
+# begin - binds hardest here. A baseline scored against a different evaluator commit
+# is not comparable to one scored against this commit, and nothing in the numbers
+# would show it.
+DL_BINDER_DESIGN_COMMIT=cafa3853
+clone_at https://github.com/nrbennet/dl_binder_design.git dl_binder_design \
+    "$DL_BINDER_DESIGN_COMMIT" || exit 21
+ACTUAL=$(git -C "$ROOT/dl_binder_design" rev-parse --short=8 HEAD)
+[ "$ACTUAL" = "$DL_BINDER_DESIGN_COMMIT" ] \
+  || { echo "FATAL: evaluator is at $ACTUAL, expected $DL_BINDER_DESIGN_COMMIT"; exit 22; }
+echo "  evaluator pinned at $ACTUAL ($(git -C "$ROOT/dl_binder_design" log -1 --format=%cI))"
 
 echo "PROGRESS step=4/5 AF2 environment for the evaluator  t=$(( $(date +%s) - START ))s"
 ENV_YML=$ROOT/dl_binder_design/include/af2_binder_design.yml
@@ -114,8 +126,8 @@ PY
 echo
 echo "===== scoring stack installed in $(( $(date +%s) - START ))s ====="
 echo
-echo "REMAINING, and it is not a command:"
-echo "  dl_binder_design has no pinned commit anywhere in this project. Section 1 of"
-echo "  EVALUATION_PROTOCOL.md requires each arm to declare its in-loop predictors in"
-echo "  writing before runs begin, and the evaluator is the one thing every arm is"
-echo "  compared through. Pin it, record the commit, and put it in the brief."
+echo "Evaluator provenance, to be carried into the brief:"
+echo "  nrbennet/dl_binder_design  $DL_BINDER_DESIGN_COMMIT"
+echo "  dauparas/ProteinMPNN       8907e667"
+echo "  Both pinned. Any baseline scored through a different commit of either is not"
+echo "  comparable to these numbers, and the numbers themselves would not show it."

@@ -94,7 +94,7 @@ commits:
 None of this is charged to any arm: §2.2 excludes weight downloads, environment builds and
 container pulls.
 
-**Claimed by: Thaneesh Shanand**
+**Claimed by: Thaneesh Shanand, Jiahe Cao**
 
 ### 1.1 TrkA — three baselines, reusing the week-4 Complexa curves
 

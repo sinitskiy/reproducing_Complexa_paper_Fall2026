@@ -16,14 +16,30 @@ install/   00_bootstrap.sbatch           miniconda, the four clones, shared AF2 
            02_install_boltzdesign1.sbatch
            03_install_alphadesign.sbatch  the hard one
            04_record_versions.sbatch      the §2.5 / R8 environment record
-           05_install_scoring_stack.sbatch  ProteinMPNN + dl_binder_design, added 10-14
+           05_install_scoring_stack.sbatch  ProteinMPNN + dl_binder_design, both pinned
+           06_fix_torch_cu128.sbatch       torch built for CUDA 13 against a 12.8 driver
+           07_fix_haiku_pin.sbatch         FAILED; kept as the record of why
+           08_fix_haiku_nodeps.sbatch      the one that worked: dm-haiku 0.0.13 --no-deps
+           09_install_af2_evaluator.sbatch the evaluator env, with the PyRosetta deviation
+           10_patch_alphadesign_binder_size.sh  upstream x[50] hardcode; login node, no GPU
 configs/   fix_target_config_paths.py    repoints all 57 configs at a real directory
            upstream/                     the week-3 configs, generators and wrappers
 runs/      10_precompute_msa.sbatch       BoltzDesign1's MSA, on a CPU node, before any GPU
            20_run_baseline.sbatch         one tool on one target, with a cap that binds
+           30_score_designs.sbatch        cif->pdb, ProteinMPNN 8 seqs, AF2 initial guess
+           submit_phase2.sh               BoltzDesign1 + AlphaDesign, minus VEGFA
 analysis/  extract_week4_complexa_arm.py  lifts week 4's curves into the merge table
+           collect_baseline_results.py    raw design counts; never unique successes
+           cif_to_pdb.py                  Boltz mmCIF -> PDB, binder first, both layouts
+           normalize_pdb_chains.py        binder -> chain A, decided by sequence
+           score_and_cluster.py           the success rule and the registered collapse
            TrkA_arms.csv  IFNAR2_arms.csv  VEGFA_arms.csv  checkpoint_grid.csv
 ```
+
+The numbering is chronological, not a dependency order: `06`–`08` and `10` are repairs
+written after a run failed, and each one's header says what it is repairing. `07` failed
+and is kept anyway — it is the evidence for why `08` pins one package at a time with
+`--no-deps` instead of letting the resolver move jax.
 
 ## Order
 
@@ -183,7 +199,7 @@ The environment file is from a 2023 repository that assumed the Anaconda default
 2. **Relax the pins.** Cheap, and wrong for this particular environment: §1 of the protocol requires each arm to declare its predictors in writing, and the evaluator is the one component every arm is compared through. Silently floating its dependencies is the opposite of that.
 3. **Use Proteina-Complexa's own evaluation**, as week 4 did, and accept rebuilding that environment.
 
-Also worth fixing when someone picks this up: **dl_binder_design has no pinned commit anywhere in this project.** `05_install_scoring_stack.sbatch` takes the default branch tip and says so in its log, which is the honest placeholder, not an answer.
+Also worth fixing when someone picks this up: **dl_binder_design has no pinned commit anywhere in this project.** `05_install_scoring_stack.sbatch` takes the default branch tip and says so in its log, which is the honest placeholder, not an answer. *(Done on 2026-10-15 — pinned at `cafa3853`; see "Resolved 2026-10-15" below.)*
 
 **And underneath the solver conflict there is a harder requirement.** `dl_binder_design`'s README, on both of its environments:
 
@@ -205,7 +221,27 @@ There is a way around it, and it is no longer hypothetical — **it has now work
 
 So one could build the AF2 evaluator environment without the conda PyRosetta package and pip-install it the same way the two generators already do. But that is a **deviation from the evaluator's declared environment**, and §1 of `EVALUATION_PROTOCOL.md` requires each arm's predictors to be declared in writing, with the evaluator being the single component every arm is compared through. Deviating silently is exactly what that section exists to prevent.
 
-**Net effect on §1 this week.** The three generators install and can run; the designs they produce are real. Turning those designs into the three numbers (`ipAE`, complex `pLDDT`, binder `scRMSD`) requires an evaluator whose environment either needs a licence credential or needs a documented deviation. **Neither is a thing to decide quietly, so §1 should be reported as "designs produced, scoring blocked" rather than left looking unfinished.**
+**Net effect on §1 at the time the above was written.** The three generators install and can run; the designs they produce are real. Turning those designs into the three numbers (`ipAE`, complex `pLDDT`, binder `scRMSD`) required an evaluator whose environment either needed a licence credential or needed a documented deviation. Neither was a thing to decide quietly, so §1 was reported as "designs produced, scoring blocked".
+
+#### Resolved 2026-10-15, both halves, and what the resolution costs
+
+Everything above stands as the record of what was actually hit. Both blockers have since been cleared, each in a way that has to be carried forward rather than forgotten.
+
+**The solver conflict: gone, and it was a symptom.** Jiahe accepted the Anaconda Terms of Service for `repo.anaconda.com/pkgs/main` and `pkgs/r` on 2026-10-15, which is option 1 above and was always his call, not a script's. `~/.condarc` was then rewritten to `channels: [conda-forge, nvidia, defaults]` with `channel_priority: flexible`. With `defaults` reachable, `af2_binder_design.yml` solved: `conda env create rc=0`, 6.8 GB. The `libjpeg-turbo` conflict never had anything to do with libjpeg-turbo — it was conda-forge being forced to supply a stack the file was never written against. Worth remembering the next time a transitive pin looks like the problem.
+
+**TensorFlow still had to move to pip, for a different reason.** With `defaults` available the solve succeeded but the *link* step did not:
+
+```
+ClobberError: ... path: 'lib/libtensorflow_cc.so', 'include/xla/xla_data.pb.h'
+```
+
+conda-forge ships TensorFlow as `tensorflow-base` plus `libtensorflow_cc`, and at 2.21.0 the two claim the same files. That is a packaging defect in the channel, not a version constraint anything here can satisfy, so `09_install_af2_evaluator.sbatch` moves `tensorflow` from the conda dependencies to the pip block. Same package, same version (`tensorflow 2.21.0`), different packaging.
+
+**PyRosetta: the deviation was taken, and it is named in every artefact that touches it.** The licensed `conda.graylab.jhu.edu` channel needs a username and password in `~/.condarc`. Credentials are not something a script or an assistant should handle on someone's behalf, and Jiahe chose the documented-deviation path rather than registering. So `pyrosetta` is commented out of the conda dependencies and installed through `pyrosetta-installer` — the same credential-free route BoltzDesign1's own `setup.sh` already uses on this cluster. Everything else in the environment is unchanged from upstream.
+
+That sentence is not filed once and forgotten. It is in the header of `09_install_af2_evaluator.sbatch`, printed by that job on completion, repeated in `30_score_designs.sbatch`'s header, and written into `scored/scoring_run.txt` next to every number the pipeline produces. The point of §1 is that a reader of the numbers can see what produced them without going to find out, so the deviation travels with the numbers rather than living in a document beside them.
+
+**The evaluator is now pinned.** `dl_binder_design` is fixed at **`cafa3853`** (authored 2024-01-10), which is also the current tip — upstream has not committed since, so pinning changes nothing about what installs and everything about whether the next person gets the same evaluator. `ProteinMPNN` stays at `8907e667`. `05_install_scoring_stack.sbatch` now checks out the pin, verifies `rev-parse` matches, and fails loudly if it does not. This is the one component every arm is compared through, so a baseline scored against a different commit of either repo is not comparable to these numbers — and nothing in the numbers themselves would show it.
 
 **A calibration observation on the TM-score 0.5 threshold, now that TM-align exists.** Running it on two of our own targets:
 
@@ -277,6 +313,33 @@ Round 6 is the one that stops it. The arithmetic is exact: TrkA's target chain X
 ---
 
 ---
+
+### 5. The three generators disagree about chain order, and getting it wrong does not raise
+
+Found on 2026-10-15, the first time AlphaDesign produced output.
+
+`AGENTS.md` step 1 asks for eight ProteinMPNN-redesigned **binder** sequences per candidate. The way that is expressed in ProteinMPNN is to fix the target chain and let it redesign everything else, which `30_score_designs.sbatch` does with `--chain_list "B"`. That is correct only if B is the target.
+
+Measured, not assumed:
+
+| | chain A | chain B |
+|---|---|---|
+| BoltzDesign1 `complex.cif` | binder | target |
+| AlphaDesign `result_0.pdb` | target, 101 res (TrkA) | binder, 85 res |
+| BindCraft | not yet measured | |
+
+So the same flag means opposite things on the two tools we have output from.
+
+**The failure mode is the dangerous kind.** Fixing the wrong chain does not error, does not warn, and does not produce anything that looks malformed. ProteinMPNN happily redesigns the 101-residue target while holding the binder fixed, AF2 folds the result, and the pipeline reports ipAE, pLDDT and scRMSD for it. Those numbers answer the inverse question — how well can we redesign TrkA against a fixed binder — and nothing downstream can tell that from the intended one. It would have gone into the comparison as a baseline number.
+
+`analysis/normalize_pdb_chains.py` settles it by evidence: whichever chain matches the known target sequence is the target, and the other is the binder. On AlphaDesign's TrkA output the target chain matches at identity 1.00, which is what you would expect from a construct that was never designed. A length-based tie-break is deliberately **not** offered — the entire point is to stop guessing, and binder lengths in our range (50–120) overlap plenty of target lengths.
+
+It refuses in two cases rather than picking:
+
+- **No chain matches the target** (best identity below 0.90). Something other than this target is in the file.
+- **Both chains match the target.** That is a homodimer, and which copy the binder sits on cannot be read off the structure. This is the same class of problem as AlphaDesign on VEGFA in Finding 2, arriving by a different route — worth noting, because it means VEGFA would have been caught here too even if its hotspot ambiguity had not been caught first.
+
+**BindCraft's chain order still needs measuring** once its install finishes. The normaliser handles it either way without being told, but the table above should be completed rather than left with a blank cell.
 
 ## What the runs actually produced
 
@@ -428,9 +491,11 @@ So `20_run_baseline.sbatch` takes `B_MAX_SECONDS` as an overridable variable and
 
 ---
 
-## What is left, and why it needs someone at a terminal
+## What was left when this package was written
 
-**None of this is blocked on a decision — it is blocked on shell access to Explorer, which I do not have.**
+*Kept as written. It was the plan before anything ran; the status block after it is what actually happened. Reading them in that order is the point — items 1–3 turned out to be the easy part.*
+
+**None of this is blocked on a decision — it is blocked on shell access to Explorer.**
 
 1. **Run `install/00`–`03`.** Roughly 1 h, 4 h, 4 h, 6 h of wall time, almost all of it downloading. Nothing is interactive. The logs are written to be readable afterwards by someone who was not watching.
 2. **Run `configs/fix_target_config_paths.py` on the cluster**, after the repo is cloned, so `$USER` resolves. The script prints what it changed and reads back to confirm.
@@ -440,3 +505,63 @@ So `20_run_baseline.sbatch` takes `B_MAX_SECONDS` as an overridable variable and
 6. **Settle `B_max`**, or run with the 3 GPU-h default and label it a proposal in the report.
 
 A first pass can skip AlphaDesign entirely. It is the hardest install, our notes on it were incomplete, and the source paper's own Figure 7 shows it producing almost no unique successes — so it is both the most expensive and the least informative of the three. **BindCraft is the one whose number is worth quoting**, and it additionally unblocks our own search category 5, which `AGENTS.md` defines as refinement using a baseline tool's own optimiser and which week 4 had to run with a repo-internal substitute.
+
+---
+
+## Status on 2026-10-15
+
+### Done
+
+| | |
+|---|---|
+| `00`–`03` installs | run; BindCraft rebuilt once the Anaconda ToS was accepted |
+| `fix_target_config_paths.py` | run on the cluster, 57 configs repointed |
+| `04_record_versions.sbatch` | run on a GPU node, §2.5 record written |
+| `05` scoring stack | ProteinMPNN `8907e667` + dl_binder_design **pinned at `cafa3853`** |
+| `09` AF2 evaluator env | built, 6.8 GB, with the PyRosetta deviation recorded in four places |
+| BoltzDesign1 / TrkA | 16 designs at 94.5% of `B_max` |
+| `cif_to_pdb.py` | 16/16 complexes converted, both directory layouts, apo correctly excluded |
+| `30_score_designs.sbatch` | written: cif→pdb, ProteinMPNN 8 seqs, AF2 initial-guess fold |
+| `score_and_cluster.py` | written: the success rule and the registered collapse, nothing else |
+| AlphaDesign `IndexError` | **upstream bug found and fixed**, see below |
+
+### Running
+
+`bl01_bindcraft` (install), `bl09_af2eval` (PyRosetta retry), `ad_TrkA` (first AlphaDesign run on the patched source). The three BindCraft GPU runs are chained `afterok` behind the install and fire by themselves.
+
+### Item 5 of the old list is now two separate answers
+
+The old item read "check AlphaDesign's chain handling before the VEGFA run". That turned out to be two unrelated problems that happened to surface together.
+
+**VEGFA is still blocked, and permanently so as specified.** Residues 81, 83 and 91 each exist in both chain V and chain W of `1bj1_cropped.pdb`. BindCraft carries the chain inside the hotspot token (`W81,W83,W91`) and BoltzDesign1 carries it in a separate `constraint_target` field, so both are unambiguous. AlphaDesign's `target_index` is a bare `81:83:91` with no chain field anywhere in its config or its wrapper. Running it would target an unknown epitope, possibly the wrong monomer of the homodimer, and produce a number nobody can interpret. Not running it is the result.
+
+**TrkA and IFNAR2 were blocked by something else entirely — an upstream bug, now fixed.** `alphadesign/binder_inputs.py:33` builds the argument string with a hardcoded binder length. The `--sequence` half carries a literal `x[50]`; the `--init_sequence` and `--pdb` halves carry `binder_constraint`, which is `"X" * binder_size` and does honour `--binder_size`.
+
+At `--binder_size 85` against the 101-residue TrkA target the two halves of the same command therefore disagree, 101+50=151 against 101+85=186, and it surfaces far downstream as
+
+```
+IndexError: index 186 is out of bounds for axis 0 with size 151
+```
+
+naming neither the option nor the file responsible.
+
+It is worth ruling out the charitable reading: `x[50]` is not a range with a sampled length. The Lark grammar at `blueprints/blueprint_parser.py:21` is `free: "x[" num "]"` with `num: INT`. One integer, no range form in the grammar at all.
+
+`install/10_patch_alphadesign_binder_size.sh` makes it `x[{binder_size}]` and passes `binder_size` to `.format()`. At the default 50 the patched string is byte-identical to the original, so nothing that previously worked changes; at any other value the unpatched code raises and produces nothing. The patch can only convert a crash into a run. It is applied to the `/scratch` copy with a `.orig` beside it, and verified at three binder sizes before being trusted:
+
+```
+binder_size=50   --sequence says 101+50=151   --init_sequence says 151   ok
+binder_size=85   --sequence says 101+85=186   --init_sequence says 186   ok
+binder_size=120  --sequence says 101+120=221  --init_sequence says 221   ok
+```
+
+The 50 row is the one that matters: it proves the patch is a no-op everywhere the original already worked.
+
+**Carry this with any AlphaDesign number.** The generator is upstream `bd6dddc8` plus that one-line fix. §1 asks for each arm's setup in writing, and a patched generator counts.
+
+### Two things that still need a person
+
+1. **`B_max`.** Still the 3 GPU-h default, still unsettled. Anything reported against it is a proposal, not a measurement, and should be labelled that way.
+2. **The MSA question** in `10_precompute_msa.sbatch`'s closing note — pre-run boltz's own MSA step and keep the `.a3m`, or point it at a local mmseqs2. The first is in scope, the second is not.
+
+Neither blocks the current runs.
