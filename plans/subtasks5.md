@@ -261,14 +261,14 @@ and what did it cost.
 Schema and written design. What gets recorded from each run, and how what the agent claimed
 is compared against what actually happened.
 
-**Claimed by:** Venkat Neelraj Nitta
+**Claimed by: Venkat Neelraj Nitta — DONE, (docs/eval_related_work.md and docs/eval_framework_overview.png)**
 
 ### 5.2 Prototype — Wed
 
 Build it against the runs already on disk: ingest, completeness table, scoring where it can
 be derived, and a console that reads the records. Running it over real runs is the test of 5.1.
 
-**Claimed by:** Venkat Neelraj Nitta
+**Claimed by: Venkat Neelraj Nitta — DONE,( eval/)**
 
 ---
 
