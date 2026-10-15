@@ -281,7 +281,7 @@ Nothing below waits on anything above.
 Continue updating the run documentation against the week-4 runs, which are the first that actually
 reached a GPU and therefore the first worth documenting.
 
-**Claimed by:**
+**Claimed by:** Srushti Patil
 
 ---
 
