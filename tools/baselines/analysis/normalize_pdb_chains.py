@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Relabel a design complex so the binder is chain A and the target is chain B.
+"""Relabel a design complex so the binder is chain A and the target chains follow it.
 
 The three generators do not agree on chain order, and the disagreement is silent:
 
@@ -16,9 +16,19 @@ holds the binder fixed - the exact inverse of the intended experiment. It would 
 error. It would produce a full set of plausible-looking sequences and metrics for a
 question nobody asked.
 
-So the binder is identified by evidence rather than by position: whichever chain
-matches the known target sequence IS the target, and the other one is the binder.
-A length tie-break is deliberately not offered - the whole point is not to guess.
+So the binder is identified by evidence rather than by position: every chain matching
+the known target sequence IS a target chain, and the one that does not is the binder. A
+length tie-break is deliberately not offered - the whole point is not to guess.
+
+Any number of target copies, not two. An earlier version demanded exactly two chains and
+treated "both chains match the target" as undecidable, which was correct while every
+case in hand had two chains: two matching chains leave no binder. With three the logic
+inverts and the case becomes decidable - VEGFA's BoltzDesign1 complexes are a binder plus
+two identical 94-residue copies of the target, and the binder is simply the chain that
+does not match. Targets are lettered B, C, D... after the binder's A.
+
+It still refuses rather than guessing in three situations: no chain matches the target,
+every chain matches it, or more than one chain fails to match.
 
 Usage:
     python3 normalize_pdb_chains.py --target <target.pdb> --batch <dir>  [--out <dir>]
@@ -70,30 +80,44 @@ def identity(a: str, b: str) -> float:
 def normalize(src: pathlib.Path, dst: pathlib.Path, target_seq: str,
               min_identity: float = 0.90) -> dict:
     chains = read_chains(src)
-    if len(chains) != 2:
-        raise ValueError(f"{src.name}: expected 2 chains, found {sorted(chains)}")
+    if len(chains) < 2:
+        raise ValueError(f"{src.name}: expected at least 2 chains, found {sorted(chains)}")
 
     scored = {cid: identity(chain_sequence(lines), target_seq)
               for cid, lines in chains.items()}
-    target_cid = max(scored, key=scored.get)
-    binder_cid = next(c for c in chains if c != target_cid)
+    target_cids = sorted(c for c in chains if scored[c] >= min_identity)
+    binder_cids = sorted(c for c in chains if scored[c] < min_identity)
 
-    if scored[target_cid] < min_identity:
+    # Any number of target copies. An earlier version demanded exactly two chains and
+    # treated "both match the target" as undecidable, which was right while the only
+    # case in hand was a two-chain complex: with two matching chains there is no binder
+    # to find. With three it is decidable and the logic inverts - the chains matching
+    # the target ARE the target, however many, and the one that does not is the binder.
+    # VEGFA's BoltzDesign1 complexes are binder + two identical 94-residue copies.
+    if not target_cids:
         raise ValueError(
-            f"{src.name}: no chain matches the target (best {scored[target_cid]:.2f} "
-            f"< {min_identity}). Chains: "
+            f"{src.name}: no chain matches the target (best "
+            f"{max(scored.values()):.2f} < {min_identity}). Chains: "
             + ", ".join(f"{c}={len(chain_sequence(l))}res/{scored[c]:.2f}"
                         for c, l in chains.items())
             + ". Refusing to guess which one is the binder.")
-    if scored[binder_cid] >= min_identity:
+    if not binder_cids:
         raise ValueError(
-            f"{src.name}: BOTH chains match the target "
-            f"({scored[target_cid]:.2f}, {scored[binder_cid]:.2f}) - this looks like a "
-            f"homodimer target, and which copy the binder sits on cannot be read off "
-            f"the structure. Same class of problem as AlphaDesign on VEGFA.")
+            f"{src.name}: EVERY chain matches the target "
+            + ", ".join(f"{c}={scored[c]:.2f}" for c in sorted(scored))
+            + " - there is no binder here. Refusing to invent one.")
+    if len(binder_cids) > 1:
+        raise ValueError(
+            f"{src.name}: {len(binder_cids)} chains fail to match the target "
+            + ", ".join(f"{c}={scored[c]:.2f}" for c in binder_cids)
+            + " - cannot tell which is the binder. Refusing to guess.")
+
+    binder_cid = binder_cids[0]
+    letters = "BCDEFGHIJKLMNOPQRSTUVWXYZ"
+    plan = [("A", binder_cid)] + [(letters[k], c) for k, c in enumerate(target_cids)]
 
     out, serial = [], 0
-    for new_id, src_cid in (("A", binder_cid), ("B", target_cid)):
+    for new_id, src_cid in plan:
         for line in chains[src_cid]:
             serial += 1
             out.append(f"{line[:6]}{serial:>5}{line[11:21]}{new_id}{line[22:]}")
@@ -104,10 +128,13 @@ def normalize(src: pathlib.Path, dst: pathlib.Path, target_seq: str,
     with dst.open("w", encoding="utf-8", newline="") as fh:
         fh.write("\n".join(out) + "\n")
 
-    return {"binder_chain_was": binder_cid, "target_chain_was": target_cid,
+    return {"binder_chain_was": binder_cid,
+            "target_chain_was": ",".join(target_cids),
             "binder_res": len(chain_sequence(chains[binder_cid])),
-            "target_res": len(chain_sequence(chains[target_cid])),
-            "target_identity": scored[target_cid], "atoms": serial}
+            "target_res": sum(len(chain_sequence(chains[c])) for c in target_cids),
+            "target_chains": len(target_cids),
+            "target_identity": min(scored[c] for c in target_cids),
+            "atoms": serial}
 
 
 def main() -> int:

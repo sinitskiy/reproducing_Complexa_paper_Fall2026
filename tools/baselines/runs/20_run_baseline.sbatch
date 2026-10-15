@@ -38,7 +38,22 @@
 #SBATCH --gres=gpu:h200:1
 #SBATCH --time=04:00:00
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=64G
+# 24G, down from 64G. Measured from sacct MaxRSS on every completed run rather than
+# guessed:
+#   11074806  BoltzDesign1 TrkA   ReqMem 64G   MaxRSS 5400.50M
+#   11093347  AlphaDesign  TrkA   ReqMem 64G   MaxRSS 5875576K
+#   11093652  AlphaDesign  IFNAR2 ReqMem 64G   MaxRSS 6096220K
+#   11097167  scoring, TrkA       ReqMem 32G   MaxRSS 6214432K
+#
+# Every one peaked between 5.4 and 6.2 GB. The 64G request was padding, and it was
+# expensive padding: on 2026-10-15 bd_IFNAR2 and bd_VEGFA sat in PENDING (Priority)
+# while d4053 and d4055 each had two free h200s and 36-48 GB free, because 64G did not
+# fit and 24G would have. The GPU is the scarce resource here; reserving host memory
+# nobody uses is how a job queues behind its own request.
+#
+# 24G is roughly 4x the measured peak, which covers a target several times larger than
+# anything in this set.
+#SBATCH --mem=24G
 #SBATCH --output=%x_%j.out
 #SBATCH --error=%x_%j.out
 

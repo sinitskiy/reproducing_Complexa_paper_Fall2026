@@ -22,6 +22,15 @@ install/   00_bootstrap.sbatch           miniconda, the four clones, shared AF2 
            08_fix_haiku_nodeps.sbatch      the one that worked: dm-haiku 0.0.13 --no-deps
            09_install_af2_evaluator.sbatch the evaluator env, with the PyRosetta deviation
            10_patch_alphadesign_binder_size.sh  upstream x[50] hardcode; login node, no GPU
+           11_wait_for_pyrosetta_mirror.sbatch  superseded by 12; kept as the record
+           12_fix_cert_and_install_pyrosetta.sbatch  east mirror + the intermediate it omits
+           13_pin_numpy_for_jaxlib.sbatch   numpy 1.26.4 and dm-haiku 0.0.13
+           14_fix_biopython_scopdata.sh    Bio.Data.SCOPData, removed in 1.80
+           15_fix_cudnn_for_jaxlib.sbatch  AF2 was on CPU; cuDNN 9 -> 8.9.7.29
+           16_patch_bindcraft_pyrosetta_mirror.sh  written, NOT applied; see its header
+           17_fix_boltzdesign_homodimer_msa.sh  one MSA per sequence, not per chain
+           18_patch_dl_interface_multichain.sh   hold ALL target chains, not just one
+           19_relabel_target_chains.py     13 of 19 targets need the binder to sort first
 configs/   fix_target_config_paths.py    repoints all 57 configs at a real directory
            upstream/                     the week-3 configs, generators and wrappers
 runs/      10_precompute_msa.sbatch       BoltzDesign1's MSA, on a CPU node, before any GPU
@@ -36,10 +45,11 @@ analysis/  extract_week4_complexa_arm.py  lifts week 4's curves into the merge t
            TrkA_arms.csv  IFNAR2_arms.csv  VEGFA_arms.csv  checkpoint_grid.csv
 ```
 
-The numbering is chronological, not a dependency order: `06`–`08` and `10` are repairs
-written after a run failed, and each one's header says what it is repairing. `07` failed
-and is kept anyway — it is the evidence for why `08` pins one package at a time with
-`--no-deps` instead of letting the resolver move jax.
+The numbering is chronological, not a dependency order: `06`–`08` and `10`–`13` are repairs
+written after a run failed, and each one's header says what it is repairing. `07` and `11`
+failed and are kept anyway — `07` is the evidence for why `08` and `13` pin one package at
+a time with `--no-deps` instead of letting the resolver move jax, and `11` is the record of
+what was tried before anyone noticed `pyrosetta_installer` ships a second mirror.
 
 ## Order
 
@@ -341,6 +351,171 @@ It refuses in two cases rather than picking:
 
 **BindCraft's chain order still needs measuring** once its install finishes. The normaliser handles it either way without being told, but the table above should be completed rather than left with a blank cell.
 
+### 6. The evaluator took five separate repairs to reach a usable state, and four of them were dated pins
+
+Written 2026-10-15, after the evaluator environment finally imported everything it needs.
+
+`dl_binder_design`'s `af2_binder_design.yml` is a 2023 file. Standing it up in 2026 produced five failures in a row, each one hidden behind the last. The sequence is worth recording because the shape of it generalises: **an environment file does not describe an environment, it describes a resolution, and a resolution has a date.**
+
+| | what failed | why | fix |
+|---|---|---|---|
+| 1 | `conda env create` unsolvable, blamed `libjpeg-turbo` | the Anaconda ToS had not been accepted, so the solve was forced onto conda-forge alone and had to supply a stack the file was never written against | accept the ToS; the file then solves as written |
+| 2 | `ClobberError` on `lib/libtensorflow_cc.so` | conda-forge splits TensorFlow into `tensorflow-base` + `libtensorflow_cc`, and at 2.21.0 the two claim the same files | move `tensorflow` to the pip block |
+| 3 | PyRosetta download times out | `west.rosettacommons.org` went down, and both routes the yml and BindCraft use point at it | use the east mirror, with the intermediate certificate it omits |
+| 4 | `import jax` → `AttributeError: _ARRAY_API not found` | `jaxlib 0.4.20+cuda12.cudnn89` was compiled against NumPy 1.x; the env had NumPy 2.4.6 because the yml constrains numpy not at all | `numpy==1.26.4` |
+| 5 | `import haiku` → `module 'jax.core' has no attribute 'take_current_trace'` | `dm-haiku` is unpinned in the yml, so pip installed 0.0.17 against jax 0.4.20 | `dm-haiku==0.0.13`, `--no-deps` |
+
+Four of the five (1, 2, 4, 5) are the same failure wearing different clothes: **a pin written at time T, resolved at time T+3 years, against repositories that have moved underneath it.** Numbers 4 and 5 are not deviations from the declared environment — the yml pins `jax[cuda12_pip]==0.4.20` and says nothing about numpy or dm-haiku, because at the time it was written there was nothing to say. 1.26.4 and 0.0.13 are the versions that pin always implied.
+
+Three things this cost that are worth generalising from:
+
+**Each failure hid the next.** Nothing could reveal the haiku problem until jax imported, and jax could not import until numpy was fixed, and the env did not exist until the ToS was accepted. A single "it doesn't work" at the start was five problems in a trenchcoat, and no amount of thinking about the first error would have predicted the fifth.
+
+**The import check was in the wrong place.** `09_install_af2_evaluator.sbatch` verifies every import — in its step 5. Four consecutive runs died at step 4 on the PyRosetta download, so the numpy and haiku problems sat undiscovered for hours while looking like a download problem. A verification stage only earns its keep if the thing it verifies is cheap enough to reach.
+
+**One of the failures was mine, and it looked identical to theirs.** `12` reported `FATAL: pyrosetta not usable` after a completely successful 1.7 GB install, because the verify block asked for `pyrosetta.__version__` and pyrosetta has no such attribute. The `afterok` chain then cancelled the scoring job. A verification step that can fail on its own bugs is a sixth failure mode, and the only defence is to make it check behaviour rather than metadata — the current version imports, calls `init()`, builds a pose and checks its residue count.
+
+### 7. `west.rosettacommons.org` is a single point of failure for two of the three generators
+
+Separable from Finding 6 because it is not about dated pins, and because it will happen again.
+
+BindCraft's `install_bindcraft.sh:106` and `dl_binder_design`'s evaluator environment both obtain PyRosetta, and until 2026-10-15 both did so through `west.rosettacommons.org`. When that host stopped answering at about 02:30 EDT — HTTP 000 after a full 25 s timeout on both of its index paths, resolving to `files.ipd.uw.edu` — two of the three baselines and the entire scoring pipeline were blocked at once. BoltzDesign1 was unaffected only because its PyRosetta had already been installed the previous day, from the same host.
+
+The resolution is in `install/12`, and it is worth stating what it actually was, because "the mirror was down" is only the first half:
+
+- `pyrosetta_installer` carries **two** mirrors and uses the first by default. `_PYROSETTA_RELEASES_URLS_ = [WEST, EAST]`, so `install_pyrosetta(mirror=1)` reaches `graylab.jhu.edu` instead. Nothing in the documentation suggests trying this.
+- The east mirror answers in 0.9 s but fails certificate verification instantly, because **it sends only its leaf certificate and omits the intermediate**. Browsers paper over this by caching intermediates they have seen before; `curl`, `urllib` and `pip` do not. The leaf is valid — `CN=graylab.jhu.edu`, `InCommon RSA OV SSL CA 3`, 2026-05-18 to 2026-12-02 — and names the missing piece in its own AIA extension.
+- Supplying that intermediate and re-verifying is the whole fix. The chain then terminates at `Sectigo Public Server Authentication Root R46`, already one of certifi's 121 roots, so **nothing new is trusted and verification stays complete**. `curl -k`, `--trusted-host` and `ssl._create_unverified_context` would all have "worked" too, by turning verification off on a 1.7 GB download of code that then gets executed as root-adjacent native extensions.
+
+Two smaller things found along the way, both recorded in `12`'s header:
+
+- `openssl s_client` does not honour `http_proxy`/`https_proxy`, and this cluster reaches the outside through one at `10.99.0.130:3128`. Verifying the chain offline worked on the login node and silently produced a 0-byte certificate on a compute node. The check now runs through `urllib`, which is what the installer itself uses.
+- `pyrosetta_installer`'s own wheel path is broken against the east mirror: it cannot read a version from that layout and builds `pyrosetta-0-cp311-cp311-linux_x86_64.whl`, with the version literally `0`. It 404s, falls back to a source tarball, and that did not take either. The `pip --find-links` fallback in `12`'s step 3 is what actually installed the package, which makes that branch load-bearing rather than defensive.
+
+**For the write-up:** the deviation on record is unchanged in substance. PyRosetta comes from RosettaCommons' own public distribution rather than the licensed `conda.graylab.jhu.edu` channel. Only the mirror changed, and all three environments now hold the same build, `2026.39+release.49e05e797c`.
+
+### 8. The two worst problems of the week were both silent, and both were defaults nobody set
+
+Findings 6 and 7 are about things that broke. These two did not break. They worked, produced correct output, and cost ten and forty times what they should have — which is why they survived hours of attention aimed at the things that were failing loudly.
+
+**AF2 ran on CPU while holding an H200.** `30_score_designs.sbatch` was folding at 148–260 s per structure. Nothing errored. The scorefiles were correct; the GPU/CPU comparison afterwards agrees to the third decimal (`result_0`: ipAE 25.594 on CPU, 25.600 on GPU). Only the rate was wrong, and only by a factor of sixteen.
+
+The first hypothesis was XLA recompiling per sequence length, and **measuring killed it**: AlphaDesign's designs are all 85-residue binders on the same 101-residue target, a single shape, and `result_0` took 260 s while `result_1` took 148 s. No speedup on a repeated shape means it was never compilation. Asked on the GPU node itself, via `srun --overlap` into the running job:
+
+```
+CUDA backend failed to initialize: Found cuDNN version 0, but JAX was built
+against version 8904, which is newer.
+jax.devices(): [CpuDevice(id=0)]
+default backend: cpu
+```
+
+`jaxlib 0.4.20+cuda12.cudnn89` is built against cuDNN 8.9.4; pip had installed `nvidia-cudnn-cu12 9.27.0.42`. cuDNN 9 is not API-compatible with 8.x and jaxlib cannot read a version out of it at all, hence `version 0`. `af2_binder_design.yml` pins `jax[cuda12_pip]==0.4.20` and lets that extra pull whatever the index currently offers.
+
+Two things worth taking from it. First, **a CPU answer on the login node is correct and tells you nothing** — the login node has no GPU, so the check has to run inside a GPU allocation. Second, **the verification has to exercise cuDNN specifically**: `install/15` runs a convolution, because a matmul alone passes through cuBLAS with cuDNN still broken and would not have caught this.
+
+After the fix: one XLA compile at 82 s, then **5 s per structure**. The 432 folds that were going to need ten hours now need about forty minutes, and the earlier worry about the six-hour walltime evaporated rather than being solved.
+
+**conda spent four hours on a dependency solve because the fast solver was installed but not enabled.** `install_bindcraft.sh`'s `conda install` of twenty-odd packages with open ranges (`jax>=0.4,<=0.6.0`, `jaxlib>=0.4,<=0.6.0=*cuda*`, `flax<0.10.0`, `numpy<2.0.0`) ran for 3 h 58 m without converging, in state `R` the whole time, with the environment still at 11 packages and 137 MB.
+
+`conda --version` reports 26.7.1 and `conda-libmamba-solver 26.7.0` and `libmamba 2.3.2` are both present in base — but `conda config --show solver` reported nothing set, so every solve was running on the classic solver.
+
+**This corrected an earlier conclusion of ours.** `~/.condarc` carried a note blaming the slow solves on having forced conda-forge as the only channel, written when accepting the Anaconda ToS appeared to fix things. The channel configuration does matter, but it was not the bottleneck; the solver was. Both were changed at once and the first explanation was assumed rather than tested. The note has been corrected in place, with the pre-change file kept at `~/.condarc.before_libmamba.bak`.
+
+**What these two have in common** is the thing worth generalising. Neither was a pin, a version conflict or a missing file. Both were *defaults that nobody chose*: pip's current cuDNN, conda's classic solver. Nothing in any environment file mentions either, so nothing in any environment file could be audited to find them. The only signal in both cases was **a rate that did not match the hardware**, and the only reason either was caught is that the rate was looked at rather than waited through.
+
+Every loud failure this week pointed at itself. These two had to be gone looking for.
+
+### 9. One biological fact — VEGFA is a homodimer — broke four separate things, three of them without erroring
+
+Every other target in this set is a single chain. VEGFA is two identical copies of a 94-residue monomer, and that single difference surfaced four times in four unrelated places.
+
+| | what broke | errors? | fixable? |
+|---|---|---|---|
+| 1 | AlphaDesign cannot say which chain its hotspots are on | no — would run and produce a number | **no** |
+| 2 | `normalize_pdb_chains.py` refused "both chains match the target" | yes, by design | became decidable at 3 chains |
+| 3 | BoltzDesign1 named one MSA per **chain**, so two identical sequences got two MSAs | yes, Boltz rejects the YAML | `install/17` |
+| 4 | `dl_interface_design`'s MPNN stage assumes the target is exactly one chain | no — redesigns half the target | `install/18` |
+
+**1 is the one that stays broken.** AlphaDesign's `target_index` is a bare `81:83:91` with no chain field anywhere in its config or its wrapper, so those residues could be on either copy of the dimer. Running it would produce a design count against an unknown epitope. Finding 2 has the detail; "AlphaDesign cannot be run on VEGFA as specified" is the result.
+
+**2 inverted rather than broke.** The normaliser refused a two-chain complex where both chains matched the target, on the grounds that which copy the binder sits on cannot be read off the structure. That was correct while every case had two chains — two matching chains leave no binder at all. With three chains the logic turns over: whichever chains match the target **are** the target, however many, and the one that does not is the binder. It still refuses when no chain matches, when every chain matches, or when more than one fails to.
+
+**3 was a naming scheme breaking an invariant.** `input_utils.py:314` built `{target}_{chain}_env/msa.npz`. One path per chain is the same as one path per sequence for a monomer, which is why TrkA and IFNAR2 pass this step. For a homodimer it produces two names for one sequence, and Boltz enforces the invariant the naming quietly breaks:
+
+```
+ValueError: All proteins with the same sequence must share the same MSA!
+boltz/src/boltz/data/parse/schema.py:572
+```
+
+`install/17` keys the path on the sequence: the first chain carrying a sequence owns the file, later chains reuse it. The MSA is also computed once rather than twice, which §2.2 wants anyway. VEGFA went from dying at 62 s to producing designs.
+
+**4 is the dangerous one, and it is worth reading closely** because the code looks right.
+
+```python
+masked_chains  = sample_feats.chains[:-1]
+visible_chains = [sample_feats.chains[-1]]
+```
+
+"Design every chain except the last." On `[A, B]` that is exactly "design the binder, hold the target". On `[A, B, C]` it designs **A and B** — the binder plus one copy of the target — and holds only C, while `self.fixed_res` is built from `self.chains[0]` and `self.chains[1]` and never mentions C at all.
+
+Nothing errors. Eight sequences per candidate come out, they thread, they fold, they score. The numbers describe an experiment in which half the target was free to change, which is not the experiment `AGENTS.md` step 1 asks for.
+
+`install/18` inverts it to "design the first chain, hold everything after it", which our normalisers guarantee is correct, and which is byte-identical for two chains — asserted rather than argued:
+
+```
+2 chains: was design=[A]     hold=[C]       -> now design=[A] hold=[B]        unchanged
+3 chains: was design=[A,B]   hold=[C]       -> now design=[A] hold=[B,C]      changed
+4 chains: was design=[A,B,C] hold=[D]       -> now design=[A] hold=[B,C,D]    changed
+```
+
+`cif_to_pdb.py` had the same shape of bug and the same silence: it took exactly two chains and dropped the rest without a word, which on VEGFA writes a well-formed PDB of the binder and **half** the target. The interface in question spans the dimer. It now takes any number of target chains and says how many it found. Regression: TrkA 16/16 byte-identical, VEGFA now 118-residue binder plus 188 residues of target across 2 chains.
+
+**Three of four produced wrong answers rather than errors.** That ratio is the finding, not the individual bugs. A target shape that appears once in nineteen is a shape nothing was tested against, and the failures it produces are mostly the quiet kind.
+
+### 10. Thirteen of nineteen targets would have failed BoltzDesign1, and finding that out was luck
+
+IFNAR2 failed where TrkA succeeded. Sequence lengths matched the MSA dimensions, the MSA matched the structure, the YAML was well formed, the residue counts agreed. The only difference left standing was **which letter the target chain has**:
+
+```
+TrkA    target=X  binder=A   ->  16 designs, scored
+IFNAR2  target=A  binder=B   ->  IndexError, dead in 62 s
+
+IndexError: index 42333 is out of bounds for axis 0 with size 42333
+boltz/src/boltz/data/feature/featurizer.py:342, construct_paired_msa
+  res_type = msa[chain_id].residues[res_start + res_idx][0]
+```
+
+42333 is exactly 411 MSA sequences × 103 residues — one index past the end of the array.
+
+**Established by experiment, not by reading.** IFNAR2's structure was copied with chain A renamed to X, the coordinate columns verified byte-identical, the config's chain fields updated and nothing else touched. It produced a 119-residue binder in eleven minutes. Same sequence, same MSA, same hotspot residue numbers, same coordinates, different chain letter, different outcome.
+
+**The mechanism is still not established, and chasing it was declined.** The obvious explanation — a list indexed in the wrong order — is ruled out: `featurizer.py:177` builds a dict keyed by chain, not an ordered list. Pinning it down would mean instrumenting upstream on GPU time to understand a bug we would route around whatever the answer turned out to be. It is on record as *an upstream defect triggered when a target chain sorts at or before the binder*, and that is enough to act on.
+
+**A correction to our own first proposal.** The fix that came to mind was to make `generate_target_configs.py` hand the binder an earlier letter. It cannot:
+
+```python
+def pick_binder_chain(target_chains):
+    for letter in string.ascii_uppercase:
+        if letter not in target_chains:
+            return letter
+```
+
+That already returns the first free letter. When the target occupies A there is no letter before A, so the binder necessarily sorts second. **The target chains are the thing that has to move**, which means relabelling structures.
+
+`install/19 --check` across all nineteen is the part that matters:
+
+```
+6 already sort binder-first:   HER2-AAV  IL7RA  Insulin  SARS-CoV-2_RBD  TrkA  VEGFA
+13 need relabelling:           BBF-14  BHRF1  Betv1  CD45  CbAgo__PAZ_  Claudin1
+                               CrSAS6  Derf21  Derf7  IFNAR2  PD-1  PD-L1  SpCas9
+```
+
+**Two of the three targets assigned this week were in the safe six.** Had the third been as well, this defect would have sat undiscovered until somebody ran one of the thirteen, and it would have presented then exactly as it presented now: an `IndexError` naming no option, no file and no cause.
+
+`install/19` writes `*_relabelled.pdb` copies with target chains mapped to late letters, sets `binder_id` to A, moves `constraint_target` with the mapping, and **verifies the coordinate columns are byte-identical before using the output**, deleting it and failing if they are not. Originals and `.json.orig` configs are kept beside the copies. For IFNAR2 the whole diff is four lines, all of them chain identifiers — hotspot residue numbers and length bounds are untouched, because residue numbering belongs to the construct and not to the chain's name.
+
+Only BoltzDesign1's configs are touched. BindCraft carries the chain inside its hotspot tokens (`W81,W83,W91`) and AlphaDesign is not run on the affected targets for an unrelated reason, so relabelling their inputs would change what those tokens mean.
+
 ## What the runs actually produced
 
 Measured on Explorer, 2026-10-14. **Total GPU spend across every attempt in this session: about 240 GPU-seconds**, because `--dependency=afterok` and fail-fast scripts meant failures cost seconds rather than hours.
@@ -426,6 +601,247 @@ VEGFA's target is chains V and W, measured earlier as 94 residues each spanning 
 That is a real result and should be reported as one, not as a shortfall. The six blocked questions stay blocked — but the reason is now specific and actionable per tool, rather than "no baseline has ever been run".
 
 ---
+
+## Scored results, 2026-10-15
+
+Everything below was scored on a GPU through the evaluator described above. Anything
+scored before `install/15` ran was computed on CPU and is archived under
+`scored.cpu-run-0443/` rather than reported here — see Finding 8.
+
+### TrkA, BoltzDesign1: 1 unique native, 3 unique after redesign
+
+The first complete baseline number, and it is the one that justifies the whole
+duplicate-collapse rule.
+
+| design | scRMSD | ipAE | complex pLDDT | |
+|---|---|---|---|---|
+| design_01 | 0.559 | 5.137 | 0.934 | **pass** |
+| design_02 | 1.177 | 9.739 | 0.857 | |
+| design_03 | 0.783 | 5.749 | 0.920 | **pass** |
+| design_04 | 0.371 | 4.112 | 0.952 | **pass** |
+| design_05 | 0.567 | 6.801 | 0.918 | **pass** |
+| design_06 | 2.933 | 12.279 | 0.797 | |
+| design_07 | 2.203 | 9.621 | 0.843 | |
+| design_08 | 7.457 | 11.989 | 0.819 | |
+| design_09 | 4.963 | 26.610 | 0.762 | |
+| design_10 | 10.118 | 27.470 | 0.763 | |
+| design_11 | 1.881 | 25.317 | 0.872 | |
+| design_12 | 0.462 | 10.034 | 0.910 | |
+| design_13 | 0.749 | 9.229 | 0.887 | |
+| design_14 | 1.450 | 8.453 | 0.866 | |
+| design_15 | 2.345 | 11.863 | 0.786 | |
+| design_16 | 2.460 | 6.730 | 0.877 | |
+
+Thresholds: scRMSD < 1.5 Å, ipAE < 7, complex pLDDT > 0.9, **all three on the same
+sequence**.
+
+**Then the collapse takes 4 to 1.** All four passing designs link pairwise at
+TM-score ≥ 0.5 and fall into a single cluster:
+
+```
+4 distinct structures behind the passing sequences
+4 pairs linked at TM-score >= 0.5
+unique screen-level successes (upper bound): 1
+cluster sizes: [4]
+members: design_01;design_03;design_04;design_05
+```
+
+Their binder lengths are 59, 84, 68 and 95 residues — substantially different — and
+they still fold to the same architecture. That is the case for collapsing on
+**structure** rather than on sequence or length, and it is why the registered rule
+names TM-score first.
+
+**Reported without the collapse, this number would be four times too large.** Week 4
+hit the same thing harder: 295 raw successes on IFNAR2 against 9 unique. §2.1 is not
+bookkeeping, it is the only thing that makes the count mean what it says.
+
+Three near-misses worth keeping in view, because they show the gate working rather
+than a threshold being generous:
+
+- `design_05` passes at ipAE 6.801 against a cutoff of 7.
+- `design_16` clears ipAE at 6.730 and misses pLDDT by 0.023.
+- `design_12` has the second-best scRMSD in the set (0.462) and a passing pLDDT
+  (0.910), and fails on ipAE at 10.034.
+
+`design_12` is the useful one to quote: on two of three criteria it is among the best
+designs here. The rule is a gate, not a score, so it does not place.
+
+#### And the redesigned category is where it gets interesting: 28 of 128 pass, 3 unique
+
+```
+self: 4/16   pass, 1 unique    cluster 1 (4): design_01 design_03 design_04 design_05
+mpnn: 28/128 pass, 3 unique    cluster 1 (1): design_02
+                               cluster 2 (1): design_12
+                               cluster 3 (5): design_01 design_03 design_04 design_14 design_16
+```
+
+I predicted the 28 passing redesigns would collapse to one or two, on the reasoning that
+eight sequences on one backbone must fold alike. **That was wrong, and the way it was
+wrong is the finding.** The two extra unique successes are `design_02` and `design_12`,
+and both of them **failed as natives**:
+
+```
+design_02   native    scRMSD 1.177   ipAE  9.739   pLDDT 0.857   fail
+            best MPNN scRMSD 0.565   ipAE  6.208   pLDDT 0.913   pass  (1 of 8)
+design_12   native    scRMSD 0.462   ipAE 10.034   pLDDT 0.910   fail
+            best MPNN scRMSD 0.984   ipAE  6.672   pLDDT 0.918   pass  (1 of 8)
+```
+
+Each forms its own cluster, so these are not variants of the architecture that already
+worked — they are two **additional** binding solutions that BoltzDesign1 had already
+found and whose own sequences could not express. The redesign stage is not just
+producing more candidates per design; it is recovering backbones the generator got right
+and the sequence got wrong.
+
+The counter-example is in the same table. `design_05` passes natively at ipAE 6.801, two
+tenths inside the cutoff, and **none of its eight redesigns pass**. A backbone with no
+margin loses it when the sequence changes.
+
+And `design_14` and `design_16` fail natively, pass after redesign, and land in cluster 3
+alongside 01/03/04 — so they are **not** new discoveries, and the collapse says so rather
+than letting them inflate the count.
+
+Across both categories there are three distinct architectures: the 01/03/04 one, found
+both ways; `design_02`'s; and `design_12`'s. That sentence is an observation, not a
+reported metric — AGENTS.md asks for the two categories separately, and a combined
+number would need cross-category clustering, which is a separate step.
+
+One thing the numbers do **not** show: the ipAE range is 4.11–27.47 for natives and
+4.24–27.54 for redesigns. Redesign did not lift the distribution. It moved two
+individual backbones across a threshold they were already near.
+
+### TrkA, AlphaDesign, native sequences: 0 of 48 pass
+
+```
+scRMSD  range  1.08 - 12.24    pass (<1.5):  8
+ipAE    range 18.18 - 26.39    pass (<7):    0
+pLDDT   range 0.633 - 0.766    pass (>0.9):  0
+all three on the same sequence: 0
+```
+
+The middle row is the finding. Eight of the 48 produce a binder whose own fold is
+self-consistent, so AlphaDesign is making stable proteins — but **not one has an
+interface AF2 will credit**, and the best of them is 18.18 against a cutoff of 7. AF2's
+PAE saturates near 31, so 18–26 is not "close to the threshold", it is "no interface
+predicted".
+
+**ProteinMPNN redesign does not rescue it.** All 368 redesigned sequences that scored
+run ipAE 16.45–28.80, against the natives' 18.18–26.39 — the best redesign is 1.7 better
+than the best native and still more than twice the cutoff. pLDDT improves
+(0.633–0.766 native against 0.734–0.821 redesigned) and scRMSD moves in both
+directions, which together say what one would expect: ProteinMPNN gave those backbones
+sequences that fold more convincingly on their own, and changed nothing about whether
+they sit on TrkA. The problem is the backbone, not the sequence on it.
+
+Same target, same evaluator, same budget, same GPU SKU: BoltzDesign1's best native ipAE
+is 4.112 and AlphaDesign's is 18.18.
+
+**The two tools answer the redesign question in opposite directions, and that is the
+most useful comparison in this package:**
+
+| | unique, native | unique, redesigned | what redesign did |
+|---|---|---|---|
+| BoltzDesign1 TrkA | 1 | **3** | unlocked two further architectures |
+| AlphaDesign TrkA | 0 | **0** | 368 sequences, no movement |
+
+Whether redesign helps depends on whether the backbone is on the binding site at all.
+BoltzDesign1's are, so the sequence is the remaining variable and changing it recovers
+designs. AlphaDesign's are not, so a better sequence is a better sequence for a protein
+that is not where it needs to be.
+
+This is consistent with the source paper's own Figure 7, where AlphaDesign contributes
+almost no unique successes, and with its behaviour on IFNAR2, where 2 h 50 m of budget
+produced 4 designs to TrkA's 48. **It should be written up as a measured property of
+the tool on this target, not as a run that needs repeating.**
+
+### A reproducible upstream crash in the MPNN threading step, 16 of 384 — and a zero-byte file that hid two of them
+
+`dl_interface_design.py` wrote 370 of an expected 384 files on AlphaDesign's TrkA
+designs. Two candidates, `result_17` and `result_42`, appeared to produce one sequence
+each instead of eight.
+
+**They produced none.** Both `_dldesign_0.pdb` files are **zero bytes**:
+
+```
+result_17_dldesign_0        0 bytes   ATOM    0
+result_42_dldesign_0        0 bytes   ATOM    0
+result_16_dldesign_0   234981 bytes   ATOM 2889   (a working one, for scale)
+```
+
+The crash happens *inside* `pose.dump_pdb()`, so the file is created and then nothing is
+written to it. Upstream catches the exception and moves to the next structure without
+removing the empty file it just left behind. So the real shortfall is **16 of 384, not
+14**, and the earlier count of "one each" was my own file-count check being fooled by a
+file that exists and contains nothing.
+
+AF2 then skips both without a word. `predict.py`'s `input_check` only verifies that
+residue indices are unique (predict.py:368-380); a zero-byte PDB loads as an empty pose,
+`pose.size()` is 0, the loop body never runs, and the check passes. Nothing is rejected
+— there is simply nothing there. That is why the fold count came out at 368 against 370
+files, and why neither tag appears anywhere in the scoring log. Same two in both independent runs, including the one after the
+working directories were isolated, so it is **not** the `temp.pdb` race.
+
+ProteinMPNN did its part. With `-debug`, on a compute node:
+
+```
+ProteinMPNN generated 8 sequences in 9 seconds
+Traceback (most recent call last):
+  File ".../dl_interface_design.py", line 243, in proteinmpnn
+    self.struct_manager.dump_pose(sample_feats.pose, outtag)
+  File ".../dl_interface_design.py", line 391, in dump_pose
+    pose.dump_pdb(pdbfile)
+RuntimeError:
+  ERROR: ResidueType LEU does not have an atom numbered 1084855138
+  core/chemical/ResidueType.hh:398
+```
+
+`1084855138` is not a plausible atom index; it is uninitialised memory read as an int.
+And the failure is in **writing** the pose, not in threading it — which fits the shape
+of the loop:
+
+```python
+for idx, (seq, score) in enumerate(seqs_scores):
+    sample_feats.thread_mpnn_seq(seq)
+    self.struct_manager.dump_pose(sample_feats.pose, outtag)
+```
+
+One pose object, mutated in place eight times, dumped after each. PyRosetta's internal
+atom bookkeeping evidently comes apart after some particular run of mutations, which is
+why it looks stochastic across candidates and is perfectly reproducible for a given one.
+
+**The inputs are not at fault, checked rather than assumed.** Both failing PDBs were
+compared against `result_16`, which threads all eight: no duplicate atom names within
+any residue, the same atom-name vocabulary, the same 186 residues. Atom totals differ
+(1515, 1518, 1493) only because the side chains differ.
+
+**Not patched, deliberately.** A fix means reloading the pose from disk before each
+threading, which changes the MPNN stage for every candidate on every target to recover
+16 predictions out of 384. The cost of the bug is that two candidates are sampled once
+instead of eight times; the per-sequence table carries fewer rows for them and says so.
+Changing a shared stage mid-campaign to chase 3.6% of one category is the worse trade,
+and it would make the runs before and after incomparable.
+
+Two things are worth a line each in the write-up.
+
+**The MPNN redesign stage silently drops candidates it cannot thread.** Upstream catches
+the exception, prints the class without the message, and carries on. The only reason we
+know which ones is that the job counts and names them.
+
+**A zero-byte file is indistinguishable from a real one in any count of files.** Our own
+shortfall check was a count of files and reported "result_17: 1" for a candidate that had
+produced nothing. `30_score_designs.sbatch` should count non-empty files and drop
+zero-byte PDBs before folding, with both reported — queued behind the run in flight,
+since editing the script does not change a job Slurm has already copied.
+
+This is the third thing this week that kept running while quietly producing less than it
+appeared to, after cuDNN silently falling back to CPU and the threading exception being
+swallowed. See Finding 8: the failures that announce themselves are the cheap ones.
+
+### Still running
+
+AlphaDesign TrkA's redesigned category (384 sequences), BoltzDesign1 TrkA's redesigned
+category (128), AlphaDesign IFNAR2 (4 + 32), and the whole BindCraft column behind its
+install.
 
 ## Budget
 
@@ -519,6 +935,10 @@ A first pass can skip AlphaDesign entirely. It is the hardest install, our notes
 | `04_record_versions.sbatch` | run on a GPU node, §2.5 record written |
 | `05` scoring stack | ProteinMPNN `8907e667` + dl_binder_design **pinned at `cafa3853`** |
 | `09` AF2 evaluator env | built, 6.8 GB, with the PyRosetta deviation recorded in four places |
+| `12` PyRosetta | installed from the EAST mirror after west went down; chain completed with the intermediate graylab omits, and verified before any download |
+| `13` evaluator pins | numpy 1.26.4 and dm-haiku 0.0.13; all eight imports, a jax.numpy round trip and a pyrosetta pose verified |
+| AlphaDesign TrkA | running on the patched source, 40 designs |
+| AlphaDesign IFNAR2 | running, 2 designs — a result, not a stall; see below |
 | BoltzDesign1 / TrkA | 16 designs at 94.5% of `B_max` |
 | `cif_to_pdb.py` | 16/16 complexes converted, both directory layouts, apo correctly excluded |
 | `30_score_designs.sbatch` | written: cif→pdb, ProteinMPNN 8 seqs, AF2 initial-guess fold |
@@ -527,7 +947,25 @@ A first pass can skip AlphaDesign entirely. It is the hardest install, our notes
 
 ### Running
 
-`bl01_bindcraft` (install), `bl09_af2eval` (PyRosetta retry), `ad_TrkA` (first AlphaDesign run on the patched source). The three BindCraft GPU runs are chained `afterok` behind the install and fire by themselves.
+`bl01_bindcraft` is still in its conda solve at 2 h 50 m - a twenty-package install with open version ranges (`jax>=0.4,<=0.6.0`, `jaxlib>=0.4,<=0.6.0=*cuda*`, `flax<0.10.0`, `numpy<2.0.0`) across conda-forge and nvidia. It is not hung: `ps` on c0281 shows the solver in state `R` and burning CPU, and the log has simply had nothing to say since the job started because conda's progress output buffers when it is not writing to a terminal.
+
+It will then fail, and the recovery is already chained rather than waiting on anyone. `install_bindcraft.sh:106` pip-installs PyRosetta from west, which is down, and line 107 exits 1 if the import fails. So `12` runs `afterany` on it to install PyRosetta into the BindCraft env from the east mirror, then `01` reruns - and on that rerun the script's own `pip install pyrosetta` finds the requirement already satisfied and returns without touching the dead host. Upstream's installer needs no patching.
+
+`score_TrkA_bd` is queued at priority 8888 behind other users' jobs. All four h200 nodes are `MIXED` with 7 or 8 of their 8 GPUs allocated; there are no reservations in the system and nothing is drained, so this is ordinary contention.
+
+### AlphaDesign on IFNAR2: 2 designs, and that is the finding
+
+TrkA produced 40 designs in the same wall time that IFNAR2 produced 2, and the reason is not speed. Measured:
+
+```
+IFNAR2   125 iterations    2 completed   best score 0.844, reached once
+         recent scores: 0.47 0.43 0.45 0.21 0.13 0.17 0.29 0.29
+TrkA     175 iterations   40 completed   completed designs score 0.81-0.96
+```
+
+The iteration rates are comparable, so "the 118-residue binder is slower than the 85-residue one" does not explain a 20x gap in output. What the trace shows is an optimisation that touched its acceptance threshold once and then fell back to a third of it. AlphaDesign is not slow on IFNAR2; it is **failing to find designs it will accept**.
+
+That is consistent with the source paper's own Figure 7, where AlphaDesign produces almost no unique successes. **It should be reported as a measured result - N designs, of which M pass the three criteria - and not as an incomplete run.** Expect a single-digit number here, and do not read it as a problem with the setup.
 
 ### Item 5 of the old list is now two separate answers
 
@@ -558,6 +996,59 @@ binder_size=120  --sequence says 101+120=221  --init_sequence says 221   ok
 The 50 row is the one that matters: it proves the patch is a no-op everywhere the original already worked.
 
 **Carry this with any AlphaDesign number.** The generator is upstream `bd6dddc8` plus that one-line fix. §1 asks for each arm's setup in writing, and a patched generator counts.
+
+### BindCraft may not be deliverable, and the reason is a dependency solve
+
+As of 2026-10-15 BindCraft has produced nothing on any target, and the blocker is one
+line of its own installer:
+
+```
+CONDA_OVERRIDE_CUDA=12.8 conda install pip pandas matplotlib numpy<2.0.0 biopython
+  scipy pdbfixer seaborn libgfortran5 tqdm jupyter ffmpeg fsspec py3dmol chex dm-haiku
+  flax<0.10.0 dm-tree joblib ml-collections immutabledict optax jax>=0.4,<=0.6.0
+  jaxlib>=0.4,<=0.6.0=*cuda* cuda-nvcc cudnn -c conda-forge -c nvidia -y
+```
+
+Twenty-odd packages with open version ranges. Two attempts:
+
+```
+classic solver    3 h 58 m   never converged (cancelled)
+libmamba          1 h 45 m   still solving, 99.4% CPU, continuous
+```
+
+**Correcting an earlier conclusion of ours twice over.** `~/.condarc` first blamed the
+slow solves on forcing conda-forge as the only channel; that was wrong, and the note has
+been corrected in place. Enabling libmamba was then expected to fix it, and the honest
+reading now is that it has not - it is still running after nearly two hours at full CPU.
+The problem is the constraint set, not the solver.
+
+A third correction worth recording as method rather than fact: the stall was briefly
+diagnosed from `sacct`'s `TotalCPU`, which read `00:00.031` after 1 h 46 m and looked
+like a hung process. **`sacct`'s TotalCPU and MaxRSS are not populated for a RUNNING
+job** - Slurm aggregates them at completion. The process's own accounting says otherwise:
+
+```
+2793808  R  elapsed 01:44:53  TIME 01:44:21  %CPU 99.4
+twelve seconds later: TIME 01:44:34        -> computing
+```
+
+The same tool was trusted correctly earlier the same night to measure peak memory on
+*completed* jobs, and incorrectly here on a *running* one. Which fields are meaningful
+depends on the job's state.
+
+**If it never converges**, there are two ways out and neither is a script's to choose:
+
+1. **Pin the open ranges.** `jax>=0.4,<=0.6.0` becomes an exact version. It will solve.
+   It is also no longer the environment BindCraft declares, and §1 requires each arm's
+   predictors to be declared in writing - so it is a deviation needing sign-off, not a
+   convenience.
+2. **Report the gap.** "BindCraft could not be installed; its dependency solve did not
+   converge in N hours under either solver" is a result, and week 4's report already
+   carries gaps stated that way.
+
+The job has over a day of walltime left, so nothing needs deciding yet. What should not
+happen is a third solver being tried on the assumption that the last two were the
+problem.
 
 ### Two things that still need a person
 

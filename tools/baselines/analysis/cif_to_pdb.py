@@ -2,8 +2,15 @@
 """Convert BoltzDesign1's output mmCIF to PDB, binder first, for the AF2 evaluator.
 
 `dl_binder_design`'s `af2_initial_guess/predict.py` takes a directory of PDB files and
-expects the binder to be the first chain, so this writes binder then target and
-renames them to A and B regardless of what the source called them.
+expects the binder to be the first chain, so this writes the binder first and renames it
+to A, then every other chain after it as B, C, D... regardless of what the source called
+them.
+
+Any number of target chains, not two. VEGFA is a homodimer and its complexes come out as
+three chains - binder plus two identical copies of the target - and an earlier version
+of this script silently kept only the first of them. That produced a well-formed PDB of
+the binder and half the target, which folds and scores without complaint and describes a
+complex the generator never built.
 
 Written against the real field list in a Boltz `_atom_site` loop, read from a produced
 file on 2026-10-14 rather than assumed:
@@ -65,14 +72,33 @@ def to_pdb(cif_path: pathlib.Path, pdb_path: pathlib.Path,
     chains = {}
     for r in rows:
         chains.setdefault(r["label_asym_id"], []).append(r)
-    if binder_chain not in chains or target_chain not in chains:
-        raise ValueError(f"{cif_path}: wanted chains {binder_chain}/{target_chain}, "
+    if binder_chain not in chains:
+        raise ValueError(f"{cif_path}: no binder chain {binder_chain}; "
                          f"found {sorted(chains)}")
 
+    # EVERY chain that is not the binder is a target chain, however many there are.
+    #
+    # The first version took exactly two, binder_chain and target_chain, and dropped
+    # anything else WITHOUT SAYING SO. VEGFA's first BoltzDesign1 design is three
+    # chains - A 118 res (binder), B and C 94 res each and byte-identical, because
+    # VEGFA is a homodimer - so that version would have written a PDB containing the
+    # binder and half the target, folded it, scored it, and produced correct-looking
+    # ipAE for a complex that is not the one the generator built. The interface in
+    # question spans the dimer.
+    #
+    # Targets keep their file order and are lettered B, C, D... after the binder's A.
+    others = [c for c in chains if c != binder_chain]
+    if target_chain in others:                       # keep the named one first
+        others = [target_chain] + [c for c in others if c != target_chain]
+    if not others:
+        raise ValueError(f"{cif_path}: only one chain ({binder_chain}); nothing to bind")
+
     out, serial = [], 0
-    # Binder first and relabelled A, target second and relabelled B. predict.py keys
-    # "binder" off chain order, so getting this wrong silently scores the wrong chain.
-    for new_id, src in ((("A"), binder_chain), (("B"), target_chain)):
+    # Binder first and relabelled A, targets after it. predict.py keys "binder" off
+    # chain order, so getting this wrong silently scores the wrong chain.
+    letters = "BCDEFGHIJKLMNOPQRSTUVWXYZ"
+    plan = [("A", binder_chain)] + [(letters[k], c) for k, c in enumerate(others)]
+    for new_id, src in plan:
         for r in chains[src]:
             serial += 1
             name = r["label_atom_id"].strip('"')
@@ -94,7 +120,9 @@ def to_pdb(cif_path: pathlib.Path, pdb_path: pathlib.Path,
         fh.write("\n".join(out) + "\n")
 
     return {"binder_residues": len({r["label_seq_id"] for r in chains[binder_chain]}),
-            "target_residues": len({r["label_seq_id"] for r in chains[target_chain]}),
+            "target_residues": sum(len({r["label_seq_id"] for r in chains[c]})
+                                   for c in others),
+            "target_chains": len(others),
             "atoms": serial}
 
 
@@ -145,8 +173,11 @@ def main() -> int:
             try:
                 info = to_pdb(cif, outdir / f"{name}.pdb",
                               args.binder_chain, args.target_chain)
+                extra = (f" across {info['target_chains']} chains"
+                         if info["target_chains"] > 1 else "")
                 print(f"  {name}: binder {info['binder_residues']} res, "
-                      f"target {info['target_residues']} res, {info['atoms']} atoms")
+                      f"target {info['target_residues']} res{extra}, "
+                      f"{info['atoms']} atoms")
             except Exception as exc:                      # noqa: BLE001
                 print(f"  {name}: FAILED - {exc}")
                 bad += 1
@@ -157,8 +188,8 @@ def main() -> int:
         ap.error("give <in.cif> <out.pdb>, or --batch <dir>")
     info = to_pdb(pathlib.Path(args.inp), pathlib.Path(args.out),
                   args.binder_chain, args.target_chain)
-    print(f"  binder {info['binder_residues']} res, target {info['target_residues']} res, "
-          f"{info['atoms']} atoms -> {args.out}")
+    print(f"  binder {info['binder_residues']} res, target {info['target_residues']} res "
+          f"across {info['target_chains']} chain(s), {info['atoms']} atoms -> {args.out}")
     return 0
 
 

@@ -93,7 +93,24 @@ else
   [ "$RC" -eq 0 ] || { echo "FATAL: AF2 evaluator environment build failed"; exit 31; }
 fi
 
-# dl_binder_design expects the AF2 weights under af2_initial_guess/model_weights.
+# dl_binder_design expects the AF2 weights under af2_initial_guess/model_weights, and
+# it is fussier than that sounds. Read off the source rather than guessed:
+#
+#   predict.py:101   self.model_name = "model_1_ptm"
+#   predict.py:114   params_dir = <af2_initial_guess>/model_weights
+#   alphafold/model/data.py:36
+#                    path = os.path.join(data_dir, 'params', f'params_{model_name}.npz')
+#
+# So the file it opens is
+#   af2_initial_guess/model_weights/params/params_model_1_ptm.npz
+# - note the EXTRA 'params' directory inside model_weights, and note that it is the
+# monomer ptm model, not a multimer one. The initial-guess trick runs the monomer
+# model over a concatenated complex.
+#
+# This step never ran on 2026-10-14 because the environment build above failed first,
+# and the omission would not have surfaced until step 3 of 30_score_designs.sbatch, on
+# a GPU node, after ProteinMPNN had already done its work. 30 now checks for the file
+# up front for that reason.
 # Symlink rather than copy: one 5.3 GB set, shared with the generators.
 WEIGHTS_DIR=$ROOT/dl_binder_design/af2_initial_guess/model_weights
 if [ -e "$WEIGHTS_DIR" ] && [ ! -L "$WEIGHTS_DIR" ]; then

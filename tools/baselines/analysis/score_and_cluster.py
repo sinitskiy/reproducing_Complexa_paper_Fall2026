@@ -19,6 +19,11 @@ Three things this will not do, each for a reason already on record:
   * It will not silently use a different threshold. If TM-align is missing it stops,
     because a count with no collapse step is not the quantity the protocol names.
 
+Two categories, never pooled. AGENTS.md step 1 asks for eight ProteinMPNN-redesigned
+sequences AND the generator's own sequence as a separate category, with both reported,
+so this reads af2_self/out.sc and af2_mpnn/out.sc and runs both rules over each
+independently. Pooling them would hide which half a number came from.
+
 Usage:
     python3 score_and_cluster.py --scored <results>/scored --pdb <results>/pdb \\
         --tmalign <path> --out <results>/scored/summary
@@ -76,12 +81,31 @@ COLUMN_ALIASES = {
 IPAE_STORED_SCALE = 31.0
 
 
-def find_scorefile(scored: pathlib.Path) -> pathlib.Path | None:
-    for pat in ("**/*.sc", "**/out.sc", "**/*scores*.csv", "**/*.csv"):
+def find_scorefiles(scored: pathlib.Path) -> dict:
+    """category -> scorefile. Two categories, kept apart on purpose.
+
+    AGENTS.md step 1 asks for eight ProteinMPNN-redesigned sequences AND the generator's
+    own sequence as a SEPARATE category, with both reported. 30_score_designs.sbatch
+    writes af2_self/out.sc and af2_mpnn/out.sc for exactly that reason.
+
+    An earlier version of this function returned the FIRST .sc it happened to find,
+    which would have reported whichever category sorted first as if it were the whole
+    result - and would have looked completely normal doing it.
+    """
+    out = {}
+    for label in ("self", "mpnn"):
+        sc = scored / f"af2_{label}" / "out.sc"
+        if sc.is_file():
+            out[label] = sc
+    if out:
+        return out
+    # Fall back to a single flat scorefile only when the per-category layout is absent,
+    # and say so rather than pretending it is a category.
+    for pat in ("**/out.sc", "**/*.sc", "**/*scores*.csv", "**/*.csv"):
         hits = sorted(scored.glob(pat))
         if hits:
-            return hits[0]
-    return None
+            return {"uncategorised": hits[0]}
+    return {}
 
 
 def read_scores(path: pathlib.Path) -> tuple[list[dict], dict]:
@@ -133,34 +157,20 @@ def tm_score(tmalign: str, a: pathlib.Path, b: pathlib.Path) -> float | None:
     return max(scores) if scores else None
 
 
-def main() -> int:
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--scored", required=True)
-    ap.add_argument("--pdb", required=True)
-    ap.add_argument("--tmalign", default=shutil.which("TMalign") or "TMalign")
-    ap.add_argument("--out", required=True)
-    args = ap.parse_args()
-
-    scored, pdbdir, out = (pathlib.Path(args.scored), pathlib.Path(args.pdb),
-                           pathlib.Path(args.out))
-    out.mkdir(parents=True, exist_ok=True)
-
-    sf = find_scorefile(scored)
-    if sf is None:
-        print(f"FATAL: no scorefile under {scored}. AF2 scoring has not produced one.")
-        return 2
-    print(f"scorefile: {sf}")
+def analyse(label: str, sf: pathlib.Path, pdbdir: pathlib.Path,
+            out: pathlib.Path, tmalign: str) -> tuple[int, str]:
+    """Apply both rules to one category. Returns (exit code, one-line summary)."""
+    print(f"\n{'=' * 70}\ncategory: {label}\nscorefile: {sf}")
     rows, mapping = read_scores(sf)
     print(f"  {len(rows)} rows, columns: {sorted(rows[0]) if rows else '(none)'}")
     print(f"  mapped: {mapping}")
 
     missing = [k for k in ("ipae", "plddt", "scrmsd") if k not in mapping]
     if missing:
-        print(f"\nFATAL: could not find columns for {missing}.")
+        print(f"\nFATAL [{label}]: could not find columns for {missing}.")
         print("Not guessing - a wrong column mapping produces numbers that look fine.")
         print("Inspect the scorefile above and extend COLUMN_ALIASES.")
-        return 3
+        return 3, f"{label}: column mapping failed"
 
     # ---- guard the scale convention before applying any threshold -------------
     raw_ipae = []
@@ -170,13 +180,13 @@ def main() -> int:
         except (ValueError, KeyError):
             continue
     if raw_ipae and max(raw_ipae) <= 1.0:
-        print(f"\nFATAL: every ipAE is <= 1.0 (max {max(raw_ipae):.4f}).")
+        print(f"\nFATAL [{label}]: every ipAE is <= 1.0 (max {max(raw_ipae):.4f}).")
         print("dl_binder_design writes raw Angstroms, so that range means these are")
         print(f"Proteina-Complexa's stored values, which are divided by "
               f"{IPAE_STORED_SCALE:g}. Comparing them")
         print("against 7 directly would pass almost everything. Multiply back first, or")
         print("point this at the dl_binder_design scorefile. Not deciding that here.")
-        return 5
+        return 5, f"{label}: ipAE scale looks wrong"
     if raw_ipae:
         print(f"  ipAE range {min(raw_ipae):.2f}-{max(raw_ipae):.2f} A, consistent with")
         print(f"  raw dl_binder_design output (no /{IPAE_STORED_SCALE:g} applied)")
@@ -200,10 +210,12 @@ def main() -> int:
         if ok:
             passing.append(r)
 
-    print(f"\nsuccess rule (ipAE<{IPAE_MAX}, pLDDT>{PLDDT_MIN}, scRMSD<{SCRMSD_MAX}, "
-          f"same sequence): {len(passing)}/{len(rows)} sequences pass")
+    print(f"\n  success rule (ipAE<{IPAE_MAX}, pLDDT>{PLDDT_MIN}, "
+          f"scRMSD<{SCRMSD_MAX}, same sequence): {len(passing)}/{len(rows)} pass")
 
-    with (out / "per_sequence.csv").open("w", encoding="utf-8", newline="") as fh:
+    cdir = out / label
+    cdir.mkdir(parents=True, exist_ok=True)
+    with (cdir / "per_sequence.csv").open("w", encoding="utf-8", newline="") as fh:
         cols = sorted(rows[0])
         w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore",
                            lineterminator="\n")
@@ -211,29 +223,35 @@ def main() -> int:
         w.writerows(rows)
 
     if not passing:
-        print("\nNo sequence passes all three on the same sequence, so there is nothing")
-        print("to collapse. That is a result: report it as zero screen-level successes,")
-        print("not as a failed run.")
-        (out / "unique_successes.csv").write_text(
-            "cluster_id,members\n", encoding="utf-8", newline="")
-        return 0
+        print(f"  No sequence in '{label}' passes all three on the same sequence, so")
+        print("  there is nothing to collapse. That is a result: report it as zero")
+        print("  screen-level successes, not as a failed run.")
+        (cdir / "unique_successes.csv").write_text(
+            "cluster_id,size,members\n", encoding="utf-8", newline="")
+        return 0, f"{label}: 0/{len(rows)} pass, 0 unique"
 
     # ---- the collapse rule ----------------------------------------------------
-    if not shutil.which(args.tmalign) and not pathlib.Path(args.tmalign).is_file():
-        print(f"\nFATAL: TM-align not found at {args.tmalign}.")
+    if not shutil.which(tmalign) and not pathlib.Path(tmalign).is_file():
+        print(f"\nFATAL [{label}]: TM-align not found at {tmalign}.")
         print("CLUSTERING_PREREGISTRATION.md collapses on TM-score; without the binary")
         print("there is no registered way to turn passing sequences into a unique count,")
         print("and a raw count is not that quantity. Stopping rather than substituting.")
-        return 4
+        return 4, f"{label}: TM-align missing"
 
     tag_col = mapping.get("tag")
-    structures = {}
+    structures: dict = {}
     for r in passing:
         tag = r.get(tag_col, "") if tag_col else ""
-        hit = next((p for p in pdbdir.glob("*.pdb") if p.stem in tag or tag in p.stem), None)
+        hit = next((p for p in pdbdir.glob("*.pdb") if p.stem in tag or tag in p.stem),
+                   None)
         if hit:
             structures.setdefault(hit, []).append(tag)
     print(f"  {len(structures)} distinct structures behind the passing sequences")
+    if not structures:
+        print("  WARNING: none of the passing tags matched a file in --pdb. The count")
+        print("  below would be zero for a bookkeeping reason rather than a scientific")
+        print("  one, so this is reported as a failure instead.")
+        return 6, f"{label}: {len(passing)} pass but no tag matched a structure"
 
     files = sorted(structures)
     parent = {f: f for f in files}
@@ -246,10 +264,10 @@ def main() -> int:
 
     pairs = 0
     for a, b in itertools.combinations(files, 2):
-        tm = tm_score(args.tmalign, a, b)
-        sa, sb = ca_coords(a, "A"), ca_coords(b, "A")
-        # Sequence identity needs sequences, not coordinates; without them the
-        # structural condition alone is applied and that is stated, not hidden.
+        tm = tm_score(tmalign, a, b)
+        # Sequence identity needs the designed sequences, not coordinates; without
+        # them the structural condition alone is applied, and that is stated below
+        # rather than hidden.
         if tm is not None and tm >= TM_MIN:
             parent[find(a)] = find(b)
             pairs += 1
@@ -262,18 +280,59 @@ def main() -> int:
     for f in files:
         clusters.setdefault(find(f), []).append(f)
 
-    with (out / "unique_successes.csv").open("w", encoding="utf-8", newline="") as fh:
+    with (cdir / "unique_successes.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["cluster_id", "size", "members"])
         for i, (_, members) in enumerate(sorted(clusters.items()), 1):
             w.writerow([i, len(members), ";".join(m.stem for m in members)])
 
-    print(f"\nunique screen-level successes (upper bound): {len(clusters)}")
-    print(f"cluster sizes: {sorted((len(v) for v in clusters.values()), reverse=True)}")
-    print(f"\n-> {out}/per_sequence.csv, {out}/unique_successes.csv")
-    print("\nThis is a SCREEN-LEVEL success count, not a validated hit, and it may not")
+    print(f"  unique screen-level successes (upper bound): {len(clusters)}")
+    print(f"  cluster sizes: {sorted((len(v) for v in clusters.values()), reverse=True)}")
+    return 0, (f"{label}: {len(passing)}/{len(rows)} pass, "
+               f"{len(clusters)} unique (upper bound)")
+
+
+def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--scored", required=True)
+    ap.add_argument("--pdb", required=True)
+    ap.add_argument("--tmalign", default=shutil.which("TMalign") or "TMalign")
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+
+    scored, pdbdir, out = (pathlib.Path(args.scored), pathlib.Path(args.pdb),
+                           pathlib.Path(args.out))
+    out.mkdir(parents=True, exist_ok=True)
+
+    found = find_scorefiles(scored)
+    if not found:
+        print(f"FATAL: no scorefile under {scored}. AF2 scoring has not produced one.")
+        print("Looked for af2_self/out.sc and af2_mpnn/out.sc, then any *.sc or *.csv.")
+        return 2
+    print(f"categories found: {', '.join(sorted(found))}")
+    if "uncategorised" in found:
+        print("  NOTE: the per-category layout is absent and a single flat scorefile")
+        print("  was used. Which category it holds is NOT established by this script.")
+
+    worst, summaries = 0, []
+    for label in ("self", "mpnn", "uncategorised"):
+        if label not in found:
+            continue
+        rc, line = analyse(label, found[label], pdbdir, out, args.tmalign)
+        summaries.append(line)
+        worst = worst or rc
+
+    print(f"\n{'=' * 70}\nSUMMARY")
+    for line in summaries:
+        print(f"  {line}")
+    print(f"\n-> {out}/<category>/per_sequence.csv")
+    print(f"-> {out}/<category>/unique_successes.csv")
+    print("\nThese are SCREEN-LEVEL success counts, not validated hits, and they may not")
     print("be ranked against the search arm until a held-out evaluator exists.")
-    return 0
+    print("The two categories are reported separately on purpose - AGENTS.md step 1")
+    print("asks for both, and pooling them would hide which half the number came from.")
+    return worst
 
 
 if __name__ == "__main__":
