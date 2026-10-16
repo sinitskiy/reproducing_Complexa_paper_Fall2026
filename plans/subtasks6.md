@@ -6,14 +6,14 @@ Follows on from $5 in week 5, which closed 5.1 (design) and 5.2 (prototype). The
 ingest prototype in `eval/` runs over all ten runs on disk. Week 6 is implementation: wire up the
 two tools the design names.
 
-### 1.1 Implement and integrate MLflow
+### 1.1 Implement and integrate MLflow — Mon
 
 MLflow holds what the model produced — params, metrics, artifacts and spend, one MLflow run per
 project run.
 
 **Claimed by:** Venkat Neelraj Nitta
 
-### 1.2 Implement and integrate OpenTelemetry
+### 1.2 Implement and integrate OpenTelemetry — Wed
 
 OpenTelemetry holds what the agent did. Nothing reads Claude Code session files today, so this
 item is the adapter: session JSONL → OTel spans, plus a viewer to read them in.
