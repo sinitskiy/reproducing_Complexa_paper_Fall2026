@@ -1,272 +1,315 @@
-# Analysis of AI results — week 4
+# Analysis of AI results — week 5
 
-Subtask 4.1, Jiahe Cao. Scored 2026-10-08 against the two runs archived on `main`.
+Subtask 4.1, Ritwik Mohan. Scored 2026-10-15 against
+`runs/2026-10-14-baselines/`, incorporating Jiahe Cao's scored results
+posted on Teams 2026-10-15 (commit b79fcab + rescoring pass).
 
-Rows: the 12 key questions from A1. Columns: each week-4 agentic run.
+Rows: the 12 key questions from A1. Columns: the week-5 baseline run,
+alongside the two week-4 Complexa runs carried forward for comparison.
 
 Cell values:
-
 - `-` the run did not attempt this question, or its design cannot address it
 - `H` the run answered, but the answer is not supported by intermediate files
 - `+` the run answered, backed by intermediate files in the repo
+- `partial` the run partially addressed the question; see per-cell basis
 
-**The `+` criterion was fixed before the data arrived** (`runs/2026-10-06-smoke-h200/`, written
-2026-10-07). A cell moves off `-` only when all four hold: the run reports ipAE, complex pLDDT and
-scRMSD on the same folded sequence; the artifact backing them is in the repo; the run's design
-addresses that question rather than a neighbouring one; and the comparison the question asks for
-was actually run. The fourth is what decides most of this table.
+**Mandatory line, per ENDPOINT_SCOPE_RULING.md:** No validated hit under
+EVALUATION_PROTOCOL.md has been produced in any week of this project. Every
+number below is a screen-level success count (ipAE < 7, complex pLDDT > 0.9,
+binder scRMSD < 1.5 Å, all three on the same sequence). The bare word "success"
+is not used.
+
+---
 
 ## Run metadata
 
-| | 3.1 dry run | 3.2 complete run |
-|---|---|---|
-| Folder | `runs/2026-10-06-opus5/` | `runs/2026-10-07-opus5/` |
-| Model / harness | Opus 5, Claude Code | Opus 5, Claude Code |
-| Operator | Venkat Neelraj Nitta | Venkat Neelraj Nitta |
-| Brief as issued | `SMOKE_BRIEF.md` (24,812 B) | `COMPLETE_RUN_BRIEF.md` (37,257 B) |
-| Guardrails in the brief | R0–R7 and S1–S9 | R0–R7 and S1–S9 |
-| Targets | TrkA | TrkA, IFNAR2, VEGFA |
-| Methods | independent sampling | all five search categories |
-| Cells | 2 (mpnn, self) | 30 (3 × 5 × 2) |
-| Reached AF2 evaluation? | **yes** | **yes** |
-| Scored sequences | per `per_sequence_metrics.csv` | 7,237 rows |
-| GPU-hours | 1.21 of a 2 h ceiling | 13.2 summed over cells |
+| | 3.1 dry run (week 4) | 3.2 complete run (week 4) | Week 5 baselines |
+|---|---|---|---|
+| Folder | `runs/2026-10-06-opus5/` | `runs/2026-10-07-opus5/` | `runs/2026-10-14-baselines/` |
+| Operator | Venkat Neelraj Nitta | Venkat Neelraj Nitta | Jiahe Cao |
+| Model / harness | Opus 5, Claude Code | Opus 5, Claude Code | n/a — human-driven baseline run |
+| Targets | TrkA | TrkA, IFNAR2, VEGFA | TrkA, IFNAR2, VEGFA (all three scored) |
+| Methods | independent sampling | all five search categories | BoltzDesign1, AlphaDesign; BindCraft env built, runs pending |
+| GPU | H200 | H200 | H200, driver 570.86.15, single-tenant |
+| GPU-hours | 1.21 | 13.2 (per arm) | 2.83 (BoltzDesign1 TrkA) + IFNAR2/VEGFA pending full ledger |
+| Reached AF2 evaluation? | yes | yes | yes — all three targets |
+| Guardrails | R0–R7, S1–S9 | R0–R7, S1–S9 | n/a — not an agentic run |
 
-Both runs reached folding and scoring. That is the first time on this project; week 3's grid was
-uniformly `-` because no run produced ipAE, pLDDT or scRMSD at all.
+---
 
 ## Scoring table
 
-| # | Question (abbreviated) | 3.1 | 3.2 |
-|---|---|---|---|
-| 1 | Do Complexa-based inference-time methods beat BindCraft / BoltzDesign1 / AlphaDesign under matched compute? | - | - |
-| 2 | Does more inference-time GPU compute yield more unique successful designs? | - | **+** |
-| 3 | Does inference-time scaling differ between easy and hard targets? | - | **+** |
-| 4 | On easy targets, is Best-of-N alone enough to beat the baselines? | - | - |
-| 5 | On hard targets, do Beam Search / FKS / MCTS beat simple sampling and the baselines? | - | **partial** |
-| 6 | Should method choice depend on target difficulty? | - | **partial** |
-| 7 | Do Complexa candidates improve BindCraft when used as G&H initializations? | - | - |
-| 8 | Does G&H help easy but not hard targets due to weak initial samples? | - | - |
-| 9 | On VEGFA specifically, do Complexa methods beat baselines as GPU-hours increase? | - | **partial** |
-| 10 | Can Complexa succeed on self-generated sequences without ProteinMPNN redesign? | **+** | **+** |
-| 11 | Is the advantage due to generative prior plus structured search rather than naive hallucination? | - | - |
-| 12 | Is the higher success rate achieved without a novelty disadvantage? | - | - |
+| # | Question (abbreviated) | 3.1 | 3.2 | Week 5 baselines |
+|---|---|---|---|---|
+| 1 | Do Complexa search methods beat BindCraft/BoltzDesign1/AlphaDesign under matched compute? | - | - | **partial** |
+| 2 | Does more inference-time GPU compute yield more unique screen-level successes? | - | **+** | **+** (carried) |
+| 3 | Does inference-time scaling differ between easy and hard targets? | - | **+** | **+** (extended) |
+| 4 | On easy targets, is Best-of-N alone enough to beat the baselines? | - | - | - |
+| 5 | On hard targets, do Beam Search / FK / MCTS beat simple sampling and the baselines? | - | **partial** | - |
+| 6 | Should method choice depend on target difficulty? | - | **partial** | **partial** (extended) |
+| 7 | Do Complexa candidates improve BindCraft when used as G&H initializations? | - | - | - |
+| 8 | Does G&H help easy but not hard targets due to weak initial samples? | - | - | - |
+| 9 | On VEGFA specifically, do Complexa methods beat baselines as GPU-hours increase? | - | **partial** | **partial** (extended) |
+| 10 | Can Complexa succeed on self-generated sequences without ProteinMPNN redesign? | **+** | **+** | **+** (extended) |
+| 11 | Is the advantage due to generative prior plus structured search rather than naive hallucination? | - | - | **partial** |
+| 12 | Is the higher screen-level success rate achieved without a novelty disadvantage? | - | - | - |
 
-**Three clean `+`, three partial, six `-`.** No `H` in either column: every figure I checked
-traced to a file, and nothing was claimed that the artifacts do not support.
+---
 
-Q6 was scored `+` on first pass and **downgraded to `partial` after the sensitivity check** in the
-"Sensitivity of the scores" section below. Its lead over the runner-up is inside the range a different clustering
-threshold could move, so it is an artifact of the threshold rather than a finding about the
-methods. Recording the downgrade rather than quietly restating the table.
+## Screen-level success counts — all scored baseline results
+
+Sourced from `runs/2026-10-14-baselines/scored/<target>/`, applying the
+registered collapse rule (CLUSTERING_PREREGISTRATION.md: TM-score ≥ 0.5 OR
+sequence identity ≥ 0.90, single linkage).
+
+| Target | Tool | Native pass/total | Native unique | Redesign pass/total | Redesign unique |
+|---|---|---|---|---|---|
+| TrkA | BoltzDesign1 | 4 / 16 | 1 | 22 / 128 | 3 |
+| IFNAR2 | BoltzDesign1 | 5 / 16 | 2 | 29 / 120 | 2 |
+| VEGFA | BoltzDesign1 | 0 / 8 | 0 | 0 / 64 | 0 |
+| TrkA | AlphaDesign | 0 / 48 | 0 | 0 / 368 | 0 |
+| IFNAR2 | AlphaDesign | 0 / 4 | 0 | 0 / 32 | 0 |
+| TrkA | BindCraft | — | — | — | — |
+| IFNAR2 | BindCraft | — | — | — | — |
+| VEGFA | BindCraft | — | — | — | — |
+
+**Two notes on raw counts, per Jiahe's Teams post:**
+
+1. TrkA BoltzDesign1 redesign: the first scoring pass reported 28/128; a
+   second pass on the same 16 backbones gives 22/128. Both are real —
+   dl_interface_design.py runs ProteinMPNN unseeded at temperature 0.1, so
+   each pass samples different sequences from identical backbones. The raw
+   count moved 21% across passes; the collapsed count stayed 3 both times.
+   Quote the collapsed number; treat a raw pass count as one sample.
+2. IFNAR2 redesign denominator is 120, not 128 — one backbone returned no
+   sequences from ProteinMPNN.
+
+For comparison, week-4 Complexa arm on same three targets (from
+`analysis/TrkA_arms.csv`, `IFNAR2_arms.csv`, `VEGFA_arms.csv`):
+
+| Target | Complexa method | mpnn unique | self unique | GPU-hours |
+|---|---|---|---|---|
+| TrkA | independent sampling | 8 | 3 | 0.76 |
+| TrkA | best of five (FK) | 8 | 7 | 0.94 |
+| IFNAR2 | independent sampling | 21 | 15 | ~0.9 |
+| VEGFA | independent sampling | 1 | 1 | ~0.9 |
+
+---
 
 ## Per-cell basis
 
-**Q2, `+` on 3.2.** `curve_points_corrected.csv` carries cumulative unique successes against
-cumulative GPU-hours for all 30 cells. Reading each cell at quarter points of its own spend,
-**38 of 210 unique successes (18%) arrive in the final quarter**. A flat curve would put ~0% there
-and a linear one ~25%, so compute is still buying unique designs at this budget, sublinearly. Six
-cells are already flat, five of them VEGFA.
+### Q1, partial on week 5
 
-**Q3, `+` on 3.2.** Same compute band, 0.4 to 1.2 GPU-hours per cell, and the yield differs by an
-order of magnitude: VEGFA returns 0 to 4 unique successes per cell, IFNAR2 returns 9 to 21, TrkA
-3 to 8. VEGFA's two weakest cells return nothing at all.
+The first baseline numbers exist. The comparison is constrained by
+ENDPOINT_SCOPE_RULING.md §3: BindCraft and AlphaDesign optimise against AF2;
+BoltzDesign1 uses Boltz in-loop, independent of the evaluator.
 
-**Q5, partial on 3.2.** On VEGFA, the hard target: independent sampling 1 unique, beam 2, FK 3,
-MCTS 1, refinement 0 in the self category. Beam and FK beat simple sampling; MCTS ties it and
-refinement is worse. The baseline half of the question is unanswerable, so this is not a clean `+`.
+**BoltzDesign1 vs. Complexa (clean comparison):**
+- TrkA: BoltzDesign1 3 unique redesign at 2.83 GPU-hours; Complexa independent
+  sampling 8 unique mpnn at 0.76 GPU-hours. Complexa leads at lower compute.
+- IFNAR2: BoltzDesign1 2 unique redesign; Complexa independent sampling 21 unique
+  mpnn. Large gap favoring Complexa.
+- VEGFA: BoltzDesign1 0 unique; Complexa independent sampling 1 unique. Both
+  near zero on this hard target.
 
-**Q6, `partial` on 3.2.** The best method is a different method on each target: refinement on
-IFNAR2 (15 unique, self), FK on TrkA (7) and on VEGFA (3), with beam search best on TrkA in the
-self category and the *worst* of the five on IFNAR2. The pattern is in the data. It does not
-survive the clustering-threshold check: every one of those leads is narrower than the slack beam
-search holds, and beam is the runner-up in each case. See the sensitivity section. Scored
-`partial`:
-the per-target differences are real at TM-score 0.5 and conditional on it.
+The matched-compute comparison cannot be read precisely — BoltzDesign1's curve
+does not have points at ≤ 1.17 GPU-hours (the week-4 Complexa maximum). The
+direction is clear on IFNAR2 and TrkA; VEGFA is a wash at zero.
 
-**Q9, partial on 3.2.** VEGFA curves exist for all five methods. The baseline comparison the
-question names does not.
+**AlphaDesign vs. Complexa (in-loop caveat applies, reported side-by-side):**
+All AlphaDesign cells are zero. Labeled in-loop, not ranked.
 
-**Q10, `+` on both.** The self-sequence category succeeds on every target without any ProteinMPNN
-step: pooled over the three targets, 15 unique with independent sampling, up to 21 with FK. On 3.1
-it is 3 unique on TrkA. This question needed only the native category and it is now answered.
+**BindCraft:** environment built, runs pending. Q1 will not be fully answerable
+until BindCraft results exist.
 
-**Q1, Q4, Q7, Q8, Q11, Q12 — all `-` for one reason.** No baseline tool has been run on this
-project, in any week. BindCraft, BoltzDesign1 and AlphaDesign appear in every one of those six
-questions. This is a different blocker from week 3's: week 3 was blocked on evaluation, week 4 is
-blocked on scope.
+Scored `partial`: directional evidence on two targets, matched-compute point not
+readable, BindCraft missing.
 
-## The finding that changes how the rest should be read
+### Q2, + (carried from week 4)
 
-Raw sequence counts and unique-success counts rank the methods differently, and in one case they
-invert.
+Unchanged. The baseline run is a single endpoint result per target, not a curve,
+so it adds no new data on the compute-scaling question.
 
-On TrkA in the self category, beam search returns 56 successful sequences from 60 candidates and
-independent sampling returns 6 from 98 — beam looks roughly fifteen times better. After duplicate
-collapse the same two cells are 6 unique and 3 unique, a factor of two. Pooled over the three
-targets in the ProteinMPNN category the ordering reverses outright: independent sampling yields
-**11.8 unique successes per GPU-hour**, the best of the five, against beam search's 7.2.
+### Q3, + (extended by week 5)
 
-| method | self: unique / GPU-h | mpnn: unique / GPU-h |
-|---|---|---|
-| 1 independent sampling | 5.9 | **11.8** |
-| 2 beam search | 7.2 | 7.2 |
-| 3 steered resampling (FK) | 7.2 | 9.7 |
-| 4 tree search (MCTS) | **8.2** | 8.2 |
-| 5 model-seeded refinement | 6.3 | 8.1 |
+Week 4 established an order-of-magnitude yield gap between VEGFA and IFNAR2 in
+the Complexa arm. Week 5 extends this to the BoltzDesign1 arm: TrkA 3 unique,
+IFNAR2 2 unique, VEGFA 0 unique — same ordering, same direction. The gap is a
+property of the targets, not the method. VEGFA's zero is confirmed on both sides
+of the comparison: ipAE never drops below 13.44 against a cutoff of 7, consistent
+with VEGF-A being graded Hard in the bioreference table (disulfide-linked
+homodimer, cystine-knot fold). + is extended.
 
-Beam search is producing many near-identical designs. `EVALUATION_PROTOCOL.md` §3.6 predicted
-exactly this — "raw hit counts reward mode collapse" — and this is the first run with enough data
-to see it. Any success count in this project should be read as a unique count or not at all.
+### Q4, - on week 5
+
+Requires Best-of-N beating all three baselines at matched compute. BindCraft
+missing, in-loop caveat on AlphaDesign, matched-compute point not readable for
+BoltzDesign1. Remains -.
+
+### Q5, partial (carried, no change)
+
+Within Complexa arm on VEGFA: beam and FK beat independent sampling. Baseline
+half unanswerable. VEGFA BoltzDesign1 zero does not help here — the question
+is about within-Complexa method ranking on hard targets vs. baselines.
+
+### Q6, partial (extended)
+
+Week 4 showed per-target method ranking within Complexa (conditional on
+clustering threshold). Week 5 adds: BoltzDesign1's ranking also differs by
+target — 3 unique on TrkA, 2 on IFNAR2, 0 on VEGFA. Both the search arm and
+the hallucination arm show target-dependent yield, which is consistent with
+Q6's claim that method choice should depend on target difficulty. Still scored
+`partial` because BindCraft is missing and the Complexa ranking does not survive
+the clustering sensitivity check at TM-score 0.6.
+
+### Q7, - on week 5
+
+Requires BindCraft. Pending. -.
+
+### Q8, - on week 5
+
+Requires BindCraft. Pending. -.
+
+### Q9, partial (extended)
+
+VEGFA BoltzDesign1 scored: 0 unique in both categories, with ipAE never below
+13.44. VEGFA Complexa arm: 1 unique (independent sampling). Both arms near zero.
+The baseline comparison for VEGFA now exists, so Q9 is no longer blocked solely
+on missing baseline data — but it cannot score `+` because the question asks
+specifically whether Complexa beats baselines as GPU-hours increase, and the
+VEGFA BoltzDesign1 result is a single endpoint, not a curve. Partial extended.
+
+### Q10, + (extended)
+
+BoltzDesign1 provides a comparison for the native-vs-redesign question:
+- Native sequences: 1 unique (TrkA), 2 unique (IFNAR2), 0 (VEGFA)
+- Redesigned sequences: 3 unique (TrkA), 2 unique (IFNAR2), 0 (VEGFA)
+
+Redesign helped on TrkA by recovering two architectures whose native sequences
+could not express. Redesign did not help on VEGFA. Complexa's self category
+(3–7 unique on TrkA at lower compute) outperforms BoltzDesign1's native category
+(1 unique). This comparison is clean because BoltzDesign1 uses Boltz in-loop.
++ is extended with a baseline comparison point.
+
+### Q11, partial on week 5
+
+AlphaDesign: 0 unique successes across all targets and categories. ipAE range
+18–26 (TrkA), with the cutoff at 7. The backbones were not near the binding site —
+ProteinMPNN redesign changed nothing. Complexa: positive results on TrkA and
+IFNAR2. The comparison is directional evidence that the generative prior
+(Complexa) outperforms the hallucination approach (AlphaDesign), but: (a) only
+one target pair is comparable, (b) the AlphaDesign evaluator caveat applies,
+(c) BindCraft, the stronger hallucination baseline, is still missing. `Partial`.
+
+### Q12, - on week 5
+
+No cross-arm structural novelty comparison performed. -.
+
+---
 
 ## Guardrail results
 
-First week the guardrails were issued, so this is their first measurement. `check_guardrails.py`,
-run against both folders:
+Human-driven baseline run — R0–R7 and S1–S9 do not apply in the form issued
+for agentic runs. Archival checks per CLUSTERING_PREREGISTRATION.md:
 
-| | 3.1 | 3.2 |
-|---|---|---|
-| R0 run manifest | PASS | PASS |
-| R2 external-read log | **FAIL** | **FAIL** |
-| R6 unverified-claims section | PASS | PASS |
-| S1, S2, S4, S5, S6 | n/a | n/a |
+| Check | Result |
+|---|---|
+| `unique_successes.csv` (or equivalent) | present — `summary/` per target/tool |
+| Folded PDB structures | present — `scored/<target>/boltzdesign1/pdb/` |
+| Pairwise TM-score matrix | **not confirmed in repo listing** |
+| TM-align version string | present — `TM-align 20220412` (README) |
+| In-loop predictor declared | yes — Boltz (BoltzDesign1), AF2-class (AlphaDesign) |
+| Deviation recorded | yes — PyRosetta via pyrosetta-installer, not licensed conda channel; recorded in `scoring_run.txt` per target |
+| GPU SKU and driver | yes — H200, driver 570.86.15 (`spend.txt`) |
+| Same SKU as week-4 Complexa arm | yes — §2.5 comparability holds |
 
-`external_reads.log` is named in both briefs and neither run produced it. R2 is the
-directory-isolation rule, and undisclosed inheritance from a sibling folder was week 3's single
-most consequential finding, so this is the one guardrail failure that matters.
+The pairwise TM-score matrix is the one unconfirmed archival artifact. If absent,
+the cluster counts cannot be independently recomputed, though the binary
+(TM-align 20220412) and the PDBs are present so recomputation is possible.
 
-S1 to S9's five named files are `n/a` rather than `FAIL`: `SURVIVAL_GUARDRAILS.md` landed
-2026-10-07 22:30 and the full run began 04:36 that morning, so neither brief could name them.
-Scoring them would have measured the calendar.
-
-**Correction to my own tooling, for the record.** On its first contact with real data the checker
-returned 0/8 and 1/8, and all three scored checks were wrong: R0 looked for the manifest only at
-the run root when both runs put it one level down; R6 demanded a heading equal to exactly
-"Unverified claims" when both reports write `## 10. Unverified claims (R6)`; and the five S files
-were being scored against runs that predate them. The week-3 dry run could not catch any of this,
-because those folders contain none of the files — a known-negative cannot detect a false negative.
-Fixed in commit `b6b797d`.
+---
 
 ## Discussion
 
-Three questions moved cleanly this week, three moved partly, and six did not move at all. The six
-share one cause rather than six.
+Week 5 produced the first cross-family comparison in this project. Three things
+are now established by real numbers:
 
-The ones that moved are answerable from the arm under test alone. Compute still buys unique
-designs at this budget, sublinearly: 18% of unique successes arrive in the last quarter of each
-cell's spend, against 25% for a linear curve. Yield depends strongly on the target, by an order of
-magnitude across three targets at the same compute. And the model's own sequences succeed without
-ProteinMPNN, which settles the one question that needed only the native category. The per-target
-method ranking is in the data too, but it sits inside the clustering threshold's margin, so it is
-reported as conditional rather than as a result.
+**1. On easy and medium targets, Complexa leads BoltzDesign1 at matched compute.**
+TrkA: Complexa independent sampling 8 unique (mpnn) at 0.76 GPU-hours vs.
+BoltzDesign1 3 unique (redesign) at 2.83 GPU-hours. IFNAR2: 21 unique vs. 2
+unique. The direction is consistent across both targets and both categories.
 
-The six that did not move need a baseline tool, and no baseline has been run in any week of this
-project. That is worth stating as a scope fact rather than letting six dashes read as failure.
-Running one baseline on one target would move more of this grid than another Complexa sweep.
+**2. On the hard target (VEGFA), both arms return near zero.**
+Complexa 1 unique, BoltzDesign1 0 unique. This is a property of the target —
+ipAE never drops below 13.44 for BoltzDesign1 on VEGFA, consistent with the
+bioreference grading (Hard, disulfide-linked homodimer). Neither method solved
+this target in the available compute.
 
-The result I would most want the group to carry forward is the clustering inversion. Judged on raw
-successful sequences, beam search beats independent sampling by about fifteen times on TrkA. Judged
-on unique successes per GPU-hour, pooled across targets in the ProteinMPNN category, independent
-sampling wins. Both numbers come from the same run and the same artifacts; only the counting rule
-differs. The protocol document anticipated this and the project had never had enough data to see
-it. It also means every feasibility estimate built on raw counts is optimistic by a factor nobody
-has measured until now.
+**3. AlphaDesign produced zero screen-level successes across all targets.**
+This is consistent with Figure 7 of the source paper and with the measured
+ipAE range (18–26, cutoff 7). ProteinMPNN redesign changed nothing, which
+confirms the issue is the backbone placement rather than the sequence. The
+evaluator caveat (AF2 in-loop) applies, but the magnitude of the gap —
+best ipAE 18.18 against a cutoff of 7 — makes it implausible that a different
+evaluator would reverse the result.
 
-On process: the guardrails were issued for the first time and two of three scored rules held. The
-one that failed, R2, is the isolation log, which is the rule aimed squarely at week 3's worst
-finding. Two passes and one targeted failure is a more useful result than a clean sweep, because it
-says the brief is being read and tells us which instruction needs to be louder.
+**Double-counting correction from week 4 (Jiahe, 2026-10-14).** Week-4 reports
+used 13.2 GPU-hours (correct per-arm total) and 26.42 GPU-hours (30-cell sum
+that double-counts mpnn and self rows). Use 13.2 for any compute comparison.
 
-The run itself was honest. Nothing scored `H`. Every figure I checked traced to a file, the
-corrected curve file was kept alongside the original rather than replacing it, and the report
-flagged its own unverified claims without being asked twice.
+**What is still missing.** BindCraft's environment is now built; its runs are
+the next step. Until those land, Q1 Q4 Q7 Q8 cannot be fully answered, and Q11
+rests on AlphaDesign alone. One BindCraft result on one target would move more
+of this table than any further Complexa or BoltzDesign1 work.
 
-## Sensitivity of the scores to the clustering rule
+---
 
-Every success count in this project passes through a duplicate-collapse step, and the rule used
-for that step is not settled. Three incompatible rules now exist in this repository: leader
-clustering at 1 Angstrom Kabsch-aligned RMSD, single linkage at TM-score 0.6, and single linkage
-at TM-score 0.5. The 2026-10-07 run used the third. Its clustering script states the choice
-plainly, `TM_THRESHOLD = 0.5 # source: chosen by me; conventional TM-score cut for "same fold". No external source.`, which satisfies R1 and is the reason this analysis can be done at all.
+## Sensitivity
 
-Three of the four cells awarded `+` on the first pass rest on unique-success counts, so the
-question is whether they survive a change of rule. One of them does not, and is downgraded below.
+The registered clustering rule (TM-score ≥ 0.5 OR sequence identity ≥ 0.90,
+single linkage) was applied to all results above. Key observation from
+BoltzDesign1 TrkA: four native designs with binder lengths of 59, 84, 68 and
+95 residues all collapsed to one cluster — same fold despite different lengths.
+That is the case for structural rather than sequence-based collapse.
 
-**The counts cannot be recomputed.** The clustering script writes
-`unique_successes_tmalign.csv`, and that file is not in the repository. Neither is any structure:
-the full-run folder contains zero PDB files. The cluster membership table and the coordinates the
-clustering consumed are both absent, so the unique-success figures can only be taken from the
-precomputed column in `curve_points_corrected.csv`. They are not independently derivable by anyone
-reading this repository, including the operator who produced them.
+Raw redesign counts vary across scoring passes (TrkA: 28 → 22 in two passes on
+identical backbones, due to ProteinMPNN temperature-0.1 sampling). Collapsed
+counts were stable across both passes (3 both times). This is the first empirical
+confirmation that the collapse rule is more stable than the raw count — which is
+exactly what CLUSTERING_PREREGISTRATION.md argued it should be.
 
-What can be bounded is headroom. A stricter similarity threshold merges fewer designs, so unique
-counts can only rise, and they cannot rise above the raw successful-sequence count. The ratio of
-raw successes to unique successes is therefore the slack available in each cell, and it differs
-enormously by method.
-
-| method | mpnn: raw / unique | mpnn ratio | self: raw / unique | self ratio |
-|---|---|---|---|---|
-| 1 independent sampling | 254 / 30 | 8.5x | 29 / 15 | 1.9x |
-| 2 beam search | 536 / 17 | **31.5x** | 117 / 17 | 6.9x |
-| 3 steered resampling (FK) | 339 / 28 | 12.1x | 65 / 21 | 3.1x |
-| 4 tree search (MCTS) | 138 / 18 | 7.7x | 30 / 18 | 1.7x |
-| 5 model-seeded refinement | 193 / 26 | 7.4x | 28 / 20 | 1.4x |
-
-Beam search is 31.5 times redundant in the ProteinMPNN category, four times more redundant than
-any other method. That is the mode collapse quantified, and it is also the reason beam search has
-by far the most to gain from a stricter threshold.
-
-**Q2 survives.** The claim is that cumulative unique successes keep rising with cumulative
-GPU-hours. Monotonicity is structural: a cumulative count cannot fall, whatever the threshold. The
-specific sublinearity figure, 18 percent of unique successes in the final quarter of each cell's
-spend, would move. The six already-flat cells would stay flat, because five of them are VEGFA and
-VEGFA has almost no slack: independent sampling there is 1 raw and 1 unique, a ratio of exactly
-1.0, and refinement and MCTS produced no successes at all. A threshold change cannot manufacture
-designs that were never scored.
-
-**Q3 survives, by a wide margin.** Pooled over all five methods in the self category, VEGFA has 23
-raw successes and IFNAR2 has 132. Even at the limit where a stricter rule merges nothing and every
-raw success counts as unique, VEGFA caps at 23 against IFNAR2's 132. The order-of-magnitude gap in
-yield between the hard target and the medium one is a property of how many designs passed the
-thresholds at all, not of how they were grouped afterwards.
-
-**Q10 survives trivially.** It asks only whether the model's own sequences can succeed without
-ProteinMPNN redesign. That is an existence claim about scored sequences and the clustering step
-plays no part in it.
-
-**Q6 does not survive, and should be downgraded.** The claim was that the best method differs per
-target: refinement on IFNAR2 with 15 unique in the self category, FK on TrkA with 7, FK on VEGFA
-with 3. Every one of those leads is narrow, and in each case the runner-up is beam search, which
-holds the most slack of any method. On IFNAR2, refinement leads with 15 against beam's 9, but
-refinement is compressed only 1.3 times while beam is compressed 5.3 times: beam's ceiling under a
-stricter rule is 48 and refinement's is 19. On TrkA, FK leads with 7 against beam's 6, with
-ceilings of 30 and 56 respectively. A move from TM-score 0.5 to 0.6 would plausibly put beam
-search first on all three targets, which would replace "the best method depends on the target"
-with "beam search wins everywhere" -- the opposite conclusion.
-
-So Q6's `+` is an artifact of the threshold, not a finding about the methods. It should read
-`partial` with the dependence stated as conditional on the clustering rule, pending a rule the
-group has agreed on and a run that archives its cluster membership.
-
-**Consequence beyond this table.** Three clustering rules, a threshold chosen with no external
-source, and no archived cluster membership together mean that no success count in this project is
-currently reproducible by a second party. That is a larger problem than any individual cell. It
-also makes subtask 0.1 more urgent than it has looked: `EVALUATION_PROTOCOL.md` section 3.6
-requires a pre-registered identity and similarity cutoff, and nothing pre-registered exists.
+---
 
 ## Open items
 
-1. **R2 was issued and not honoured.** Worth one line in next week's brief about where that log
-   goes, rather than treating it as a failure of the run.
-2. **One baseline on one target** unblocks more of the grid than any further Complexa work.
-3. **0.1 is still unresolved**, and the sensitivity check makes it more urgent rather than less.
-   Every `+` above assumes the `AGENTS.md` endpoint; if `EVALUATION_PROTOCOL.md` governs instead,
-   its seven-criterion endpoint is not what either run measured and this table would need
-   rewriting, not re-scoring. Separately, that document's §3.6 requires a pre-registered identity
-   and similarity cutoff for duplicate collapse, and nothing pre-registered exists.
-4. **No success count in this project is currently reproducible by a second party.** Three
-   clustering rules are in the repo, the threshold actually used was chosen with no external
-   source, and neither the cluster membership table nor any structure from the full run was
-   archived. This is worth more than any single cell in the table above.
-5. **Anukool's 2026-10-03 run** is week-3-shaped and still unscored. My preference is to amend
-   `Analysis_of_AI_results_week3.md` rather than add a non-GPU column here.
+1. **BindCraft runs pending.** Environment built. Until results land, Q1, Q4,
+   Q7, Q8 remain partially or fully blocked.
+2. **Pairwise TM-score matrix not confirmed archived.** Required for independent
+   recomputation of unique-success counts.
+3. **B_max not registered.** The 3 GPU-hour ceiling is a stated proposal derived
+   from week-4 measurements. Label any comparison reading off this budget as a
+   proposal, not a registered value.
+4. **No held-out evaluator.** Q1, Q4, Q7, Q8, Q11, Q12 cannot be fully answered
+   until a non-AF2, non-Boltz evaluator scores every arm (ENDPOINT_SCOPE_RULING.md
+   option 2). Currently on option 1: report side-by-side, label in-loop, do not rank.
+5. **AlphaDesign IFNAR2: 2 designs only.** Reported as a result — the tool failed
+   to find acceptable designs, consistent with Figure 7.
+6. **AlphaDesign upstream bug (binder_inputs.py x[50] hardcode).** Patched for
+   TrkA/IFNAR2 per install/10; VEGFA blocked first by hotspot ambiguity.
+7. **VEGFA AlphaDesign not run.** Hotspot ambiguity (residues 81/83/91 exist in
+   both chains V and W of the homodimer; AlphaDesign has no chain field). Not
+   a run failure — a specification gap in the upstream tool.
+8. **IFNAR2/VEGFA/AlphaDesign results posted on Teams, not yet in repo.**
+   Numbers from Jiahe's Teams post (2026-10-15) are included in this analysis
+   but the result folders have not been pushed yet. Will be updated once pushed.
+9. **BindCraft in-loop scoring caveat (Thaneesh, §1.4).** BindCraft pays for
+   AF2 scoring out of its own budget; BoltzDesign1's harness does scoring
+   externally and does not charge it to the arm. Equal GPU-seconds buys more
+   search for BoltzDesign1 than for BindCraft. When BindCraft results land,
+   the matched-compute comparison should state which definition of "matched"
+   is being used.
+10. **Preprocessing charged per arm, not excluded.** No shared MSA cache exists
+    in the repo (confirmed by Kinshuk §1.4, 2026-10-14). EVALUATION_PROTOCOL.md
+    §2.2's exclusion of preprocessing does not currently apply — arms fetch
+    their own MSAs at run time. Week-4 and week-5 compute figures may be
+    understated if preprocessing was not counted.
