@@ -59,16 +59,26 @@ are reported.
 
 **Claimed by:** Jiahe Cao
 
-### 2.3 First BindCraft output on TrkA — Tue
+### 2.3 BindCraft: record the real result, not the absence of one — Tue
 
-BindCraft has produced nothing on any target in any week of this project, and it is named in six
-of the twelve key questions, so all six stay open until it runs once. Its environment builds as
-of Oct 15, after the dependency solve was worked around in installers 22–25, but no run has ever
-been attempted against it, so whether it yields designs inside the 3 GPU-h cap is unknown. TrkA
-first because it has the most existing arms to compare against; IFNAR2 and VEGFA follow only if
-TrkA produces something. If it produces nothing, then "BindCraft was installed and produced no
-designs under the cap, for this reason" is the result and is reported that way, as week 4's
-report did with its own gaps.
+BindCraft did run, on all three targets, on Oct 15. Ninety-five trajectory structures have been
+on disk since then. Every check that reported zero used a glob two levels too shallow — the tool
+writes under `bindcraft_runs/<target>/Trajectory/`, because its `design_path` is relative to the
+working directory the run script sets — so `explorer_board.sh` and `30_score_designs.sbatch`
+disagreed about whether it had ever run, and the board is the one people read.
+
+The trajectories are not degenerate: TrkA and IFNAR2 sit at median pLDDT 0.89 and i_pTM 0.81.
+All of them were rejected by BindCraft's own acceptance filters before sequence design, the
+clash filter accounting for the largest single share (17 of TrkA's 45, 13 of VEGFA's 18), with
+the four staged pLDDT gates taking most of the rest. `mpnn_design_stats.csv` and
+`final_design_stats.csv` are header-only on all three targets, which confirms nothing reached
+ProteinMPNN and is why `Accepted/` is empty.
+
+So BindCraft's column is a zero with a mechanism rather than a blank. This item is writing that
+down with the per-stage rejection counts and fixing the board's glob — not buying more walltime
+under the same thresholds. A 50-minute continuation run on TrkA was cancelled after adding one
+further trajectory, also rejected; whether the filter configuration we run is the one the
+comparison should use is a scope question, not a script's to decide.
 
 **Claimed by:** Jiahe Cao
 
