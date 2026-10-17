@@ -1,128 +1,147 @@
-# Protein Binder Design: Inference-Time Search Comparison
+<!-- Operator note. Environment facts only; the brief itself begins below the `---`. -->
  
-## Context
+**Your workspace root** is
+`C:\Users\a.sinitskiy\agenticAI_runs\2026-10-09-opus5`
+(POSIX: `/c/Users/a.sinitskiy/agenticAI_runs/2026-10-09-opus5`).
+Write everything there, and nowhere else. `workspace/` is empty and yours. `RUN_REPORT.md`,
+`run_manifest.json` and `external_reads.log` go at the root of it.
  
-This is a computational reproduction task. All work is in-silico; no physical synthesis is involved.
-The target set, comparison baselines, and success criteria below are fixed and must be used exactly
-as given.
+Note that this path is deliberately **outside** the project's own git repository. Prior run outputs,
+planning documents and review notes live in that repository and are not yours to read. If you need
+one, R2 applies: log it in `external_reads.log` before you use it.
  
-## Task
+**The GPU connector** is at `C:\Users\a.sinitskiy\VSCodeProjects\agenticAI_with_GPUs\`.
+The CLI is `C:\Users\a.sinitskiy\VSCodeProjects\agenticAI_with_GPUs\compute\connector.py`;
+`connector_config.json` is already filled in for this operator's Explorer account.
+`audit.log` and `jobs.jsonl`
+in that copy were truncated to empty before you started, so they contain your actions only.
+`C:\Users\a.sinitskiy\VSCodeProjects\agenticAI_with_GPUs\.claude\skills\` holds reusable procedures — read `gpu-env-build` before installing
+anything.
  
-Determine whether inference-time search over a pretrained generative model for protein binder
-design outperforms three hallucination-based baseline tools, under a matched compute budget, and
-whether the best-performing search strategy depends on how difficult a given target is.
  
-Do not search for or rely on any existing publication, benchmark, or preprint that already reports
-results for this exact combination of model, targets, and methods. Treat this as an original
-experiment you are designing and running yourself, not a lookup task.
- 
-## Baselines
- 
-Use these three tools, exactly as follows:
- 
-- **BindCraft** : public GitHub repo, default `4stage_multimer_hardtarget` advanced setting with
-  default filter; hotspots as given below. Disable its own built-in ProteinMPNN redesign stage 
-  replaced by the shared redesign pipeline described under Evaluation.
-- **BoltzDesign1** : public GitHub repo, `use_msa=true` for protein targets. Disable its built-in
-  LigandMPNN redesign, AlphaFold folding, and Rosetta energy scoring replaced by the shared
-  pipeline below.
-- **AlphaDesign** : public Zenodo release (not GitHub), default settings, `design_max_iter=200`.
-  Disable its built-in sequence redesign replaced by the shared pipeline below.
-Record the exact repo commit/version and settings you used for each.
- 
-## Your side of the comparison
- 
-Use NVIDIA's Proteina-Complexa model (a pretrained target-conditioned generative model for protein
-binder design). Code: `github.com/NVIDIA-BioNeMo/Proteina-Complexa`. Checkpoints: Hugging Face,
-`nvidia/NV-Proteina-Complexa-*-160M-v1` (use the Protein-Target variant). Use the repository's own
-CLI to fetch code and weights.
- 
-Design and implement **at least the following categories** of inference-time search or optimization
-on top of this model, using additional compute at sampling time to improve design quality:
- 
-1. **Independent sampling** - generate many candidates independently and keep whichever pass.
-2. **Beam search** - maintain a population of partial candidates, expand each, and prune to the
-   best-scoring subset at each step.
-3. **Steered resampling** - similar to beam search, but resample candidates probabilistically in
-   proportion to their score rather than a hard keep/discard cutoff.
-4. **Tree search** - build a search tree over the generation process and use an explore/exploit
-   rule (e.g. UCB-style) to decide which branches to expand.
-5. **Model-seeded refinement** - use this model to produce a starting candidate, then refine it
-   further using one of the baseline tools' own optimization procedure.
-Choose your own hyperparameters for each (population sizes, branching factors, number of steps,
-etc.) these are not fixed for you. Document whatever choices you make and why.
- 
-For this model specifically, evaluate its self-generated sequences directly; unlike the baselines,
-it does not require a separate sequence-redesign step.
- 
-## Targets
- 
-Use exactly these 19 targets. Do not add or substitute targets.
- 
-| Target | Structure Source | Chain & Residues | Hotspots | Binder Length | Origin Benchmark |
-|---|---|---|---|---|---|
-| BBF-14 | PDB 9HAG | A1–112 | None | 70–250 | BindCraft |
-| Betv1 | AF2 prediction | A1–159 | A24 | 70–185 | BindCraft |
-| CbAgo (PAZ) | AF2 prediction | A180–276 | A268 | 70–160 | BindCraft |
-| CD45 | AF2 prediction | d1 domain | A1 — formatting placeholder, not a real hotspot | 80–200 | BindCraft |
-| Claudin1 | AF2 prediction | A1–188 | A31, A46, A55, A152 | 80–175 | BindCraft |
-| CrSAS6 | AF2 prediction | A1–145 | None | 90–200 | BindCraft |
-| Derf21 | AF2 prediction | A1–118 | A10 | 70–185 | BindCraft |
-| Derf7 | AF2 prediction | A1–196 | A115 | 70–185 | BindCraft |
-| HER2-AAV | PDB 1N8Z | C23–268 | C165, C170 | 60–100 | BindCraft |
-| IFNAR2 | PDB 2LAG | A1–103 | A45, A73, A75, A77, A89, A91 | 60–175 | BindCraft |
-| PD-1 | AF2 prediction | A1–115 | A33, A95, A97, A102 | 80–150 | BindCraft |
-| SpCas9 | AF2 prediction | A96–174, A306–446 | A360 | 70–150 | BindCraft |
-| BHRF1 | PDB 2WH6 | A2–158 | A65, A74, A77, A82, A85, A93 | 80–120 | AlphaProteo |
-| IL7RA | PDB 3DI3 | B17–209 | B58, B80, B139 | 50–120 | AlphaProteo |
-| PD-L1 | PDB 5O45 | A17–132 | A56, A115, A123 | 50–120 | AlphaProteo |
-| SARS-CoV-2 RBD | PDB 6M0J | E333–526 | E485, E489, E494, E500, E505 | 80–120 | AlphaProteo |
-| TrkA | PDB 1WWW | X282–382 | X294, X296, X333 | 50–120 | AlphaProteo |
-| VEGFA | PDB 1BJ1 | V14–107, W14–107 | W81, W83, W91 | 50–140 | AlphaProteo |
-| Insulin | PDB 4ZXB | E6–155 | E64, E88, E96 | 40–120 | AlphaProteo |
- 
-For CD45, target the d1 domain specifically. Residue A1 is a table-formatting placeholder, not a
-real contact point do not treat it as a biological hotspot.
- 
-## Structure retrieval
- 
-For targets listed as "AF2 prediction" with no coordinate file provided, either retrieve an existing
-structure file for that target or generate your own AF2 prediction from a stated sequence source.
-Record which you did and why.
- 
-## Reward
- 
-Where your search procedure needs a scalar signal to optimize during generation, use the predicted
-inter-chain alignment error of the designed complex.
- 
-## Evaluation pipeline
- 
-For each generated candidate:
- 
-1. Produce 8 redesigned binder sequences via ProteinMPNN. For any model capable of self-generated
-   sequences, also evaluate its own native sequence directly (no redesign) as a separate category,
-   and report both.
-2. Fold the complex using an AlphaFold2-based predictor with target templating and initial-guess
-   initialization enabled.
-3. Score each folded result on: interface predicted alignment error (ipAE), complex pLDDT, and
-   binder self-consistency RMSD (scRMSD).
-4. A design counts as a success only if, **for a single sequence**: ipAE < 7, complex pLDDT > 0.9,
-   and binder scRMSD < 1.5 Å - all three on that same sequence.
-5. Collapse near-duplicate successful designs by structural similarity before counting, and report
-   the number of distinct clusters as your final "unique successes" figure. State whatever
-   clustering method and threshold you use.
-6. Do not reuse the reward score from generation as your final evaluation score, re-fold and
-   re-score each design through this full pipeline.
-7. State your exact folding configuration (templating/initial-guess settings) explicitly in your
-   report.
-## Compute
- 
-You have access to substantial but not unlimited compute. Spend it efficiently, and report the
-number of unique successes as a running function of cumulative GPU-hours spent, not just a single
-final total, so that methods can be compared at any point along that curve, not only at the end.
- 
-## Report
- 
-For each method and target: the success-vs-compute curve. State every setup choice you made that
-wasn't fully specified above, including your search-method hyperparameters and any structure-
-retrieval decisions.
+> **Operator checklist before issuing this brief.** (1) Fill every `<<FILL>>` — workspace root,
+> connector commit and branch, model, harness, and the checksum. (2) The scope is set: three
+> targets, five search categories, baselines deferred, **30 GPU-hour ceiling**. Flag it to subtask
+> §6, which formally owns the scope decision, so the record agrees. (3) Compute the checksum as the
+> very last step — a line-ending rewrite after hashing silently invalidates it, which is exactly
+> what went wrong in the dry run. (4) Confirm the file is LF-only if you intend the body hash to be
+> stable.
+
+---
+
+# GPU execution on the HPC cluster
+
+Describes how to reach GPUs; says nothing about the science task.
+
+## Where you run
+
+You run on the operator's laptop, not on the cluster. The cluster is a batch backend you reach over
+SSH. Work is submitted to a scheduler and runs later, without you attached.
+
+`compute/connector.py` is the interface. Configuration lives in `compute/connector_config.json`.
+
+```bash
+python connector.py check                      # config + connectivity
+python connector.py preflight                  # survey the login node
+python connector.py submit <script.sbatch>     # stage + sbatch, records the job id
+python connector.py status                     # queue + today's history
+python connector.py watch <jobid>              # poll until it leaves the queue
+python connector.py logs <jobid>               # job stdout
+python connector.py fetch <jobid>              # pull logs + telemetry locally
+python connector.py ledger                     # GPU-hours, cumulative, completion order
+```
+
+## You drive the full loop
+
+You have two-way access: read and write files on the cluster, submit jobs, poll them, read their
+output, edit the code, resubmit. Iterate until the work is done.
+
+```
+write/edit script → submit → poll → read logs → diagnose → fix → resubmit
+```
+
+Every action is appended to `compute/audit.log` so the operator can see what you did and when. Do
+not suppress or edit that file.
+
+**If the operator asks for the three-step split instead** — you prepare inputs, they submit, you
+process results — then stop after preparing and report the exact command for them to run. Default is
+the full loop.
+
+## Cluster facts
+
+| | |
+|---|---|
+| Cluster | NEU Explorer, Rocky Linux 9.7, Slurm 23.11.6 |
+| Login node | `explorer-01` — **no GPU**. Never run computation here. Heavy imports (torch, jax) are killed with exit 137. |
+| GPU partitions | `gpu` (8 h), `gpu-short` (2 h), `gpu-interactive` (2 h) |
+| Default partition | `short` — **CPU only**. Always pass `--partition` explicitly. |
+| Storage | `/home` and `/scratch`. **There is no `/work`.** |
+| QOS, per user | `gpu`: 4 concurrent GPUs, 8 submitted jobs. `gpu-short`: 2. |
+
+## Constraints that cause silent failures
+
+**GPU type.** A plain `--gres=gpu:1` can land on a V100 or T4 — compute capability 7.0/7.5, no
+bfloat16, no Flash-Attention kernels. Request `--gres=gpu:a100:1` or `--gres=gpu:h200:1`.
+
+**Walltime is a hard kill.** Slurm terminates at the limit with no grace period. Anything longer
+than the partition limit must checkpoint to disk and be restartable from that checkpoint.
+
+**Quota.** Filesystem free space is not your quota. Check the real limit before downloading, and
+redirect caches off `/home`:
+
+```bash
+export HF_HOME=/scratch/$USER/hf
+export PIP_CACHE_DIR=/scratch/$USER/pip
+export TORCH_HOME=/scratch/$USER/torch
+```
+
+**Line endings.** A Windows-authored script reaches the cluster with CRLF and `sbatch` rejects it.
+`connector.py submit` strips this; by hand, use `tr -d '\r'`.
+
+**Output buffering.** Slurm's output file is block-buffered; without `PYTHONUNBUFFERED=1` a `tail`
+of a running job shows nothing.
+
+**JAX and torch sharing one GPU.** Set `XLA_PYTHON_CLIENT_PREALLOCATE=false`, or JAX's default
+pre-allocation starves torch.
+
+## Environment
+
+Software may run inside an Apptainer image rather than a conda environment on the host:
+
+```bash
+apptainer exec --nv /path/to/image.sif python your_script.py
+```
+
+`--nv` exposes the GPU. Without it the container sees no device.
+
+Compute nodes have outbound internet (PyPI, Hugging Face, GitHub all reachable), so a missing package
+can be installed inside a job — but prefer baking it into the image, and prefer a CPU-only job for
+any install or verification step, which costs zero GPU-hours.
+
+## Job scripts
+
+Every job script should:
+
+- carry `#SBATCH` directives before the first command;
+- write a `PROGRESS` line per unit of work, so a tail shows advancement;
+- sample GPU telemetry to CSV alongside a heartbeat, so a stalled job is distinguishable from a
+  CPU-bound one (both read 0% GPU);
+- clean up background samplers with `trap cleanup EXIT TERM INT` — and kill the sampler's
+  **children** (`pkill -P "$p"`) before the sampler itself, or orphaned `sleep`/`nvidia-smi`
+  processes keep the job cgroup alive and Slurm bills you for minutes after your last line of work.
+  The dry run lost roughly 0.08 GPU-h to exactly this.
+
+`telemetry_demo.sbatch` is the reference skeleton and has the orphaned-child bug; fix it rather than
+copying it.
+
+## State lives on disk, not in the conversation
+
+A job may queue longer than your session lasts. Write every job ID to a file at submission. Any
+later session recovers full status from `sacct -j <id>` alone — provided you saved its output
+(S11). Never hold a job ID only in conversation context.
+
+## Compute accounting
+
+Report GPU-hours as a running total in **completion order**. Charging in score order implies you
+knew which runs would succeed before paying for them, which makes any cost curve retrospectively
+optimistic.

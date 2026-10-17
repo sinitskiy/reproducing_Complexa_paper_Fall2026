@@ -1,89 +1,27 @@
-# Subtasks, Week 6 (Reproducing Complexa, Didi et al. ICLR 2026)
+**Subtask 1 (URGENT):** 
+prepare a step-by-step manual on how to run agentic AI with access to GPUs from HPC. This manual should be easy enough for people without AI background to run it (industry partners, bio students). No detailed explanations or philosophy, just clear instructions on what to do, with illustractions (screenshots). I suggest that 1 AI and 1-2 bio students work on it. The role of the bio student(s) will be to play the role of a user, trying to run instructions on their laptop, and sporadically taking screen shots to illustrate the key steps in the manual, while the AI student will provide the initial version of the instructions, and will help bio students to debug all the issues they can’t solve themselves, adding the corresponding solutions to the manual. 
 
-## 1. Evaluation framework
+This manual should assume that the input is two files AGENTS.md and PROJECT.md (and https://github.com/sinitskiy/agenticAI_with_GPUs cloned on the same computer), and the output is 19 images as described above, one per target.
 
-Follows on from $5 in week 5, which closed 5.1 (design) and 5.2 (prototype). The architecture is in `docs/eval_framework_overview.png`, and the
-ingest prototype in `eval/` runs over all ten runs on disk. Week 6 is implementation: wire up the
-two tools the design names.
+Pay particular attention to ensuring no info leakage / contamination – turn off memory sharing in Claude between projects/chats, don’t add unnecessary files to the input, back up and delete from your laptop all files with correct answers (the reference paper, evaluation protocols, previous runs with analysis of results, etc)
 
-### 1.1 Implement and integrate MLflow — Mon
+*Deliverables*: the manual in step-by-step-manual.md; images inserted in it are in images_for_manual/; updated files AGENTS.md and PROJECT.md
 
-MLflow holds what the model produced — params, metrics, artifacts and spend, one MLflow run per
-project run.
 
-**Claimed by:** Venkat Neelraj Nitta
+**All other subtasks:**
 
-### 1.2 Implement and integrate OpenTelemetry — Wed
+After we get this step-by-step manual, run agentic AI with minumal modifications in [this manual and/or PROJECT.md and/or AGENTS.md] to figure out what improves in the output (19 images) and what doesn’t improve. Ensure no leakage/contamination; run agentic AI at least 3 times from scratch to check reproducibility. Distribute subtasks in plans/subtasks6.md (note that >1 students can work together on one item, or 1 student can do more than 1 item, depending on the amount of time required by the subtask)
 
-OpenTelemetry holds what the agent did. Nothing reads Claude Code session files today, so this
-item is the adapter: session JSONL → OTel spans, plus a viewer to read them in.
+•	corrections of PROJECT.md to make it work for models and search methods (from this list: “Best-of-N”, “Beam Search”, … “AlphaDesign”, see Figure 8) that didn’t work with the previous version of the manual from Subtask 1
 
-**Claimed by:** Venkat Neelraj Nitta
+•	use a bit cheaper base model (Sonnet 5.5? Opus 5 with Medium effort? any other Claude models? think and collect info from the internet before you choose!)
 
-**1.3 Validate the MLflow + OpenTelemetry integration — Thu/Fri**
-Once 1.1/1.2 land, spot-check 2-3 of the ten existing runs: confirm MLflow
-captured their params/metrics/artifacts correctly, and that OTel's session
-JSONL -> span conversion matches what the run logs actually show.
-**Claimed by:** Poornima Tagaram
+•	run for all 19 targets
 
-## 2. Runs — §1 end to end, and submitted as one piece
+•	allow AI to burn GPU-hours on Explorer (10 times more?)
 
-§1 asked for every arm on every target. Week 5 ended with one arm of three: BoltzDesign1 ran and
-was scored on all three targets, AlphaDesign produced designs on two of them that never reached
-the evaluator, and BindCraft was still mid-install when the week closed. A single arm is not a
-comparison, so none of it was submitted. This section finishes the panel and submits the whole
-of it this week, which is why work already done in week 5 is listed here rather than left behind.
+•	load skills from https://github.com/K-Dense-AI/scientific-agent-skills and/or https://github.com/K-Dense-AI/drug-discovery-agent-skills  to Claude before running the task
 
-All four items report unique successes after the registered structural collapse, never raw pass
-counts: ProteinMPNN is unseeded and the raw number moves between runs on the same inputs.
+•	come up with your idea on what to improve in the manual; publish your idea on MS Teams first tagging me, to get feedback on whether it makes sense to run it
 
-### 2.1 BoltzDesign1 on TrkA, IFNAR2 and VEGFA — complete, held for this week's submission
-
-Ran and scored in week 5 through both sequence paths, the tool's own and ProteinMPNN's. TrkA 3
-unique successes, IFNAR2 2, VEGFA 0. The VEGFA result is a real zero rather than a failed run
-and is reported as such. Listed here because it is one quarter of the panel this week submits,
-not because it is new work.
-
-**Claimed by:** Jiahe Cao
-
-### 2.2 Score AlphaDesign's TrkA and IFNAR2 designs — Sun
-
-48 TrkA and 4 IFNAR2 `result_*.pdb` files have been on disk since week 5 without ever reaching
-the AF2 evaluator, which is why neither target has anything to compare BoltzDesign1 against.
-The designs, `30_score_designs.sbatch` and the evaluator environment all already exist, so this
-is the run, the cluster-and-count step, and the push — not new code. AlphaDesign produced
-nothing on VEGFA, and the reason is recorded: it concatenates that target's two chains into one
-188-residue chain with no separator, which is not what a disulfide-linked antiparallel homodimer
-is. Fixing that is out of scope here; the measurement and its consequence for the VEGFA column
-are reported.
-
-**Claimed by:** Jiahe Cao
-
-### 2.3 First BindCraft output on TrkA — Tue
-
-BindCraft has produced nothing on any target in any week of this project, and it is named in six
-of the twelve key questions, so all six stay open until it runs once. Its environment builds as
-of Oct 15, after the dependency solve was worked around in installers 22–25, but no run has ever
-been attempted against it, so whether it yields designs inside the 3 GPU-h cap is unknown. TrkA
-first because it has the most existing arms to compare against; IFNAR2 and VEGFA follow only if
-TrkA produces something. If it produces nothing, then "BindCraft was installed and produced no
-designs under the cap, for this reason" is the result and is reported that way, as week 4's
-report did with its own gaps.
-
-**Claimed by:** Jiahe Cao
-
-### 2.4 One comparable panel across the arms — Wed
-
-Three tools scored by the same evaluator on the same targets under the same cap, in the shape of
-Figure 7 in the source paper, with the per-arm spend from 1.4 beside each column. BindCraft and
-AlphaDesign optimise against AF2 and our evaluator is AF2, so both are labelled in-loop and the
-six questions that depend on a held-out evaluator stay marked open rather than being answered
-from this panel. Any arm that produced nothing keeps its column with a zero and the reason.
-
-**Claimed by:** Jiahe Cao
-
----
-
-*Initially drafted by Venkat Neelraj Nitta, Oct 16.*
-
-*§2 added by Jiahe Cao, Oct 17.*
+*Deliverables*: in analysis/Analysis_week6.md, add a paragraph with a brief description of what you tried and whether it improved results (what’s in those 19 images) or not. Don’t change step-by-step-manual.md or PROJECT.md or AGENTS.md.
