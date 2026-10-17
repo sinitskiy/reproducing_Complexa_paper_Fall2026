@@ -1,0 +1,5 @@
+_ipae,_pass,_plddt,_scrmsd,binder_aligned_rmsd,description,pae_binder,pae_interaction,pae_target,plddt_binder,plddt_target,plddt_total,target_aligned_rmsd,time
+18.517,False,0.74177,3.131,3.131,result_0_af2pred,13.749,18.517,2.836,59.013,91.550,74.177,3.372,81.137
+25.336,False,0.6850799999999999,1.842,1.842,result_1_af2pred,14.776,25.336,2.896,47.940,92.071,68.508,4.527,5.786
+26.506,False,0.59906,15.313,15.313,result_2_af2pred,19.740,26.506,2.720,31.684,92.239,59.906,23.193,5.664
+22.387,False,0.59925,6.563,6.563,result_3_af2pred,19.761,22.387,2.895,36.748,86.478,59.925,7.598,5.693
