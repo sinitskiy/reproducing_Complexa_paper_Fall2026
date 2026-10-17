@@ -20,6 +20,12 @@ item is the adapter: session JSONL → OTel spans, plus a viewer to read them in
 
 **Claimed by:** Venkat Neelraj Nitta
 
+**1.3 Validate the MLflow + OpenTelemetry integration — Thu/Fri**
+Once 1.1/1.2 land, spot-check 2-3 of the ten existing runs: confirm MLflow
+captured their params/metrics/artifacts correctly, and that OTel's session
+JSONL -> span conversion matches what the run logs actually show.
+**Claimed by:** Poornima Tagaram
+
 ---
 
 *Initially drafted by Venkat Neelraj Nitta, Oct 16.*
