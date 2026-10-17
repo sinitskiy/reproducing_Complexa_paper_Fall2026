@@ -7,6 +7,9 @@ Pay particular attention to ensuring no info leakage / contamination – turn of
 
 *Deliverables*: the manual in step-by-step-manual.md; images inserted in it are in images_for_manual/; updated files AGENTS.md and PROJECT.md
 
+**Claimed by: Venkat Neelraj Nitta - DONE.** `step-by-step-manual.md` is in, with screenshots in
+`docs/images_for_manual/`.
+
 
 **All other subtasks:**
 
