@@ -18,6 +18,32 @@ After we get this step-by-step manual, run agentic AI with minumal modifications
 •	corrections of PROJECT.md to make it work for models and search methods (from this list: “Best-of-N”, “Beam Search”, … “AlphaDesign”, see Figure 8) that didn’t work with the previous version of the manual from Subtask 1
 
 •	use a bit cheaper base model (Sonnet 5.5? Opus 5 with Medium effort? any other Claude models? think and collect info from the internet before you choose!)
+**Claimed by: Jiahe Cao.** Sonnet 5.5, at Claude Code's default effort, so that the model is the
+only thing that differs.
+
+One caveat on "the only thing", up front. I searched the repository for a recorded effort level
+on the reference run and there is none — `runs/2026-10-07-opus5/` does not say what it ran at.
+So effort is matched by convention rather than by record: both models now default to medium, and
+I will state the level I actually saw in the deliverable. Worth adding to whatever the
+evaluation-framework work ends up capturing per run, because it is cheap to record and
+impossible to recover afterwards.
+
+Why that one, and not the other two. Haiku 5.5 is the only model of the three priced by prompt
+length, and an agentic run of this shape carries long prompts, so its headline cheapness does not
+survive the workload. Sonnet 5.5 lists at roughly half of Opus 5.5 per token and the published
+agentic benchmarks put the two within a few points of each other, which is the trade this item is
+asking about. Effort is matched rather than raised because at maximum effort Sonnet has been
+measured costing *more* per agentic task than Opus — raising it would invert the point.
+
+Prior art, for whoever reads the result: `runs/2026-09-29-sonnet5-xhigh/` and
+`runs/2026-09-29-sonnet46-medium/` are week-3 runs on cheaper models. Neither is comparable to
+this one. Both predate the step-by-step manual and the AGENTS.md/PROJECT.md split, so they were
+run under a different brief and a different protocol. This run is the first cheap-model data
+point under the current one.
+
+Deliverable goes in `analysis/Analysis_week6.md` as the section asks. Nothing in
+`step-by-step-manual.md`, `PROJECT.md` or `AGENTS.md` will be touched.
+
 
 •	run for all 19 targets
 
