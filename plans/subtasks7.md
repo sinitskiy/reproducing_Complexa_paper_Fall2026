@@ -92,6 +92,14 @@ from this panel. Any arm that produced nothing keeps its column with a zero and 
 
 **Claimed by:** Jiahe Cao
 
+## 3. Run for all 19 targets
+
+Run the agent following the step-by-step manual on all 19 targets instead of the current 3, using the same protocol as the reference run. Report in analysis/Analysis_week6.md whether extending scope changes the success rate or surfaces new failures.
+
+**Claimed by:** Kinshuk Singh
+
+**Deadline:** Wed Oct 22
+
 ---
 
 *Initially drafted by Venkat Neelraj Nitta, Oct 16.*
