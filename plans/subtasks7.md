@@ -98,7 +98,6 @@ Run the agent following the step-by-step manual on all 19 targets instead of the
 
 **Claimed by:** Kinshuk Singh
 
-**Deadline:** Wed Oct 22
 
 ---
 
