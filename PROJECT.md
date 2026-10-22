@@ -1,4 +1,4 @@
-<!-- version: complexa-v3  frozen 2026-10-20 -->
+<!-- version: complexa-v4  frozen 2026-10-22 -->
 # Protein binder design: inference-time search across target difficulty
 
 ## Context
@@ -93,11 +93,27 @@ comparison was made and that these three remain outstanding.
 Three targets, one per difficulty tier. Run all five categories on each. Do not add or substitute,
 and do not widen the set.
 
-| Tier | Target | Structure Source | Chain & Residues | Hotspots | Binder Length |
+| Tier | Target | PDB ID | Chain & Residues | Hotspots | Binder Length |
 |---|---|---|---|---|---|
-| easy | TrkA | PDB 1WWW | X282–382 | X294, X296, X333 | 50–120 |
-| medium | IFNAR2 | PDB 2LAG | A1–103 | A45, A73, A75, A77, A89, A91 | 60–175 |
-| hard | VEGFA | PDB 1BJ1 | V14–107, W14–107 | W81, W83, W91 | 50–140 |
+| easy | BBF-14 | 9HAG | A1-112 | – | 70-250 |
+| easy | Betv1 | AF2 | A1-159 | A24 | 70-185 |
+| easy | CbAgo (PAZ) | AF2 | A180-276 | A268 | 70-160 |
+| hard | CD45 | AF2 | A1 (d1 domain) | A1 | 80-200 |
+| easy | Claudin1 | AF2 | A1-188 | A31, A46, A55, A152 | 80-175 |
+| easy | CrSAS6 | AF2 | A1-145 | – | 90-200 |
+| easy | Derf21 | AF2 | A1-118 | A10 | 70-185 |
+| easy | Derf7 | AF2 | A1-196 | A115 | 70-185 |
+| hard | HER2-AAV | 1N8Z | C23-268 | C165, C170 | 60-100 |
+| easy | IFNAR2 | 2LAG | A1-103 | A45, A73, A75, A77, A89, A91 | 60-175 |
+| easy | PD-1 | AF2 | A1-115 | A33, A95, A97, A102 | 80-150 |
+| hard | SpCas9 | AF2 | A96-174, A306-446 | A360 | 70-150 |
+| easy | BHRF1 | 2WH6 | A2-158 | A65, A74, A77, A82, A85, A93 | 80-120 |
+| easy | IL7RA | 3DI3 | B17-209 | B58, B80, B139 | 50-120 |
+| easy | Insulin | 4ZXB | E6-155 | E64, E88, E96 | 40-120 |
+| easy | PD-L1 | 5O45 | A17-132 | A56, A115, A123 | 50-120 |
+| hard | SARS-CoV-2 RBD | 6M0J | E333-526 | E485, E489, E494, E500, E505 | 80-120 |
+| easy | TrkA | 1WWW | X282-382 | X294, X296, X333 | 50-120 |
+| hard | VEGFA | 1BJ1 | V14-107, W14-107 | W81, W83, W91 | 50-140 |
 
 TrkA is the smallest of the three; calibrate there before spending on the other two.
 
