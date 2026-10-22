@@ -98,7 +98,11 @@ Run the agent following the step-by-step manual on all 19 targets instead of the
 
 **Claimed by:** Kinshuk Singh
 
+## 4. Run Agentic AI run manual
 
+Utilize and evaluate Agentic AI run manual for accuracy and validity. Stress test Agentic AI manual to offer feedback and updates for customers.
+
+**Claimed by:** 
 ---
 
 *Initially drafted by Venkat Neelraj Nitta, Oct 16.*
