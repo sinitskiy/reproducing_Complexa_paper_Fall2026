@@ -119,3 +119,15 @@ level into `run_manifest.json` alongside the two brief versions R0 already asks 
 model cannot see it. And fix one clustering implementation across all runs of this comparison,
 because until that is pinned, a unique-success count says as much about the analysis code as about
 the search method.
+
+## Proposed improvement: require MSA precomputation before timed GPU runs
+
+While debugging week 5's IFNAR2 baseline (subtask 1.2, BoltzDesign1), I found the tool fetches MSAs
+live via `api.colabfold.com` mid-run by default, rather than using a precomputed, cached file —
+meaning network reliability becomes a hidden variable inside the matched-compute measurement, and
+any live-fetch delay is charged against the method's budget despite having nothing to do with the
+search strategy being tested. Proposing MSAs be precomputed and cached before the timed GPU
+allocation starts, the same way checkpoint downloads already are. Not yet run, so I can't report
+whether it changes the 19-image output; this connects to a pattern two other items this week also
+found independently (PROJECT.md's S10 rule, and Jiahe's Sonnet 5.5 writeup) where undocumented
+repository defaults, not the model or method, drove most of the cost/correctness variance.
