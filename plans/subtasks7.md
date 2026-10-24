@@ -2,8 +2,7 @@
 
 ## 1. Evaluation framework
 
-Follows on from $5 in week 5, which closed 5.1 (design) and 5.2 (prototype). The architecture is in `docs/eval_framework_overview.png`, and the
-ingest prototype in `eval/` runs over all ten runs on disk. Week 6 is implementation: wire up the
+The architecture is in `docs/eval_framework_overview.png`. Week 6 is implementation: wire up the
 two tools the design names.
 
 ### 1.1 Implement and integrate MLflow — Mon
