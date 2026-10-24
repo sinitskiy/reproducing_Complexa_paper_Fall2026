@@ -50,6 +50,11 @@ Deliverable goes in `analysis/Analysis_week6.md` as the section asks. Nothing in
 •	allow AI to burn GPU-hours on Explorer (10 times more?)
 
 •	load skills from https://github.com/K-Dense-AI/scientific-agent-skills and/or https://github.com/K-Dense-AI/drug-discovery-agent-skills  to Claude before running the task
+**Claimed by: Poornima**. Researching what these two skill packages contain,
+whether they're relevant to protein binder design, and how to load them
+into Claude Code. Writeup goes in analysis/Analysis_week6.md per the
+section's deliverable. Will post in Teams if this looks promising enough
+to actually try running.
 
 •	come up with your idea on what to improve in the manual; publish your idea on MS Teams first tagging me, to get feedback on whether it makes sense to run it
 
