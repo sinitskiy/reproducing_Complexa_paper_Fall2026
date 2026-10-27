@@ -26,7 +26,9 @@ file it was measured from and typed by cause rather than symptom. The material i
 `findings/` and in both sections of `analysis/Analysis_week6.md`; this collects, types and
 re-checks it. Half of what goes to Takeda.
 
-**Claimed by:** Jiahe Cao
+**Claimed by:** Jiahe Cao — first pass in `findings/ERROR_REGISTER.md`: six types, nineteen
+entries, every one cited to the file it was measured from. Two entries are open rather than
+historical, and one number in it is not yet in the repository; both are flagged in place.
 
 ### 2.2 Which aspects of the reference paper have been reproduced
 
@@ -51,6 +53,18 @@ what such checks need to read.
 
 Cheap now: the Oct 25 run's ledger has measured per-target cost, which the estimate it was ruled
 out on did not.
+
+**Claimed by:** Jiahe Cao — done, `findings/COST_OF_19_TARGETS.md`. 67 GPU-h clean and 94 at this
+project's realised retry rate, against the 30 ceiling, so the ask is 70-100 rather than the "ten
+times more" week 6 floated. Difficulty tier and cost turn out to be unrelated on this evidence
+(easy 3.523, hard 3.538), which is what the power law the widening was ruled out on assumed
+otherwise. Next thing worth doing is 3.1b below, not another estimate.
+
+### 3.1b Can the per-pair fixed cost be amortised?
+
+95 pairs pays model load and JAX compile 95 times, and nothing in the current scripts shares a
+model load between pairs. If it can be shared, the 67 above comes down and the allocation ask with
+it. Worth checking before anyone asks the professor for more hours.
 
 **Claimed by:**
 
