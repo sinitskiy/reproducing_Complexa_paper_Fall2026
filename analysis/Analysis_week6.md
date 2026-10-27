@@ -120,6 +120,101 @@ model cannot see it. And fix one clustering implementation across all runs of th
 because until that is pinned, a unique-success count says as much about the analysis code as about
 the search method.
 
+<<<<<<< HEAD
+---
+
+## Search strategies under matched compute, against `complexa-v4`
+
+*Kinshuk Singh. Run 2026-10-25 17:10 UTC to 2026-10-26 20:07 UTC. Artifacts in
+`runs/2026-10-25-opus5-complexa-v4/`, full workspace on branch `kinshuk/week6-run-results`.*
+
+This ran Opus 5 against `agents-v5` and `complexa-v4` — the frozen pair, so R8, S16 and the
+operator checklist were all in force, unlike the Sonnet item above. 15 method-target pairs, all
+completed, **15.9144 of 30 GPU-hours** charged.
+
+### The answer, and the claim it does not support
+
+Three targets, five search categories, each pair given a matched GPU-hour allowance:
+
+| rank | TrkA (easy) | IFNAR2 (easy) | VEGFA (hard) |
+|---|---|---|---|
+| 1 | steered **21.6** | independent **18.7** | beam **3.0** |
+| 2 | independent 12.2 | tree 17.9 | refinement 2.2 |
+| 3 | beam 8.6 | steered 14.3 | steered 1.9 |
+| 4 | refinement 8.1 | refinement 9.5 | independent 1.5 |
+| 5 | tree 5.7 | beam 8.5 | tree **0.0** |
+
+Unique successes per GPU-hour, after collapsing near-duplicates structurally at 2.0 A.
+
+**A different method wins on each target.** I had drafted the opposite — a single
+best-method claim — and discarded it when I re-derived the ratios from the artifacts and found
+TrkA's winner was not what the draft said. The item asked which strategy performs best under
+matched compute; on this evidence the honest answer is that it depends on the target, and the
+ranking of the five is not determined.
+
+### What does survive
+
+**Reward-guided search re-finds the same basin.** On IFNAR2, beam search produced 36 successes
+that collapse to **9** distinct designs — 4.0x. Independent sampling produced 17 that collapse to
+**17**: not one near-duplicate. Beam search found more than twice the raw successes and ended with
+half the distinct designs. This is the expected failure mode of a reward-guided search made
+concrete, and it is the reason a raw success count is the wrong figure to report.
+
+**Independent sampling degrades with difficulty.** It ranks 2nd, 1st, 4th — the only method whose
+position moves monotonically with difficulty, and downward. On VEGFA the three guided methods take
+the top three places; on IFNAR2 that ordering is exactly inverted. So yes, the answer depends on
+difficulty: undirected sampling is competitive-to-best while successes are plentiful and falls away
+once they are rare.
+
+The complement — that guided search is what works when targets are hard — is weaker than it looks.
+Beam search is 1st on VEGFA and 3rd and last on the two easy targets, so its ranking is not
+monotonic, and the hard-target result is **one observation**. The whole top of the VEGFA table is
+four designs: beam's 3.0 against refinement's 2.2 is the difference between 3 designs and 1.
+
+### What would make the next attempt worth more
+
+**Replication before resolution.** One seed per pair, n = 3 targets, one of them hard. No gap here
+has an error bar, and VEGFA's column could reorder on a different seed. A second hard target is
+worth more than a fourth easy one or a sixth method.
+
+**The clustering implementation needs pinning across runs**, which the Sonnet item above also
+concludes. Every headline figure in this section is a *unique* count, and unique counts move with
+the clustering code. Two runs that cluster differently are not comparable no matter how carefully
+each reports its own numbers.
+
+**Matched allowance is not matched compute.** Realised utilisation ran 14% to 72%, 3.2x within
+VEGFA alone. The per-GPU-hour columns correct for it; raw endpoint counts do not. Anyone comparing
+endpoints across methods here is comparing different amounts of spent compute.
+
+### Defects worth propagating to other runs
+
+Four of these are mine and two are the harness's; all are in `RUN_REPORT.md` with evidence.
+
+- **Eight jobs headed "CPU-ONLY, zero GPU-hours" allocated a GPU each.** `connector.py submit`
+  passes `--partition`, `--gres` and `--time` as sbatch *command-line flags*, which override
+  `#SBATCH` directives in the script. The cost was trivial, 0.0147 GPU-h, but the headers were
+  false and the same mechanism silently capped wall clock at the 10-minute default against
+  directives asking for 60. Anyone writing CPU-only helper jobs against this connector needs to
+  pass the flags explicitly.
+- **`sacct -S` reads the cluster's local time, not UTC.** A hardcoded window sat four hours inside
+  the run and dropped early charges. Any ledger built this way is low, silently.
+- **A byte count is not a checksum.** A text-mode transfer rewrote CRLF to LF in `vram_log.csv`
+  while coincidentally preserving its length. Caught by sha256, not by size.
+- **Beam and steered emit `beam_width` finals per sample**, so 11 requested yields 44 candidates.
+  A cost model that reads `nsamples` as the candidate count is wrong by 4x, and MCTS runs
+  `n_simulations` per step checkpoint — about 5x the naive estimate.
+- Two errors in my own figures, since corrected: the curves claimed per-candidate granularity when
+  the pipeline generates everything before evaluating anything, and zero-success pairs were
+  dropped as missing data when "this method found nothing here" is a result that belongs on the
+  plot.
+
+### What I could not check
+
+The 19-target widening was ruled out on cost weights that the run later showed overestimate
+large-target cost. It may have been more affordable than I concluded, and I did not re-derive it
+after the measurements came in. No cross-family baseline was run — BindCraft, BoltzDesign1 and
+AlphaDesign are absent, so none of this is positioned against the field.
+=======
 ## Proposed improvement: require MSA precomputation before timed GPU runs
 
 While debugging week 5's IFNAR2 baseline (subtask 1.2, BoltzDesign1), I found the tool fetches MSAs
@@ -131,3 +226,4 @@ allocation starts, the same way checkpoint downloads already are. Not yet run, s
 whether it changes the 19-image output; this connects to a pattern two other items this week also
 found independently (PROJECT.md's S10 rule, and Jiahe's Sonnet 5.5 writeup) where undocumented
 repository defaults, not the model or method, drove most of the cost/correctness variance.
+>>>>>>> origin/main
