@@ -1,0 +1,18 @@
+target,tier,method_key,method_label,cumulative_gpu_hours,unique_successes,job_id,note
+VEGFA,hard,m1_independent,independent sampling,0.0000,0,,origin
+VEGFA,hard,m1_independent,independent sampling,0.0186,1,,inferred x (uniform attribution)
+VEGFA,hard,m1_independent,independent sampling,0.6497,1,,"MEASURED endpoint (sacct GPU-hours, full-set clustering); clustering not exercised"
+VEGFA,hard,m2_beam,beam search,0.0000,0,,origin
+VEGFA,hard,m2_beam,beam search,0.0923,1,,inferred x (uniform attribution)
+VEGFA,hard,m2_beam,beam search,0.0923,2,,inferred x (uniform attribution)
+VEGFA,hard,m2_beam,beam search,0.2769,3,,inferred x (uniform attribution)
+VEGFA,hard,m2_beam,beam search,1.0153,3,,"MEASURED endpoint (sacct GPU-hours, full-set clustering)"
+VEGFA,hard,m3_steered,steered resampling,0.0000,0,,origin
+VEGFA,hard,m3_steered,steered resampling,0.0952,1,,inferred x (uniform attribution)
+VEGFA,hard,m3_steered,steered resampling,0.7616,2,,inferred x (uniform attribution)
+VEGFA,hard,m3_steered,steered resampling,1.0472,2,,"MEASURED endpoint (sacct GPU-hours, full-set clustering)"
+VEGFA,hard,m4_tree,tree search,0.0000,0,,origin
+VEGFA,hard,m4_tree,tree search,0.3689,0,,MEASURED endpoint: evaluation completed and found zero successes at this compute
+VEGFA,hard,m5_refine,"model-seeded refinement, repo-internal variant",0.0000,0,,origin
+VEGFA,hard,m5_refine,"model-seeded refinement, repo-internal variant",0.0416,1,,inferred x (uniform attribution)
+VEGFA,hard,m5_refine,"model-seeded refinement, repo-internal variant",0.4572,1,,"MEASURED endpoint (sacct GPU-hours, full-set clustering); clustering not exercised"

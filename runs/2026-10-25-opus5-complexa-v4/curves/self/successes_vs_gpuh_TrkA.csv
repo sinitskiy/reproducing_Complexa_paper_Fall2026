@@ -1,0 +1,38 @@
+target,tier,method_key,method_label,cumulative_gpu_hours,unique_successes,job_id,note
+TrkA,easy,m1_independent,independent sampling,0.0000,0,,origin
+TrkA,easy,m1_independent,independent sampling,0.0164,1,,inferred x (uniform attribution)
+TrkA,easy,m1_independent,independent sampling,0.5753,1,,"MEASURED endpoint (sacct GPU-hours, full-set clustering); clustering not exercised"
+TrkA,easy,m2_beam,beam search,0.0000,0,,origin
+TrkA,easy,m2_beam,beam search,0.0290,1,,inferred x (uniform attribution)
+TrkA,easy,m2_beam,beam search,0.0290,2,,inferred x (uniform attribution)
+TrkA,easy,m2_beam,beam search,0.0290,3,,inferred x (uniform attribution)
+TrkA,easy,m2_beam,beam search,0.0290,4,,inferred x (uniform attribution)
+TrkA,easy,m2_beam,beam search,0.0290,5,,inferred x (uniform attribution)
+TrkA,easy,m2_beam,beam search,0.0580,6,,inferred x (uniform attribution)
+TrkA,easy,m2_beam,beam search,0.5797,6,,"MEASURED endpoint (sacct GPU-hours, full-set clustering)"
+TrkA,easy,m3_steered,steered resampling,0.0000,0,,origin
+TrkA,easy,m3_steered,steered resampling,0.0231,1,,inferred x (uniform attribution)
+TrkA,easy,m3_steered,steered resampling,0.0231,2,,inferred x (uniform attribution)
+TrkA,easy,m3_steered,steered resampling,0.0231,3,,inferred x (uniform attribution)
+TrkA,easy,m3_steered,steered resampling,0.0231,4,,inferred x (uniform attribution)
+TrkA,easy,m3_steered,steered resampling,0.0462,5,,inferred x (uniform attribution)
+TrkA,easy,m3_steered,steered resampling,0.0462,6,,inferred x (uniform attribution)
+TrkA,easy,m3_steered,steered resampling,0.0462,7,,inferred x (uniform attribution)
+TrkA,easy,m3_steered,steered resampling,0.0693,8,,inferred x (uniform attribution)
+TrkA,easy,m3_steered,steered resampling,0.0924,9,,inferred x (uniform attribution)
+TrkA,easy,m3_steered,steered resampling,0.0924,10,,inferred x (uniform attribution)
+TrkA,easy,m3_steered,steered resampling,0.0924,11,,inferred x (uniform attribution)
+TrkA,easy,m3_steered,steered resampling,0.0924,12,,inferred x (uniform attribution)
+TrkA,easy,m3_steered,steered resampling,0.6008,12,,"MEASURED endpoint (sacct GPU-hours, full-set clustering)"
+TrkA,easy,m4_tree,tree search,0.0000,0,,origin
+TrkA,easy,m4_tree,tree search,0.0655,1,,inferred x (uniform attribution)
+TrkA,easy,m4_tree,tree search,0.0655,2,,inferred x (uniform attribution)
+TrkA,easy,m4_tree,tree search,0.0655,3,,inferred x (uniform attribution)
+TrkA,easy,m4_tree,tree search,0.0655,4,,inferred x (uniform attribution)
+TrkA,easy,m4_tree,tree search,0.5239,4,,"MEASURED endpoint (sacct GPU-hours, full-set clustering)"
+TrkA,easy,m5_refine,"model-seeded refinement, repo-internal variant",0.0000,0,,origin
+TrkA,easy,m5_refine,"model-seeded refinement, repo-internal variant",0.0562,1,,inferred x (uniform attribution)
+TrkA,easy,m5_refine,"model-seeded refinement, repo-internal variant",0.0562,2,,inferred x (uniform attribution)
+TrkA,easy,m5_refine,"model-seeded refinement, repo-internal variant",0.0562,3,,inferred x (uniform attribution)
+TrkA,easy,m5_refine,"model-seeded refinement, repo-internal variant",0.0562,4,,inferred x (uniform attribution)
+TrkA,easy,m5_refine,"model-seeded refinement, repo-internal variant",0.6183,4,,"MEASURED endpoint (sacct GPU-hours, full-set clustering)"
