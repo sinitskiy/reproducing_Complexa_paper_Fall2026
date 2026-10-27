@@ -120,7 +120,6 @@ model cannot see it. And fix one clustering implementation across all runs of th
 because until that is pinned, a unique-success count says as much about the analysis code as about
 the search method.
 
-<<<<<<< HEAD
 ---
 
 ## Search strategies under matched compute, against `complexa-v4`
@@ -214,7 +213,9 @@ The 19-target widening was ruled out on cost weights that the run later showed o
 large-target cost. It may have been more affordable than I concluded, and I did not re-derive it
 after the measurements came in. No cross-family baseline was run — BindCraft, BoltzDesign1 and
 AlphaDesign are absent, so none of this is positioned against the field.
-=======
+
+---
+
 ## Proposed improvement: require MSA precomputation before timed GPU runs
 
 While debugging week 5's IFNAR2 baseline (subtask 1.2, BoltzDesign1), I found the tool fetches MSAs
@@ -226,4 +227,3 @@ allocation starts, the same way checkpoint downloads already are. Not yet run, s
 whether it changes the 19-image output; this connects to a pattern two other items this week also
 found independently (PROJECT.md's S10 rule, and Jiahe's Sonnet 5.5 writeup) where undocumented
 repository defaults, not the model or method, drove most of the cost/correctness variance.
->>>>>>> origin/main
