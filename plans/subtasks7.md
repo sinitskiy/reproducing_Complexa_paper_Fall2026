@@ -15,7 +15,7 @@ ruled out on cost weights the Oct 25 run then showed too high, and was never re-
 
 Deliverable: `BEST_VARIANT.md`.
 
-**Claimed by:**
+**Claimed by:** Ritwik Mohan
 
 ## 2. Errors and hallucinations in the AI results
 
