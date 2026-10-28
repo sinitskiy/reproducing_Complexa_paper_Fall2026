@@ -66,7 +66,7 @@ otherwise. Next thing worth doing is 3.1b below, not another estimate.
 model load between pairs. If it can be shared, the 67 above comes down and the allocation ask with
 it. Worth checking before anyone asks the professor for more hours.
 
-**Claimed by:**
+**Claimed by:** Vishak Shashikumar
 
 ### 3.2 The two K-Dense skill repositories
 
