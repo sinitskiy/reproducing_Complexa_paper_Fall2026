@@ -147,6 +147,13 @@ item is the adapter: session JSONL → OTel spans, plus a viewer to read them in
 Once 1.1/1.2 land, spot-check 2-3 of the ten existing runs: confirm MLflow
 captured their params/metrics/artifacts correctly, and that OTel's session
 JSONL -> span conversion matches what the run logs actually show.
+
+1.3 status - 29-Oct-26: emit.py + MLflow loading exist in eval/, but no OTel/spans
+component anywhere in the folder — asked Venkat whether 1.2 got folded
+into this or lives elsewhere, waiting on his answer. Starting validation
+on the MLflow/emit side now regardless (picking a known-problem run,
+e.g. 2026-10-07's 9x cost error, to confirm validate.py actually catches
+it) — will fold in the OTel piece once I hear back.
 **Claimed by:** Poornima Tagaram
 
 ## 7. Runs — §1 end to end, and submitted as one piece
