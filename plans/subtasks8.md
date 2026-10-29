@@ -69,4 +69,4 @@ stub's own notes settle most of the design (EC2 against Batch, wall-clock billin
 credentials through the AWS chain rather than the config). Work lands in the connector submodule,
 not this repository.
 
-**Claimed by:**
+**Claimed by:** Srushti B Patil
