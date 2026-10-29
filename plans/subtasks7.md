@@ -81,7 +81,8 @@ It still says the output is three images, which is not true against `complexa-v5
 settles, and whatever 2.1 shows to be worth warning about, lands here. The other half of what goes
 to Takeda, so it closes this week either way.
 
-**Claimed by:** — W6-4 is stress-testing the manual; this is the update itself
+**Claimed by:** Kinshuk Singh — W6-4 is stress-testing the manual; this is the update itself
+
 
 ## 4. The bioRxiv paper, top down
 
@@ -91,7 +92,8 @@ One sentence, then a title. First, because the honest central message may not be
 project started from: the README says the subject under study is the agent, while
 `findings/PREMISE_CRITIQUE.md` argues the binder-design comparison as stated is unidentifiable.
 
-**Claimed by:**
+**Claimed by:** Kinshuk Singh
+
 
 ### 4.2 The three to five main results
 
