@@ -73,7 +73,7 @@ it. Worth checking before anyone asks the professor for more hours.
 What `scientific-agent-skills` and `drug-discovery-agent-skills` contain, whether they are relevant
 here, how to load them, then a run with them against one without.
 
-**Claimed by:** — claimed in week 6 by Poornima Tagaram; carry or reassign
+**Claimed by:** — 
 
 ### 3.3 Update the manual
 
