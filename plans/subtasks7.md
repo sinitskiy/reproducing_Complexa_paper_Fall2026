@@ -45,7 +45,7 @@ Turn the recurring entries from 2.1 into checks that run themselves. They belong
 evaluation framework rather than a separate script, since MLflow and the OTel adapter already hold
 what such checks need to read.
 
-**Claimed by:** — coordinates with W6-1.1 to W6-1.3
+**Claimed by:** Vaibhav Yadav — coordinates with W6-1.1 to W6-1.3
 
 ## 3. A better variant, and the manual updated to match
 
