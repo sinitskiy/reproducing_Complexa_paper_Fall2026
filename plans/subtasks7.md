@@ -97,12 +97,36 @@ project started from: the README says the subject under study is the agent, whil
 
 **Claimed by:** Kinshuk Singh
 
-
 ### 4.2 The three to five main results
 
 Only what is in the repository and attributable to a run.
 
-**Claimed by:**
+1. The apparent differences between search methods (and between the
+   two AI models tested) were partly caused by a hidden technical
+   setting miscounting intermediate drafts as final candidates — not
+   by genuine differences in how good the methods or models actually
+   are. (Analysis_week6.md, both sections)
+
+2. Raw success counts can be misleading. One search method appeared to
+   find 36 successful designs on a target, but after removing
+   near-duplicates only 9 were actually unique — while a simpler
+   method's 17 successes were all genuinely different designs.
+   (Analysis_week6.md, Kinshuk's section)
+
+3. The team's cost estimate for scaling to all 19 targets was wrong,
+   in a surprising direction. Measurements showed the real cost is
+   67-94 GPU-hours (about 2-3x the current budget), not the ~300
+   hours ("10x") originally assumed — because harder targets did not
+   actually cost more compute than easier ones.
+   (findings/COST_OF_19_TARGETS.md)
+
+4. No fabricated results have been found anywhere in the project.
+   Every number independently checked has held up. The real failure
+   mode found repeatedly is tooling silently miscounting or hiding
+   real results — not the AI inventing anything.
+   (findings/ERROR_REGISTER.md)
+
+**Claimed by:** Poornima Tagaram
 
 ### 4.3 Multi-panel figure titles and draft figures
 
