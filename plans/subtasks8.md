@@ -1,0 +1,57 @@
+# Subtasks, Week 8 (Reproducing Complexa, Didi et al. ICLR 2026)
+
+This week: fix the two briefs, then run all 19 targets against them with the evaluation framework
+in place, and start drafting the paper.
+
+## 1. Run all 19 targets with the evaluation framework
+
+The first run against the corrected briefs, and the first where every design, score, cluster and
+job cost is recorded through `emit` as the run happens rather than reconstructed afterwards. Both
+subtasks below land before the run starts, since the run reads both briefs.
+
+**Claimed by:** Venkat Neelraj Nitta
+
+### 1.1 Add the evaluation tool to `AGENTS.md`
+
+Add one rule: record every design, score and cluster through `emit`, record each job's cost, and
+write the curve. `eval/emit.py` is the only module the agent needs. See
+[`eval/README.md`](../eval/README.md).
+
+**Claimed by:** Venkat Neelraj Nitta
+
+### 1.2 Fix the difficulty tiers in `PROJECT.md`
+
+The target table assigns 14 targets to `easy` and 5 to `hard`, with no third tier, while the line
+above it reads "All 19 targets across difficulty tiers". Re-derive the assignments against the
+reference paper and correct the table.
+
+**Claimed by:** Venkat Neelraj Nitta
+
+## 2. Draft the final paper
+
+A full draft building on week 7's §4: central message, main results, figures. Only what is in the
+repository and attributable to a run.
+
+**Claimed by:** Venkat Neelraj Nitta
+
+## 3. Implement the AWS runner in the connector
+
+`agenticAI_with_GPUs/compute/runners/aws.py` is a 49-line stub marked NOT IMPLEMENTED, and the
+config already carries an `aws` block. Fill in the six `Runner` methods so the connector can submit
+to AWS as well as to Explorer, which gives us somewhere to run when the cluster queue is long. The
+stub's own notes settle most of the design (EC2 against Batch, wall-clock billing, GPU quota, and
+credentials through the AWS chain rather than the config). Work lands in the connector submodule,
+not this repository.
+
+**Claimed by:**
+
+## 4. Compare our curves against the paper's appendix figure
+
+Didi et al. report successes against GPU-hours in the appendix, which is the same axis our runs now
+produce. It is published as a figure rather than a table, so the first step is reading coordinates
+off the plot and committing them as a CSV with the figure and panel they came from. Then plot their
+curve and ours on the same axes, one panel per target, starting with the three we have (TrkA,
+IFNAR2 and VEGFA, in both the native and ProteinMPNN categories). This is the first direct
+comparison between the paper and an agentic run.
+
+**Claimed by:**
