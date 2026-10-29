@@ -27,10 +27,36 @@ reference paper and correct the table.
 
 **Claimed by:** Venkat Neelraj Nitta
 
-## 2. Draft the final paper
+## 2. The bioRxiv paper, top down
 
-A full draft building on week 7's §4: central message, main results, figures. Only what is in the
-repository and attributable to a run.
+Carried from week 7's §4. The central message and title are settled in 7-4.1, so that item closes
+before the writing below starts.
+
+### 2.1 The three to five main results
+
+Only what is in the repository and attributable to a run.
+
+**Claimed by:** Venkat Neelraj Nitta
+
+### 2.2 Multi-panel figure titles and draft figures
+
+**Claimed by:** Venkat Neelraj Nitta
+
+### 2.3 Literature review, with the CI group
+
+They run their CI agent over the field; we convert the report into a literature review. Open the
+channel early in the week, since we cannot convert a report we do not have.
+
+**Claimed by:**
+
+### 2.4 Compare our curves against the paper's appendix figure
+
+Didi et al. report successes against GPU-hours in the appendix, which is the same axis our runs now
+produce. It is published as a figure rather than a table, so the first step is reading coordinates
+off the plot and committing them as a CSV with the figure and panel they came from. Then plot their
+curve and ours on the same axes, one panel per target, starting with the three we have (TrkA,
+IFNAR2 and VEGFA, in both the native and ProteinMPNN categories). This is the first direct
+comparison between the paper and an agentic run.
 
 **Claimed by:** Venkat Neelraj Nitta
 
@@ -42,16 +68,5 @@ to AWS as well as to Explorer, which gives us somewhere to run when the cluster 
 stub's own notes settle most of the design (EC2 against Batch, wall-clock billing, GPU quota, and
 credentials through the AWS chain rather than the config). Work lands in the connector submodule,
 not this repository.
-
-**Claimed by:**
-
-## 4. Compare our curves against the paper's appendix figure
-
-Didi et al. report successes against GPU-hours in the appendix, which is the same axis our runs now
-produce. It is published as a figure rather than a table, so the first step is reading coordinates
-off the plot and committing them as a CSV with the figure and panel they came from. Then plot their
-curve and ours on the same axes, one panel per target, starting with the three we have (TrkA,
-IFNAR2 and VEGFA, in both the native and ProteinMPNN categories). This is the first direct
-comparison between the paper and an agentic run.
 
 **Claimed by:**
