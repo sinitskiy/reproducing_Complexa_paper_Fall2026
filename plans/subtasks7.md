@@ -37,7 +37,10 @@ reproduced, not attempted, or not reproducible as the task is written, with the 
 from. Coverage limits on the table rather than buried — 3 targets of 19, one seed per pair, no
 cross-family baseline run end to end.
 
-**Claimed by:** Jiahe Cao
+**Claimed by:** Jiahe Cao — `findings/REPRODUCTION_STATUS.md`: 23 specification rows, 14 reproduced,
+3 partial, 3 not reproducible as written. Compared against `PROJECT.md` rather than the paper
+itself, since the paper is not in the repository and week 6 asked for local copies to be deleted;
+the rows that would move if the brief departs from the paper are marked.
 
 ### 2.3 Finding these errors automatically
 
