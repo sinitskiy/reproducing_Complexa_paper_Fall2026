@@ -2,7 +2,7 @@
 
 This week: identify the best variant found so far for all 19 targets, then find its errors, look
 for a better one, and start the bioRxiv paper. The manual and an error list go to the Takeda
-collaborator within the week. Week 6 items are kept at the end with their claims.
+collaborator within the week.
 
 ## 1. The current best variant
 
@@ -45,7 +45,7 @@ Turn the recurring entries from 2.1 into checks that run themselves. They belong
 evaluation framework rather than a separate script, since MLflow and the OTel adapter already hold
 what such checks need to read.
 
-**Claimed by:** Vaibhav Yadav — coordinates with W6-1.1 to W6-1.3
+**Claimed by:** Vaibhav Yadav — coordinates with §6
 
 ## 3. A better variant, and the manual updated to match
 
@@ -81,7 +81,7 @@ It still says the output is three images, which is not true against `complexa-v5
 settles, and whatever 2.1 shows to be worth warning about, lands here. The other half of what goes
 to Takeda, so it closes this week either way.
 
-**Claimed by:** Kinshuk Singh — W6-4 is stress-testing the manual; this is the update itself
+**Claimed by:** Kinshuk Singh — §9 is stress-testing the manual; this is the update itself
 
 
 ## 4. The bioRxiv paper, top down
@@ -119,28 +119,27 @@ outward-facing and need a read-through by someone who did not write them.
 
 **Claimed by:**
 
----
+## 6. Evaluation framework
 
-## Week 6 items, carried forward
+The architecture is in `docs/eval_framework_overview.png`. This section is implementation: wire up
+the two tools the design names.
 
-Text unchanged; headings carry a `W6-` prefix so that §§1-5 above can reference them.
-
-### W6-1. Evaluation framework
-
-The architecture is in `docs/eval_framework_overview.png`. Week 6 is implementation: wire up the
-two tools the design names.
-
-#### W6-1.1 Implement and integrate MLflow — Mon
+### 6.1 Implement and integrate MLflow
 
 MLflow holds what the model produced — params, metrics, artifacts and spend, one MLflow run per
 project run.
 
+**Status: done.** It is in [`eval/`](../eval/) — [`eval/README.md`](../eval/README.md) covers what
+it does and how to run it.
+
 **Claimed by:** Venkat Neelraj Nitta
 
-#### W6-1.2 Implement and integrate OpenTelemetry — Wed
+### 6.2 Implement and integrate OpenTelemetry
 
 OpenTelemetry holds what the agent did. Nothing reads Claude Code session files today, so this
 item is the adapter: session JSONL → OTel spans, plus a viewer to read them in.
+
+**Status: in progress.**
 
 **Claimed by:** Venkat Neelraj Nitta
 
@@ -150,7 +149,7 @@ captured their params/metrics/artifacts correctly, and that OTel's session
 JSONL -> span conversion matches what the run logs actually show.
 **Claimed by:** Poornima Tagaram
 
-### W6-2. Runs — §1 end to end, and submitted as one piece
+## 7. Runs — §1 end to end, and submitted as one piece
 
 §1 asked for every arm on every target. Week 5 ended with one arm of three: BoltzDesign1 ran and
 was scored on all three targets, AlphaDesign produced designs on two of them that never reached
@@ -161,7 +160,7 @@ of it this week, which is why work already done in week 5 is listed here rather 
 All four items report unique successes after the registered structural collapse, never raw pass
 counts: ProteinMPNN is unseeded and the raw number moves between runs on the same inputs.
 
-#### W6-2.1 BoltzDesign1 on TrkA, IFNAR2 and VEGFA — complete, held for this week's submission
+### 7.1 BoltzDesign1 on TrkA, IFNAR2 and VEGFA — complete, held for this week's submission
 
 Ran and scored in week 5 through both sequence paths, the tool's own and ProteinMPNN's. TrkA 3
 unique successes, IFNAR2 2, VEGFA 0. The VEGFA result is a real zero rather than a failed run
@@ -170,7 +169,7 @@ not because it is new work.
 
 **Claimed by:** Jiahe Cao
 
-#### W6-2.2 Score AlphaDesign's TrkA and IFNAR2 designs — Sun
+### 7.2 Score AlphaDesign's TrkA and IFNAR2 designs — Sun
 
 48 TrkA and 4 IFNAR2 `result_*.pdb` files have been on disk since week 5 without ever reaching
 the AF2 evaluator, which is why neither target has anything to compare BoltzDesign1 against.
@@ -183,7 +182,7 @@ are reported.
 
 **Claimed by:** Jiahe Cao
 
-#### W6-2.3 BindCraft: record the real result, not the absence of one — Tue
+### 7.3 BindCraft: record the real result, not the absence of one — Tue
 
 BindCraft did run, on all three targets, on Oct 15. Ninety-five trajectory structures have been
 on disk since then. Every check that reported zero used a glob two levels too shallow — the tool
@@ -206,7 +205,7 @@ comparison should use is a scope question, not a script's to decide.
 
 **Claimed by:** Jiahe Cao
 
-#### W6-2.4 One comparable panel across the arms — Wed
+### 7.4 One comparable panel across the arms — Wed
 
 Three tools scored by the same evaluator on the same targets under the same cap, in the shape of
 Figure 7 in the source paper, with the per-arm spend from 1.4 beside each column. BindCraft and
@@ -216,13 +215,13 @@ from this panel. Any arm that produced nothing keeps its column with a zero and 
 
 **Claimed by:** Jiahe Cao
 
-### W6-3. Run for all 19 targets
+## 8. Run for all 19 targets
 
 Run the agent following the step-by-step manual on all 19 targets instead of the current 3, using the same protocol as the reference run. Report in analysis/Analysis_week6.md whether extending scope changes the success rate or surfaces new failures.
 
 **Claimed by:** Kinshuk Singh
 
-### W6-4. Run Agentic AI run manual
+## 9. Run Agentic AI run manual
 
 Utilize and evaluate Agentic AI run manual for accuracy and validity. Stress test Agentic AI manual to offer feedback and updates for customers.
 
