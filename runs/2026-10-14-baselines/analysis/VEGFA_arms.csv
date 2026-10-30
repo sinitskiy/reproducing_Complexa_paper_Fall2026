@@ -4,14 +4,14 @@ VEGFA,2 beam search,search,mpnn,AF2 (same as evaluator),3,0.9632,"week-4 run 202
 VEGFA,3 steered resampling (FK),search,mpnn,AF2 (same as evaluator),4,1.0860,"week-4 run 2026-10-07, curve_points_corrected.csv"
 VEGFA,4 tree search (MCTS),search,mpnn,AF2 (same as evaluator),0,0.3917,"week-4 run 2026-10-07, curve_points_corrected.csv"
 VEGFA,5 model-seeded refinement (repo-internal),search,mpnn,AF2 (same as evaluator),1,1.1714,"week-4 run 2026-10-07, curve_points_corrected.csv"
-VEGFA,bindcraft,hallucination,mpnn,AF2-Multimer (same as evaluator),,,PENDING subtask 1.1-1.3
-VEGFA,boltzdesign1,hallucination,mpnn,Boltz (independent of evaluator),,,PENDING subtask 1.1-1.3
-VEGFA,alphadesign,hallucination,mpnn,AF2-class (same as evaluator),,,PENDING subtask 1.1-1.3
+VEGFA,bindcraft,hallucination,mpnn,AF2-Multimer (same as evaluator),0,,"0 with a mechanism: 18 trajectories, all rejected by the tool's own filters before sequence design; findings/BINDCRAFT_RAN_AND_WAS_FILTERED.md"
+VEGFA,boltzdesign1,hallucination,mpnn,Boltz (independent of evaluator),0,,"week-5 run 2026-10-14, scored/VEGFA/boltzdesign1/summary/mpnn/unique_successes.csv; GPU-hours not recoverable - no spend.txt committed for this target"
+VEGFA,alphadesign,hallucination,mpnn,AF2-class (same as evaluator),,,"not run - upstream wrapper concatenates VEGFA's two chains into one 188-residue chain"
 VEGFA,1 independent sampling,search,self,AF2 (same as evaluator),1,0.7727,"week-4 run 2026-10-07, curve_points_corrected.csv"
 VEGFA,2 beam search,search,self,AF2 (same as evaluator),2,0.9635,"week-4 run 2026-10-07, curve_points_corrected.csv"
 VEGFA,3 steered resampling (FK),search,self,AF2 (same as evaluator),3,1.0863,"week-4 run 2026-10-07, curve_points_corrected.csv"
 VEGFA,4 tree search (MCTS),search,self,AF2 (same as evaluator),1,0.3920,"week-4 run 2026-10-07, curve_points_corrected.csv"
 VEGFA,5 model-seeded refinement (repo-internal),search,self,AF2 (same as evaluator),0,1.1717,"week-4 run 2026-10-07, curve_points_corrected.csv"
-VEGFA,bindcraft,hallucination,self,AF2-Multimer (same as evaluator),,,PENDING subtask 1.1-1.3
-VEGFA,boltzdesign1,hallucination,self,Boltz (independent of evaluator),,,PENDING subtask 1.1-1.3
-VEGFA,alphadesign,hallucination,self,AF2-class (same as evaluator),,,PENDING subtask 1.1-1.3
+VEGFA,bindcraft,hallucination,self,AF2-Multimer (same as evaluator),0,,"0 with a mechanism: 18 trajectories, all rejected by the tool's own filters before sequence design; findings/BINDCRAFT_RAN_AND_WAS_FILTERED.md"
+VEGFA,boltzdesign1,hallucination,self,Boltz (independent of evaluator),0,,"week-5 run 2026-10-14, scored/VEGFA/boltzdesign1/summary/self/unique_successes.csv; GPU-hours not recoverable - no spend.txt committed for this target"
+VEGFA,alphadesign,hallucination,self,AF2-class (same as evaluator),,,"not run - upstream wrapper concatenates VEGFA's two chains into one 188-residue chain"

@@ -4,14 +4,14 @@ IFNAR2,2 beam search,search,mpnn,AF2 (same as evaluator),9,0.7044,"week-4 run 20
 IFNAR2,3 steered resampling (FK),search,mpnn,AF2 (same as evaluator),16,0.8677,"week-4 run 2026-10-07, curve_points_corrected.csv"
 IFNAR2,4 tree search (MCTS),search,mpnn,AF2 (same as evaluator),12,0.8984,"week-4 run 2026-10-07, curve_points_corrected.csv"
 IFNAR2,5 model-seeded refinement (repo-internal),search,mpnn,AF2 (same as evaluator),17,1.0635,"week-4 run 2026-10-07, curve_points_corrected.csv"
-IFNAR2,bindcraft,hallucination,mpnn,AF2-Multimer (same as evaluator),,,PENDING subtask 1.1-1.3
-IFNAR2,boltzdesign1,hallucination,mpnn,Boltz (independent of evaluator),,,PENDING subtask 1.1-1.3
-IFNAR2,alphadesign,hallucination,mpnn,AF2-class (same as evaluator),,,PENDING subtask 1.1-1.3
+IFNAR2,bindcraft,hallucination,mpnn,AF2-Multimer (same as evaluator),0,,"0 with a mechanism: 33 trajectories, all rejected by the tool's own filters before sequence design; findings/BINDCRAFT_RAN_AND_WAS_FILTERED.md"
+IFNAR2,boltzdesign1,hallucination,mpnn,Boltz (independent of evaluator),2,,"week-5 run 2026-10-14, scored/IFNAR2/boltzdesign1/summary/mpnn/unique_successes.csv; GPU-hours not recoverable - no spend.txt committed for this target"
+IFNAR2,alphadesign,hallucination,mpnn,AF2-class (same as evaluator),0,,"week-5 run 2026-10-14, scored/IFNAR2/alphadesign/summary/mpnn/unique_successes.csv; GPU-hours not recoverable - no spend.txt committed for this target"
 IFNAR2,1 independent sampling,search,self,AF2 (same as evaluator),11,1.0083,"week-4 run 2026-10-07, curve_points_corrected.csv"
 IFNAR2,2 beam search,search,self,AF2 (same as evaluator),9,0.7045,"week-4 run 2026-10-07, curve_points_corrected.csv"
 IFNAR2,3 steered resampling (FK),search,self,AF2 (same as evaluator),11,0.8679,"week-4 run 2026-10-07, curve_points_corrected.csv"
 IFNAR2,4 tree search (MCTS),search,self,AF2 (same as evaluator),11,0.8985,"week-4 run 2026-10-07, curve_points_corrected.csv"
 IFNAR2,5 model-seeded refinement (repo-internal),search,self,AF2 (same as evaluator),15,1.0637,"week-4 run 2026-10-07, curve_points_corrected.csv"
-IFNAR2,bindcraft,hallucination,self,AF2-Multimer (same as evaluator),,,PENDING subtask 1.1-1.3
-IFNAR2,boltzdesign1,hallucination,self,Boltz (independent of evaluator),,,PENDING subtask 1.1-1.3
-IFNAR2,alphadesign,hallucination,self,AF2-class (same as evaluator),,,PENDING subtask 1.1-1.3
+IFNAR2,bindcraft,hallucination,self,AF2-Multimer (same as evaluator),0,,"0 with a mechanism: 33 trajectories, all rejected by the tool's own filters before sequence design; findings/BINDCRAFT_RAN_AND_WAS_FILTERED.md"
+IFNAR2,boltzdesign1,hallucination,self,Boltz (independent of evaluator),2,,"week-5 run 2026-10-14, scored/IFNAR2/boltzdesign1/summary/self/unique_successes.csv; GPU-hours not recoverable - no spend.txt committed for this target"
+IFNAR2,alphadesign,hallucination,self,AF2-class (same as evaluator),0,,"week-5 run 2026-10-14, scored/IFNAR2/alphadesign/summary/self/unique_successes.csv; GPU-hours not recoverable - no spend.txt committed for this target"
