@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-10-19T21:58:28-04:00",
+  "backend": "hpc",
+  "node": "d4054",
+  "slurm_job_id": "11248273",
+  "gpu": "NVIDIA H200",
+  "vram_mib": 143771,
+  "compute_capability": "9.0",
+  "bf16_supported": true,
+  "driver": "570.86.15",
+  "repo_commit": "acf55a8",
+  "precision_used": "fp32-tf32allowed",
+  "python": "3.12.15",
+  "torch": "2.7.0+cu126",
+  "torch_cuda": "12.6",
+  "cuda_available": true,
+  "device": "NVIDIA H200",
+  "capability": "9.0",
+  "matmul_4096_ms": 2.67,
+  "entrypoint_imports": true,
+  "notes": []
+}

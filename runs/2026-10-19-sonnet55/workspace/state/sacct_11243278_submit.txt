@@ -1,0 +1,4 @@
+JOBID STATE REASON PARTITION
+11243278 PENDING Priority short
+JobID|State|Start|End|Elapsed|ReqTRES
+11243278|PENDING|Unknown|Unknown|00:00:00|billing=4,cpu=4,mem=32G,node=1

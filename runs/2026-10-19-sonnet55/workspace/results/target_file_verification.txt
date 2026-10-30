@@ -1,0 +1,19 @@
+== TrkA: assets/target_data/alpha_proteo_targets/1www_cropped.pdb
+   chain X: residues 282-382  n=101  gaps=[]
+   hotspot X294: present VAL
+   hotspot X296: present MET
+   hotspot X333: present LEU
+== IFNAR2: assets/target_data/bindcraft_targets/IFNAR2.pdb
+   chain A: residues 1-103  n=103  gaps=[]
+   hotspot A45: present LEU
+   hotspot A73: present VAL
+   hotspot A75: present VAL
+   hotspot A77: present GLU
+   hotspot A89: present SER
+   hotspot A91: present ASN
+== VEGFA: assets/target_data/alpha_proteo_targets/1bj1_cropped.pdb
+   chain V: residues 14-107  n=94  gaps=[]
+   chain W: residues 14-107  n=94  gaps=[]
+   hotspot W81: present MET
+   hotspot W83: present ILE
+   hotspot W91: present ILE

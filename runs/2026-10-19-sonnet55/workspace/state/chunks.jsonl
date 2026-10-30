@@ -1,0 +1,3 @@
+{"chunk": "cal_indep_trka_n2", "method": "independent", "label": "1 independent sampling", "target": "TrkA", "nsamples": 2, "seed": 1001, "time": "02:00:00", "extra": "", "script": "/Users/gustave/hw6-run/workspace/jobs/cal_indep_trka_n2.sbatch"}
+{"chunk": "cal_indep_trka_n2_r2", "method": "independent", "label": "1 independent sampling", "target": "TrkA", "nsamples": 2, "seed": 1002, "time": "02:00:00", "extra": "", "script": "/Users/gustave/hw6-run/workspace/jobs/cal_indep_trka_n2_r2.sbatch"}
+{"chunk": "cal_indep_trka_n2_r3", "method": "independent", "label": "1 independent sampling", "target": "TrkA", "nsamples": 2, "seed": 1003, "time": "02:00:00", "extra": "", "script": "/Users/gustave/hw6-run/workspace/jobs/cal_indep_trka_n2_r3.sbatch"}

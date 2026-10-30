@@ -1,0 +1,7 @@
+JobID|JobName|State|ReqTRES
+11249237|cal_vegfa|PENDING|billing=108,cpu=8,gres/gpu=1,mem=64G,node=1
+11249241|tr_indep|PENDING|billing=108,cpu=8,gres/gpu=1,mem=64G,node=1
+11249268|tr_beam|PENDING|billing=108,cpu=8,gres/gpu=1,mem=64G,node=1
+11249283|tr_fk|PENDING|billing=108,cpu=8,gres/gpu=1,mem=64G,node=1
+11249288|tr_mcts|PENDING|billing=108,cpu=8,gres/gpu=1,mem=64G,node=1
+11249308|tr_refine|PENDING|billing=108,cpu=8,gres/gpu=1,mem=64G,node=1

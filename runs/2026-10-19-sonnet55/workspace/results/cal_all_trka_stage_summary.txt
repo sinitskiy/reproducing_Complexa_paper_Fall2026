@@ -1,0 +1,15 @@
+telemetry local->UTC offset inferred = -4 h (first sample vs first stage epoch, delta=0.0s)
+chunk      stage       wall_s   repo_s  ovhd_s  peakMiB n_samp  note
+cal_ind    generate      92.5     33.9    58.6     8650      4  samples requested (batch elements)
+cal_ind    evaluate     156.9    117.0    39.9     6185      4  candidates evaluated
+cal_indrw  generate     124.9     90.9    34.0     8650      4  samples requested (batch elements)
+cal_beam   generate      91.1     58.8    32.3     8650      2  samples requested (batch elements)
+cal_beam   evaluate      74.7     43.2    31.4     6171      2  candidates evaluated
+cal_fk     generate      91.2     59.3    31.8     8650      2  samples requested (batch elements)
+cal_fk     evaluate      70.8     43.4    27.5     6173      2  candidates evaluated
+cal_mcts   generate     115.5     88.3    27.2     8650      1  samples requested (batch elements)
+cal_mcts   evaluate      65.8     34.2    31.6     5306      1  candidates evaluated
+cal_refine generate     121.5     90.0    31.5     8650      2  samples requested (batch elements)
+cal_refine evaluate      93.7     61.4    32.3     6187      2  candidates evaluated
+
+total stage window = 1104.2 s

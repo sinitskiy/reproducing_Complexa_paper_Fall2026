@@ -1,0 +1,4 @@
+JOBID STATE REASON PARTITION TRES_PER_NODE
+11246658 PENDING Priority gpu gres/gpu:h200:1
+JobID|State|ReqTRES
+11246658|PENDING|billing=108,cpu=8,gres/gpu=1,mem=64G,node=1
