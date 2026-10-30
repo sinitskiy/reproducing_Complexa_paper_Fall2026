@@ -14,9 +14,9 @@ comes from memory.
 | Run | Model | Brief | GPU-h used | Targets | Methods |
 |---|---|---|---|---|---|
 | `runs/2026-10-07-opus5/` | Opus 5 | `COMPLETE_RUN_BRIEF.md` (body sha256 d94b171b…0696) | 26.74 of 30 | TrkA, IFNAR2, VEGFA | All 5 |
-| `runs/2026-10-06-smoke-h200/` | Opus 5 | `Smoke_test_AGENTS.md` | 1.21 of 2 | TrkA only | Independent sampling only |
+| `runs/2026-10-06-opus5/01-agentic-smoke-run/` | Opus 5 | `SMOKE_BRIEF.md` | 1.2125 of 2 | TrkA only | Independent sampling only |
 | `runs/2026-10-25-opus5-complexa-v4/` | Opus 5 | `agents-v5` + `complexa-v4` (frozen 2026-10-20/22) | 15.91 of 30 | TrkA, IFNAR2, VEGFA | All 5 |
-| Week 6 Sonnet 5.5 | Sonnet 5.5 | Unknown — on `kinshuk/week6-results`, not merged to main | 24.04 | TrkA, IFNAR2, VEGFA | All 5 |
+| Week 6 Sonnet 5.5 | Sonnet 5.5 | The `AGENTS.md` + `PROJECT.md` pair issued in `f4e58f4` on 2026-10-17 | 24.04 | TrkA, IFNAR2, VEGFA | All 5 |
 
 Sources: `runs/2026-10-07-opus5/README.md`, `runs/2026-10-25-opus5-complexa-v4/README.md`,
 `subtasks7.md` §1.
@@ -54,10 +54,23 @@ framing less trustworthy.
 **The smoke test is not a candidate** — one target, one method, designed
 to test plumbing not measure science.
 
-**The week-6 Sonnet 5.5 run is not yet on main** — full workspace on
-`kinshuk/week6-results`, not merged. Cannot be evaluated or compared until
-it is. It is therefore not pinned as the best variant even if it may
-outperform the Oct 25 run once reviewed.
+**The week-6 Sonnet 5.5 run has no artifacts under version control.** Corrected
+2026-10-30: an earlier version of this document placed its workspace on
+`kinshuk/week6-results`. That branch is 0 commits ahead of `main` and carries
+no files `main` does not have, and `runs/` holds no directory for this run, so
+the workspace is not in this repository at all. `analysis/Analysis_week6.md`
+cites `workspace/results/curves.csv`, `run_manifest.json` and `vram_log.csv` as
+bare relative paths; none of them resolve here.
+
+Its figures therefore cannot be checked by a second party, which under R8 is the
+condition for not pinning it — not the merge status.
+
+**The workspace is not lost.** Located 2026-10-30 as a local archive the operator
+still holds: 5,960 files including the manifest, both issued briefs, a 464 KB
+`RUN_REPORT.md`, 3,945 structures, 27 job scripts and a 372-row per-chunk curve.
+The ledger reconciles to 24.0364 GPU-h with the raw `sacct` output preserved. So
+this is a commit rather than a recovery, and it is the cheapest item on this list.
+Tracked as `ERROR_REGISTER.md` 3.6 and 3.7.
 
 ---
 
@@ -85,15 +98,26 @@ BoltzDesign1, AlphaDesign were not run in either Complexa arm).
 
 ### Gap 1 — The base model is unsettled
 
-The three full runs used different models and different briefs. The Oct 7 and
-Oct 25 runs both used Opus 5 but different briefs; the week-6 run used Sonnet
-5.5 on a brief not yet on main. No run has compared two models on the same
-brief at the same budget.
+Corrected 2026-10-30. An earlier version of this section said no run had
+compared two models on the same brief at the same budget. One has.
+`analysis/Analysis_week6.md` reports the week-6 Sonnet 5.5 run against the
+Oct 7 Opus 5 run and diffed the two briefs byte for byte before claiming it:
+lines 41–500 of `COMPLETE_RUN_BRIEF.md` and the week-6 `PROJECT.md` are
+identical apart from one trailing blank line, and lines 501–617 match the
+week-6 `AGENTS.md` lines 30–147 apart from the `---` separator. Same five
+categories, same thresholds, same three targets, same 30 GPU-hour ceiling.
+The week-6 pair is the Opus brief split into two files.
 
-**To close:** run Sonnet 5.5 and Opus 5 on the same frozen brief (e.g.
-`agents-v5` + `complexa-v4`) at the same GPU-hour ceiling, on the same
-hardware, with per-pair seeds matched. The week-6 Sonnet 5.5 run's merge to
-main is the prerequisite.
+So the comparison exists and the base model is the only thing it varies. What
+is unsettled is whether its result can be checked: the inputs are not in this
+repository (see above, and `ERROR_REGISTER.md` 3.6). One input difference is
+also on record rather than controlled — the Opus run was handed its model
+name, harness string, arm and an operator checksum as facts to copy, and the
+Sonnet run was handed none of them.
+
+**To close:** recover the week-6 workspace and commit it, which makes the
+existing comparison checkable. Re-running is the fallback if it is gone, and
+only then does this cost a fresh budget.
 
 ### Gap 2 — The two K-Dense skill repositories
 

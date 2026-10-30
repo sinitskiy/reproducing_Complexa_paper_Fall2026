@@ -26,9 +26,9 @@ file it was measured from and typed by cause rather than symptom. The material i
 `findings/` and in both sections of `analysis/Analysis_week6.md`; this collects, types and
 re-checks it. Half of what goes to Takeda.
 
-**Claimed by:** Jiahe Cao — first pass in `findings/ERROR_REGISTER.md`: six types, nineteen
-entries, every one cited to the file it was measured from. Two entries are open rather than
-historical, and one number in it is not yet in the repository; both are flagged in place.
+**Claimed by:** Jiahe Cao — `findings/ERROR_REGISTER.md`: six types, twenty-six entries, every one
+cited to the file it was measured from. Entries still open rather than historical carry a
+`*Status:* open` line in place, so the count does not have to be taken on trust.
 
 ### 2.2 Which aspects of the reference paper have been reproduced
 
@@ -113,11 +113,16 @@ Only what is in the repository and attributable to a run.
    method's 17 successes were all genuinely different designs.
    (Analysis_week6.md, Kinshuk's section)
 
-3. The team's cost estimate for scaling to all 19 targets was wrong,
-   in a surprising direction. Measurements showed the real cost is
-   67-94 GPU-hours (about 2-3x the current budget), not the ~300
-   hours ("10x") originally assumed — because harder targets did not
-   actually cost more compute than easier ones.
+3. Scaling to all 19 targets costs 67-94 GPU-hours, roughly 2-3x what
+   a single run is allowed to spend. The estimate that ruled the
+   widening out was a formula assuming cost climbs steeply with how
+   hard a target is, and measurement does not support that
+   assumption: two easy targets average 3.523 GPU-hours of kept
+   output while the one hard target costs 3.538, a 0.4% difference.
+   The "~300 hours (10x)" figure floated in week 6 was an unclaimed
+   suggestion rather than an estimate the team had adopted. Caveat
+   the number carries: only one of the three targets is hard, so
+   "difficulty does not drive cost" currently rests on n = 1.
    (findings/COST_OF_19_TARGETS.md)
 
 4. No fabricated results have been found anywhere in the project.

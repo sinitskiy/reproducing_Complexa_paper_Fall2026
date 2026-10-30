@@ -38,15 +38,33 @@ The same error twice, on different tools, eight days apart. Both were caught by 
 the filesystem rather than reading a summary.
 
 **1.1 · BindCraft reported as having produced nothing, for two days, while 95 structures sat on
-disk.** `explorer_board.sh` and `30_score_designs.sbatch` globbed two directory levels too shallow:
-the tool writes to `bindcraft_runs/<target>/Trajectory/` because its `design_path` is relative to
-the working directory the run script sets. Week 5's README, week 6's subtask list and a report of
-my own all stated BindCraft had produced nothing. The trajectories had been there since Oct 15 — 44
-on TrkA, 33 on IFNAR2, 18 on VEGFA — and were not degenerate: TrkA and IFNAR2 sit at median pLDDT
-0.89 and i_pTM 0.81. All were rejected by BindCraft's own acceptance filters before sequence
-design, the clash filter taking the largest single share (17 of TrkA's 45, 13 of VEGFA's 18).
-*Source:* `findings/BINDCRAFT_RAN_AND_WAS_FILTERED.md`. *Status:* corrected; the board's glob was
-fixed and the result is now reported as a zero with a mechanism rather than a blank.
+disk.** The monitoring board globbed `results/<target>/bindcraft/*.pdb`, two directory levels too
+shallow: the tool writes to `bindcraft_runs/<target>/Trajectory/` because its `design_path` is
+relative to the working directory the run script sets. Week 5's README, week 6's subtask list and a
+report of my own all stated BindCraft had produced nothing. The trajectories had been there since
+Oct 15 — 44 on TrkA, 33 on IFNAR2, 18 on VEGFA — and were not degenerate: TrkA and IFNAR2 sit at
+median pLDDT 0.89 and i_pTM 0.81. All were rejected by BindCraft's own acceptance filters before
+sequence design, the clash filter taking the largest single share (17 of TrkA's 44, 13 of VEGFA's
+18).
+
+`30_score_designs.sbatch` has the same blind spot and fails differently, which is the distinction
+this type turns on. It looks in `$RESULTS/design_*`, `$RESULTS/*.pdb` and AlphaDesign's own
+directory, finds none of them for BindCraft, and exits 10 after printing every path it tried. A
+loud failure is not a silent zero: it never produced a wrong number, so it is recorded here as the
+control case rather than as a defect of its own.
+
+One latent defect in that script is worth writing down before it fires. Its `*)` branch sets
+`SRC=$RESULTS` and then falls back to `alpha-design/alphadesign_runs/$TARGET` when `$RESULTS` holds
+no `.pdb`. For BindCraft that fallback points at another tool's designs. It cannot trigger today
+because the exit-10 check runs first, but a later change that relaxes that check would make
+BindCraft's column silently score AlphaDesign's output.
+
+*Source:* `findings/BINDCRAFT_RAN_AND_WAS_FILTERED.md` §5 for the layout, §2 for the per-target
+counts, §3 for the clash figures. *Status:* the board's glob is fixed as of 2026-10-30 and verified
+against a reconstructed tree — 44 / 33 / 18 and 95 in total, with the old glob returning 0 on that
+same tree. That board lives in my own repository rather than this one, so the fix is not visible
+here. `30_score_designs.sbatch` is unchanged and needs no change. BindCraft's result is now
+reported as a zero with a mechanism rather than a blank.
 
 **1.2 · `pair_summary.csv` reports five of fifteen pairs as having no results, against two other
 files in the same directory that have full data for them.** Rows 1, 11, 12, 13 and 14 carry
@@ -121,6 +139,81 @@ one-line `tee` fix is proposed there.
 `skills/complexa-setup` says "~3 GB" for the pair; `stat -c%s` gives 7.03 GB. Neither figure was
 used as a pass condition. *Source:* `RUN_REPORT.md` §13. Listed because it is a documented constant
 that is simply wrong, the class of thing a run inherits without checking.
+
+**3.6 · The project's only single-variable controlled comparison has no artifacts under version
+control.** `analysis/Analysis_week6.md` reports a Sonnet 5.5 run against the Opus 5 reference with
+everything else held constant — the two briefs were diffed byte for byte and the science sections
+are identical, so the base model is the only thing that changed. It is the one run in this project
+that isolates a single variable. Its figures are specific: 24.0364 GPU-hours of 30, 27 jobs, 1,568
+distinct candidates, 14,112 scored sequences, 0.1664 GPU-hours that bought nothing.
+
+None of the files behind those numbers are in this repository. The analysis cites
+`workspace/results/curves.csv`, `run_manifest.json` and a `RUN_REPORT.md` as bare relative paths
+with no run directory in front of them, and `runs/` holds twelve directories, none of them this
+run. `BEST_VARIANT.md` places the workspace on `kinshuk/week6-results`; that branch is currently 0
+commits ahead of `main` and carries no files `main` does not have, so it is not there either.
+Checked 2026-10-30 against the branch list and a recursive tree listing of `main`.
+
+**Located 2026-10-30.** The operator still holds the full workspace as a local archive: 5,960
+files, 150 MB, including `run_manifest.json` (`"arm": "B"`, Sonnet 5.5, started
+2026-10-19T23:58:12Z), the `AGENTS.md` and `PROJECT.md` the run was issued, a 464 KB
+`RUN_REPORT.md`, `workspace/results/curves.csv`, 3,945 structures, 27 job scripts, 17 analysis
+tools, and an `external_reads.log` with two entries. `vram_log.csv` is the one cited artifact not
+in it.
+
+The ledger reconciles: `RUN_REPORT.md` line 8 gives 24.0364 GPU-h from `tools/ledger.py` exit 0
+over 27 jobs, with the raw scheduler output preserved as
+`state/sacct_all_20261020T112121Z.txt`, and the per-job table's running total closes at 24.0364 on
+row 27.
+
+*Status:* open but no longer at risk — it is a commit, not a recovery. Unlike 3.4 this was never a
+missing instrument; the measurements were taken and the files were simply never pushed. See 3.7
+for what the archive turns out to contain.
+
+**3.7 · A solved problem is recorded as unsolved, because the run that solved it was never
+pushed.** `eval/README.md` opens with the case for the new recording framework: thirteen run
+records, three of which produced a cost curve, and "none has a measured x-axis" — 2026-10-07 wrong
+by 9× on one row, 2026-10-25 with 170 of 230 points marked "inferred (uniform attribution)",
+2026-10-28 measured per job but only six points. The conclusion drawn is that the gap is missing
+records rather than missing analysis, and `subtasks8.md` §1 is the first run against the fix.
+
+The week-6 Sonnet 5.5 run already has what that argument says no run has. Its
+`workspace/results/curves.csv` is 372 data rows across 30 target × method × category combinations,
+between 4 and 22 points each, median 13 — one row per **chunk**, not per job. Each row carries its
+own `cum_gpu_h`, and `RUN_REPORT.md` §55 describes the mechanism: a job loops chunks of one pinned
+binder length with R independent repeats and an explicit seed `seed0 + k`, and "stops before a
+chunk that would not fit". Each chunk also carries its own `env_attestation.json` from
+`verify_env.sh` exit 0, 16 of 16 reporting an identical environment.
+
+Nothing is wrong with `eval/README.md`'s reasoning. It is wrong about the inventory, because the
+run it would have cited is not in the repository (3.6). The cost is real: §1's framework is being
+built to reach a resolution one run has already demonstrated, and that run's 17 analysis tools and
+27 job scripts — `make_job.py`, `make_pair_job.py`, `plot_curves.py`, `cluster.py`, `ledger.py`,
+`sensitivity.py` — are in the same unpushed archive.
+
+*Status:* open. Committing 3.6's archive closes this as well, and whoever owns §1 should read
+`make_pair_job.py`'s chunk loop before extending `emit` further. The chunked design is not a
+substitute for `emit` — it has no schema and no validation — but it answers the resolution
+question, and `emit` currently does not: its `assemble()` emits one curve point per job, verified
+2026-10-30 against synthetic records (one job with ten successes yields a one-point curve, so four
+of the five §2.4 checkpoints read zero).
+
+**3.8 · The same BindCraft run is reported with two different sets of numbers, and neither
+deliverable states its unit.** `findings/BINDCRAFT_RAN_AND_WAS_FILTERED.md` §2 counts files on
+disk: 44 trajectories on TrkA, 33 on IFNAR2, 18 on VEGFA, 95 in total.
+`analysis/Analysis_of_AI_results.md` has a column headed "Trajectories" reading 45, 25 and 42. The
+two are not the same quantity — the second is the sum of per-stage rejections from
+`failure_csv.csv`, where the four pLDDT gates are staged and one unstable trajectory can be counted
+at more than one of them. Neither table says which it is, so a reader comparing them sees a
+contradiction where there is a unit mismatch.
+
+Two cells in that table are also internally inconsistent, which needs no judgement about which
+source is right: TrkA reads 17 clash-rejected plus 26 pLDDT-rejected against a row total of 45,
+and VEGFA reads 13 plus 32 against a row total of 42. Both rows should sum. Using the per-stage
+figures in `BINDCRAFT_RAN_AND_WAS_FILTERED.md` §3, TrkA totals 43 and VEGFA's four pLDDT gates
+total 29 rather than 32, which makes VEGFA's row sum to its stated 42. *Status:* open; the fix is
+one line of column heading in each file plus two arithmetic corrections, and it should be made
+before either table goes to Takeda.
 
 ---
 
