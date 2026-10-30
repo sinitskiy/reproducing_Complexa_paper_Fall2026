@@ -70,3 +70,17 @@ credentials through the AWS chain rather than the config). Work lands in the con
 not this repository.
 
 **Claimed by:** Srushti B Patil
+
+## 4. Validate the all-19-target run's `emit` records
+
+Added by Vaibhav Yadav, Week 8. The all-19-target run in §1 is the first where
+the agent records live through `emit` rather than reconstructing output
+afterwards (per `eval/README.md`, even the pilot run skipped `emit.score`).
+Validate the resulting records for real, using `eval/validate.py`'s four
+conformance levels, and check specifically whether `emit.score()` was actually
+called this time. If gaps are found, extend automated error-detection
+(subtasks7 §2.3) to the `emit` schema — the natural next step identified when
+`check_silent_zeros.py` (built for the old CSV format) turned out not to be
+portable into `validate.py` as-is.
+
+Claimed by: Vaibhav Yadav
