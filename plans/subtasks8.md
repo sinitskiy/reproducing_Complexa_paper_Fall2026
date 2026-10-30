@@ -84,3 +84,15 @@ called this time. If gaps are found, extend automated error-detection
 portable into `validate.py` as-is.
 
 Claimed by: Vaibhav Yadav
+
+## 5. Validate and document the Oct 25 run's pair_summary contradiction
+
+The Oct 25 run's pair_summary.csv shows 5 of 15 pairs as no_results while the
+curve files show real numbers for the same pairs. Confirmed as Type 1 silent zero
+by Vaibhav's check_silent_zeros.py. Document the root cause, cross-reference with
+ERROR_REGISTER.md, and add a check or flag to prevent this in future runs.
+
+Deliverable: a section in analysis/Analysis_week8.md and a fix or flag in the
+run pipeline.
+
+**Claimed by:** Kinshuk Singh
