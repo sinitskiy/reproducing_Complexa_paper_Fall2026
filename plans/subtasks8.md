@@ -174,3 +174,53 @@ sketches the interpolating alternative if changing the job shape is not wanted.
 
 Worth settling before §1 runs rather than after, since re-running 19 targets costs the week's
 whole budget.
+
+## 7. Close what the cluster already answered
+
+Added by Jiahe Cao, Week 8. Items that were open in writing and that no rerun was needed to
+settle, only reading files the project had produced and never committed. All four are done;
+listed so the status of the documents they touch is traceable.
+
+### 7.1 BindCraft can be sliced into a curve — done
+
+`docs/COMPUTE_ACCOUNTING.md` §8 carried this as unverified and said it had to be settled
+before the first scored run, because a file without usable timings means one endpoint and no
+curve. `trajectory_stats.csv` column 40 is `TrajectoryTime`, populated on 45 of 45, 33 of 33
+and 18 of 18 rows. All five §2.4 checkpoints are populated on all three targets.
+`findings/BINDCRAFT_CURVE_IS_SLICEABLE.md`; the three statistics files are now committed.
+
+**Claimed by:** Jiahe Cao
+
+### 7.2 AlphaDesign cannot — done, and it is the one that would need a rerun
+
+One invocation per target, each killed at `B_max` with `rc=124`, no per-design progress
+record anywhere in the job log or the result directory. AlphaDesign is a point, not a curve,
+on all three targets. Recovering one needs instrumentation and a rerun, which is the only
+baseline question here that does. `findings/BASELINE_ENDPOINTS_AND_CURVES.md`.
+
+**Claimed by:** Jiahe Cao
+
+### 7.3 Q1 and Q4's matched-compute blocker — removed, grades left alone
+
+Both questions cite "BoltzDesign1 comparison not readable at matched compute point". It is
+readable, on all three targets, from measured timestamps. The sentence is corrected in
+`analysis/Analysis_of_AI_results.md` and the grades are not: each has a second blocker that
+this does not touch, and re-scoring belongs to that file's owner.
+
+**Claimed by:** Jiahe Cao
+
+### 7.4 Two documents give different reasons for the same six questions — flagged, not resolved
+
+`BEST_VARIANT.md` Gap 4 attributes Q1, Q4, Q7, Q8, Q11 and Q12 being open to the baselines
+not running in the same session at the same budgets. `analysis/Analysis_of_AI_results.md`'s
+own open-items list attributes the same six to there being no held-out evaluator. Those clear
+at different times and by different work. Not reconciled here, because deciding which is the
+real blocker is a call for whoever owns the scoring, but it should not stay as it is: one
+document says a re-run clears them and the other says only
+`protocol/ENDPOINT_SCOPE_RULING.md` option 2 does.
+
+On the budgets themselves, since that part is checkable: all nine baseline production runs
+spent 10200–10201 s against the same 10800 s `B_max` on the same H200. The baselines did not
+use different budgets from each other.
+
+**Needs:** a decision from whoever owns `BEST_VARIANT.md` and the scoring table.

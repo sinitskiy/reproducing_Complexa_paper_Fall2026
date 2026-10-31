@@ -144,8 +144,15 @@ partial because:
   AF2 evaluator). TrkA: Complexa independent sampling 8 unique MPNN
   at 0.76 GPU-hours vs. BoltzDesign1 3 unique at 2.83 GPU-hours.
   IFNAR2: 21 unique vs. 2 unique. VEGFA: both 0.
-  Direction favors Complexa on two of three targets; matched-compute
-  point not precisely readable (no BoltzDesign1 curve at ≤ 1.17 GPU-h).
+  Direction favors Complexa on two of three targets. The matched-compute
+  point, previously "not precisely readable (no BoltzDesign1 curve at
+  ≤ 1.17 GPU-h)", **is readable as of 2026-10-30** on all three targets,
+  from measured per-invocation timestamps in the job logs rather than from
+  a rerun. Read at each search method's own spend across thirty comparisons
+  (3 targets x 2 categories x 5 methods), Complexa leads 28, ties 2, never
+  trails. See findings/BOLTZDESIGN1_MATCHED_COMPUTE.md. Grade left at
+  partial: the bullets above and below are untouched by this, and the
+  result carries the same in-loop bias, in Complexa's favour.
 - No held-out evaluator exists to score all arms on equal footing.
 
 ### Q2, + (carried from week 4)
@@ -164,8 +171,9 @@ VEGFA zero is now triple-confirmed: BoltzDesign1 0 (empty file), BindCraft
 ### Q4, -
 
 Requires Best-of-N beating all three baselines at matched compute. In-loop
-caveat on BindCraft and AlphaDesign; BoltzDesign1 comparison not readable
-at matched compute point. Remains -.
+caveat on BindCraft and AlphaDesign; the BoltzDesign1 comparison is readable
+at the matched-compute point as of 2026-10-30, see Q1. Remains - on the
+in-loop caveat alone; worth re-scoring by the owner of this file.
 
 ### Q5, partial (carried, no change)
 
@@ -313,6 +321,9 @@ argued.
    derived from week-4 measurements. Not a pre-registered value.
 4. **BindCraft path bug not fixed.** `explorer_board.sh` line 18 globs
    wrong path. Documented in `findings/BINDCRAFT_RAN_AND_WAS_FILTERED.md`.
+   That script is not in this repository, so no fix can land here; it is in
+   the operator's own tooling, where it was corrected on 2026-10-30 and
+   verified against a reconstructed tree (0/0/0 before, 44/33/18 after).
 5. **BindCraft in-loop scoring asymmetry (Thaneesh §1.4).** BindCraft
    charges AF2 scoring to its own budget; BoltzDesign1 does not. Equal
    GPU-seconds buys more search for BoltzDesign1. Any matched-compute
