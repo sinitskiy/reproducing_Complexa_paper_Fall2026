@@ -262,8 +262,12 @@ archived. A correct x-axis does not fix that.
 
 ## 8. Still open
 
-**BindCraft checkpoint slicing**, §4. Unverified. Confirm against a real `trajectory_stats.csv`
-before the first scored run.
+~~**BindCraft checkpoint slicing**, §4. Unverified. Confirm against a real `trajectory_stats.csv`
+before the first scored run.~~ **Closed 2026-10-30** (Jiahe Cao). `TrajectoryTime` is column 40
+and is populated on every row of all three targets, so the axis is a cumulative sum of that
+duration in file order. All five §2.4 checkpoints are populated on all three targets; none
+reads zero. See `findings/BINDCRAFT_CURVE_IS_SLICEABLE.md`. Set `"checkpoint_method":
+"reconstructed"` for BindCraft.
 
 **No existing instrument to wrap.** The subtask suggested this might be a wrapper around the live
 run-monitor, which captures per-step elapsed time. That tool is not in the repo as of 2026-10-14;

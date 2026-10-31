@@ -211,9 +211,16 @@ Two cells in that table are also internally inconsistent, which needs no judgeme
 source is right: TrkA reads 17 clash-rejected plus 26 pLDDT-rejected against a row total of 45,
 and VEGFA reads 13 plus 32 against a row total of 42. Both rows should sum. Using the per-stage
 figures in `BINDCRAFT_RAN_AND_WAS_FILTERED.md` §3, TrkA totals 43 and VEGFA's four pLDDT gates
-total 29 rather than 32, which makes VEGFA's row sum to its stated 42. *Status:* open; the fix is
-one line of column heading in each file plus two arithmetic corrections, and it should be made
-before either table goes to Takeda.
+total 29 rather than 32, which makes VEGFA's row sum to its stated 42. *Status:* **diagnosed
+2026-10-30 against the raw files, fix still to apply.** `failure_csv.csv` gate sums are 43, 25
+and 42; `trajectory_stats.csv` rows are 45, 33 and 18 and equal the `Trajectory/*.pdb` counts.
+So IFNAR2's 25 and VEGFA's 42 in that column are gate sums while TrkA's 45 is a file count --
+one column, two units. The arithmetic above is confirmed. A gate sum is not a trajectory count
+in either direction: VEGFA's 42 exceeds its 18 trajectories through staged double-counting,
+while TrkA's 43 and IFNAR2's 25 fall below their 45 and 33 for a reason the files do not give,
+so rejections should not be presented as a partition. `BINDCRAFT_RAN_AND_WAS_FILTERED.md`'s 44
+on TrkA was correct when measured; the 45th trajectory is timestamped the same minute as that
+file's own measurement. See `findings/BINDCRAFT_CURVE_IS_SLICEABLE.md`.
 
 ---
 
