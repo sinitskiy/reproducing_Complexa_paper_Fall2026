@@ -1,0 +1,32 @@
+Complexa environment initialized for uv runtime.
+=== ALY6980 / week8 / node against configuration ===
+job=nodecfg_11513040 node=d4055 slurm=11513040 start=2026-10-31T04:34:23Z
+co-tenancy on this node right now:
+  11507404 chen.ziyan2 16 cpus gres/gpu:h200:1
+  11513040 cao.jiahe 8 cpus gres/gpu:h200:1
+  11512617 chu.x 8 cpus gres/gpu:h200:1
+  11512616 chu.x 8 cpus gres/gpu:h200:1
+  11508737 gupta.kunal 8 cpus gres/gpu:h200:1
+  11512488 m.siami 6 cpus gres/gpu:h200:2
+  11512618 chu.x 8 cpus gres/gpu:h200:1
+  (this job is one of the rows above; the others are what it shares the node with)
+--- p0: discarded warm-up ---
+NC phase=p0 seed=40000 reward=off wall=146s rc=0 use=discard job_elapsed=162s
+--- interleaved: reward on against reward off, same node, same job ---
+NC phase=on1 seed=40011 reward=on wall=180s rc=0 use=compare job_elapsed=343s
+NC phase=off1 seed=40021 reward=off wall=104s rc=0 use=compare job_elapsed=447s
+NC phase=on2 seed=40012 reward=on wall=116s rc=0 use=compare job_elapsed=565s
+NC phase=off2 seed=40022 reward=off wall=112s rc=0 use=compare job_elapsed=677s
+NC phase=on3 seed=40013 reward=on wall=133s rc=0 use=compare job_elapsed=812s
+NC phase=off3 seed=40023 reward=off wall=447s rc=0 use=compare job_elapsed=1260s
+
+=== rows written to /scratch/cao.jiahe/hw6run/chunks/nodecfg_11513040/node_vs_config.tsv ===
+phase	seed	reward	wall_s	rc	use
+p0	40000	off	146	0	discard
+on1	40011	on	180	0	compare
+off1	40021	off	104	0	compare
+on2	40012	on	116	0	compare
+off2	40022	off	112	0	compare
+on3	40013	on	133	0	compare
+off3	40023	off	447	0	compare
+DONE job=nodecfg_11513040 node=d4055 end=2026-10-31T04:55:22Z job_elapsed=1260s

@@ -185,3 +185,89 @@ configuration fixed, and with the reward model off the path is PyTorch end to en
 fk-steering and mcts use and that independent and refinement switch off. The experiment held
 a variable fixed at the one value that removes the effect. `tools/fixed_cost/41_jax_cache.sbatch`
 repeats it with the reward model on; its result goes below this line when it lands.
+
+---
+
+## Correction and completion, 2026-10-31
+
+Two more jobs, 0.49 GPU-h together: 11512852 (d4053, 512 s) and 11513040 (d4055, 1263 s).
+Grouped by `tools/fixed_cost/by_node.py`, raw stdout beside the first three.
+
+### The section above blames the wrong thing, and this replaces it
+
+"The number does not transfer" says the two-to-threefold gap is "between two software
+environments", and names `/scratch/$USER/hw6run/env/.venv` as a separate build from week 6's.
+**That is wrong.** The same venv, run on a different node, lands inside week 6's range.
+
+Every REP=1 invocation measured this week, each job's first dropped against the cold-cache
+transient:
+
+| reward model | d4052 | d4053 | d4055 |
+|---|---|---|---|
+| on | — | **65 s** (n=4) | **133 s** (n=3) |
+| off | 120 s (n=12) | — | 138 s (n=6) |
+
+With the configuration held fixed, **d4055 costs twice d4053**. And the direction settles it:
+the reward-model-on arm is the one that does *more* work, so if the venv were slow, d4053's
+reward-on invocations could not be the fastest thing measured all week.
+
+Week 6's own `tr_indep`, the 55–67 s run this document compared against, was job 11249241 on
+**d4053**. So that comparison was d4053 against d4052 and d4055 from the start. Twelve days
+apart, out of two different builds, d4053 gives 55–67 s and 59–77 s. The node tracks; the
+environment does not.
+
+Whether it is the hardware or who else is on it is **not separated here, and probably cannot
+be from outside**. `sinfo` reports d4052, d4053 and d4055 all `mixed`. 11513040 printed its
+own node's queue on startup and found six other users' jobs sharing it — 16, 8, 8, 8, 8 and
+6 CPUs, seven GPUs between them. None of these measurements was ever taken on a quiet node,
+including the three the section above is built on.
+
+**What this costs the section above.** `F = 131 s` is a d4052/d4055 figure and should be read
+as one. On d4053 an entire reward-on invocation runs 59–77 s, so F there is below that, which
+agrees with the ≤55 s that week 6's own data already bounded it by. The 30.0% upper bound is
+unaffected: it is computed end to end from `stage_stats.csv` and borrows nothing from here.
+The cold-cache finding is unaffected too — it was three first-calls against their own jobs'
+later calls, never a cross-node comparison.
+
+**The rule this leaves behind.** A per-invocation cost on this cluster is not reproducible
+across nodes to better than a factor of two. Any such figure has to name its node, and a
+fixed-cost measurement taken on one node cannot be used to plan a budget that will run on
+another. That is a larger caveat than the one the section above was trying to make.
+
+### Option 2 works, and is worth about 2%
+
+Job 11512852 repeated the JAX-cache control with the reward model on, which is what the
+earlier attempt failed to do. The cache populated — 1 file, 928 KB — so JAX did compile and
+the earlier "0 files" was the configuration, as suspected.
+
+| | invocations | median |
+|---|---|---|
+| `JAX_COMPILATION_CACHE_DIR` set, cache warm | 59, 59 | **59 s** |
+| unset | 71, 77 | **74 s** |
+
+The populating call cost 83 s, more than either arm, which is what writing 928 KB of compiled
+graph looks like. The arms were interleaved — an uncached call sits between the two 59 s
+cached ones — so a warm-up drift over the job cannot produce this.
+
+**15 s per invocation, 20%.** The compile is once per process, so an arm that calls the reward
+model many times inside one invocation saves the same 15 s as one that calls it once. Only
+beam-search, fk-steering and mcts use the reward model; in week 6 those were 105 of the 186
+generate invocations. So:
+
+    105 x 15 s = 1575 s = 0.44 GPU-h = 1.9% of that run's 83328 staged seconds
+
+Real, one line of configuration, and small. Worth enabling and not worth planning around.
+
+### One measurement that was not the point and is worth keeping
+
+11513040 ran reward-on against reward-off inside one job on one node, minutes apart, which
+nothing before it had done. The AF2 reward model costs **+21 s per invocation**, 133 s against
+112 s. That is the first clean figure for what the reward model itself costs, and it is small
+enough that the choice between search methods should not be made on it.
+
+### A note on detecting whether JAX ran
+
+41_jax_cache.sbatch greps each `generate.log` for `jax` and reported "no generate.log mentions
+jax" in the same run that produced a 928 KB compilation cache. The text detector is useless
+and the file count is the evidence. Anyone repeating this should count cache files, not grep
+logs.

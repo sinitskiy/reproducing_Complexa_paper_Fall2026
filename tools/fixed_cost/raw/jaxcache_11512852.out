@@ -1,0 +1,27 @@
+Complexa environment initialized for uv runtime.
+AF2_DIR=/scratch/cao.jiahe/hw6run/Proteina-Complexa/community_models/ckpts/AF2 (16 files)
+=== ALY6980 / week8 / JAX compilation cache control ===
+job=jaxcache_11512852 node=d4053 slurm=11512852 start=2026-10-31T04:21:14Z
+cache_dir=/scratch/cao.jiahe/jaxcache_jaxcache_11512852
+--- p0: discarded warm-up, absorbs the cold-file-cache transient ---
+JC phase=p0 seed=30000 wall=159s rc=0 cache=none files=0->0 use=discard job_elapsed=159s
+--- interleaved: pB populates then benefits, pA is the control between them ---
+JC phase=pB1 seed=30011 wall=83s rc=0 cache=set files=0->1 use=populate job_elapsed=242s
+JC phase=pB2 seed=30012 wall=59s rc=0 cache=set files=1->1 use=compare job_elapsed=301s
+JC phase=pA1 seed=30021 wall=71s rc=0 cache=none files=1->1 use=compare job_elapsed=372s
+JC phase=pB3 seed=30013 wall=59s rc=0 cache=set files=1->1 use=compare job_elapsed=431s
+JC phase=pA2 seed=30022 wall=77s rc=0 cache=none files=1->1 use=compare job_elapsed=508s
+
+cache dir: 1 files, 928K
+did any invocation touch JAX at all:
+  no generate.log mentions jax
+
+=== rows written to /scratch/cao.jiahe/hw6run/chunks/jaxcache_11512852/jax_cache.tsv ===
+phase	seed	wall_s	rc	jax_cache	cache_files_before	cache_files_after	use
+p0	30000	159	0	none	0	0	discard
+pB1	30011	83	0	set	0	1	populate
+pB2	30012	59	0	set	1	1	compare
+pA1	30021	71	0	none	1	1	compare
+pB3	30013	59	0	set	1	1	compare
+pA2	30022	77	0	none	1	1	compare
+DONE job=jaxcache_11512852 end=2026-10-31T04:29:42Z job_elapsed=508s
