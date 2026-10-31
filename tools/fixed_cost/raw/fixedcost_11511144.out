@@ -1,0 +1,39 @@
+Complexa environment initialized for uv runtime.
+=== ALY6980 / week8 / per-invocation fixed cost ===
+job=fixedcost node=d4052 slurm=11511144 start=2026-10-31T02:22:32Z
+FC phase=p1 rep=1 seed=20000 wall=83s rc=0 jax_cache=none job_elapsed=84s
+FC phase=p1 rep=2 seed=20000 wall=121s rc=0 jax_cache=none job_elapsed=207s
+FC phase=p1 rep=4 seed=20000 wall=93s rc=0 jax_cache=none job_elapsed=300s
+FC phase=p1 rep=8 seed=20000 wall=404s rc=0 jax_cache=none job_elapsed=705s
+FC phase=p1 rep=16 seed=20000 wall=206s rc=0 jax_cache=none job_elapsed=913s
+--- phase 2: REP=1 repeats (noise floor on F) ---
+FC phase=p2 rep=1 seed=20101 wall=162s rc=0 jax_cache=none job_elapsed=1076s
+FC phase=p2 rep=1 seed=20102 wall=155s rc=0 jax_cache=none job_elapsed=1231s
+FC phase=p2 rep=1 seed=20103 wall=116s rc=0 jax_cache=none job_elapsed=1347s
+--- phase 3: REP=1 with JAX persistent compilation cache (control case) ---
+JAX_COMPILATION_CACHE_DIR=/scratch/cao.jiahe/jaxcache
+FC phase=p3 rep=1 seed=20201 wall=102s rc=0 jax_cache=set job_elapsed=1451s
+FC phase=p3 rep=1 seed=20202 wall=95s rc=0 jax_cache=set job_elapsed=1546s
+FC phase=p3 rep=1 seed=20203 wall=101s rc=0 jax_cache=set job_elapsed=1649s
+jax cache dir after phase 3: 0 files, 0
+
+=== rows written to /scratch/cao.jiahe/hw6run/chunks/fixedcost/fixed_cost.tsv ===
+phase	rep	seed	wall_s	rc	jax_cache
+p2	1	20101	95	0	none
+p1	1	20000	83	0	none
+p2	1	20102	124	0	none
+p1	2	20000	121	0	none
+p2	1	20103	91	0	none
+p1	4	20000	93	0	none
+p3	1	20201	397	0	set
+p1	8	20000	404	0	none
+p3	1	20202	195	0	set
+p1	16	20000	206	0	none
+p2	1	20101	162	0	none
+p3	1	20203	181	0	set
+p2	1	20102	155	0	none
+p2	1	20103	116	0	none
+p3	1	20201	102	0	set
+p3	1	20202	95	0	set
+p3	1	20203	101	0	set
+DONE job=fixedcost end=2026-10-31T02:50:01Z job_elapsed=1650s

@@ -83,3 +83,105 @@ It carries the control case option 2 needs: three REP=1 invocations with
 `JAX_COMPILATION_CACHE_DIR` set against three without, so a small F can be read as
 "nothing to cache" rather than "the cache is already working". Claimed as subtasks8 §6.1.
 Not yet run; this section records the method, not a result.
+
+---
+
+## The measurement, and what it changed about the question
+
+Jiahe Cao, 2026-10-31. Three GPU jobs, 1.69 GPU-h in total: 11510388 (d4055), 11511143 and
+11511144 (both d4052). Raw stdout in `tools/fixed_cost/raw/`, analysis in
+`tools/fixed_cost/analyse_three_runs.py`.
+
+### The headline number was an artefact, and finding that out was an accident
+
+The first job showed what looked like a large per-job cost: its opening invocation at
+`REP=1` took **1243 s** while three later invocations at the same `REP=1` took 113, 178 and
+163 s. A difference of about 1080 s, 0.30 GPU-h, paid once.
+
+Two jobs then ran by mistake. An `sbatch` that reported
+
+    Batch job submission failed: Unexpected message received
+
+had in fact submitted, and the retry made a second job. They landed on the same node
+sixteen minutes apart, which is a control nobody would have thought to build:
+
+| job | node | started | files last read | first `REP=1` |
+|---|---|---|---|---|
+| 11510388 | d4055 | 21:20 | 2026-10-19, eleven days | **1243 s** |
+| 11511143 | d4052 | 22:06 | eleven days on this node, 46 min on the filesystem | **462 s** |
+| 11511144 | d4052 | 22:22 | sixteen minutes, by 11511143 | **83 s** |
+
+The term decays with how recently the same files were read, and on the warmest start it is
+gone — 11511144's first invocation was *faster* than its own later ones. An intrinsic
+per-job checkpoint load and JAX compile would have cost the same in all three. **It is a cold
+file cache, not a standing cost.**
+
+### What the invocations actually cost once that is removed
+
+Dropping each job's first invocation leaves 27, of which two are discarded on clock evidence
+rather than for being large: 11511143's ninth and 11511144's fourth overlap for 380 s — 96%
+of the shorter — while both jobs held their own GPU on one node. Two slow invocations in two
+jobs in the same six minutes is contention, and it inflates both, so the 83 s first call
+survives it rather than being produced by it.
+
+On the remaining 25, least squares on `wall_s = F + m·REP` gives
+
+    F = 131 s      m = 1.2 s per additional candidate
+
+Candidate count is no longer confounded with invocation order here, which is what the
+existing data could not offer. The fit is weak in the way that matters: at `REP=1` the
+invocations run 91–195 s, and `REP=16` sits at 122–206 s. **Sixteen times the candidates
+costs less than the scatter between two identical invocations.** Nearly all of an invocation
+is fixed.
+
+### The number does not transfer to the estimate it was meant to inform
+
+`runs/2026-10-19-sonnet55/workspace/results/stage_stats.csv` holds 13 `tr_indep` generate
+invocations at the same target, binder length, algorithm and 16 candidates. They took
+**55–67 s** each. Mine took 122–206 s.
+
+The hardware is not the explanation. Week 6 ran on d4053/d4054/d4055 with
+`cpu=8, gres/gpu=1, mem=64G`; these ran on d4052 and d4055 with the same allocation. Same
+node family, same request, same configuration, and a factor of two to three in wall time
+between two software environments. `/scratch/$USER/hw6run/env/.venv` is a separate build from
+the one that run used, and nothing read so far says why they differ. **Flagged, not
+resolved.** Until it is, `F = 131 s` describes this environment and is an upper bound for
+the other.
+
+### What week 6's own data bounds, with no assumptions borrowed from either
+
+A whole invocation is an upper bound on its own fixed part. The shortest complete `generate`
+invocation in that run took 55 s and the shortest complete `evaluate` took 79 s, over 186 of
+each:
+
+    186 x 55 + 186 x 79 = 25015 s = 6.95 GPU-h = 30.0% of the 83328 s staged
+
+So **fixed cost is at most 30% of that run**, and the true figure is below it, because those
+minima also contain sampling. That is the fraction this document's Recommendation asked for,
+read off committed data rather than estimated.
+
+### What this does to options 1 and 2
+
+**Option 1, batching pairs into one job, does not avoid F.** `complexa generate` is a fresh
+CLI subprocess on every invocation — this document's own finding, and the reason the week-6
+first-chunk check came back flat at a median excess of 2 s. F is paid per *invocation*, and
+putting more pairs in one *job* does not reduce the invocation count. Avoiding it means
+batching pairs into one invocation, which is a larger change than the option describes and
+should be costed as one.
+
+**A third option the list did not have.** The 1080 s transient is per node-visit, not per
+job, so it is avoided by keeping consecutive work on a node that has already read the files
+— nothing to build, and worth up to 0.30 GPU-h on the first job after an idle spell. It is
+also why a single short job run after a long gap will report a per-invocation cost several
+times the truth, which is a trap for anyone repeating this measurement.
+
+**Option 2 is still untested, and the control reported here as evidence was void.** Phases 3
+of 11511143 and 11511144 set `JAX_COMPILATION_CACHE_DIR` and both reported `0 files` in it
+afterwards. That reads like "nothing to cache". It is not that: every invocation in those
+jobs carried `++generation.reward_model=null`, copied from `tr_indep.sbatch` to hold the
+configuration fixed, and with the reward model off the path is PyTorch end to end —
+`grep -ic jax` over the generate logs returns 0. The only JAX in the project is
+`rewards/alphafold2_reward.py`, reached through the default reward model that beam-search,
+fk-steering and mcts use and that independent and refinement switch off. The experiment held
+a variable fixed at the one value that removes the effect. `tools/fixed_cost/41_jax_cache.sbatch`
+repeats it with the reward model on; its result goes below this line when it lands.
