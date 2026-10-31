@@ -308,3 +308,39 @@ rerun would recover the designs-produced curve, which §2.4 does not ask for and
 worth 8.5 GPU-h against a 30 GPU-h ceiling. No rerun claimed.
 
 **Claimed by:** Jiahe Cao — done.
+
+### 8.5 §8.1's "two software environments" was wrong, and §8.2 has its answer
+
+Added 2026-10-31, after 8.1 through 8.4 were already pushed. Two jobs, 0.49 GPU-h.
+
+**The correction.** §8.1 and commit 281dc85e attribute a two-to-threefold difference in
+invocation time to the hw6run venv being a separate build from week 6's. Job 11512852 then
+ran out of that same venv on d4053 and landed at 59–83 s, inside week 6's own 55–67 s range,
+which the venv explanation cannot produce. Job 11513040 pinned itself to d4055 and ran both
+configurations interleaved in one job to check.
+
+With the configuration held fixed, d4053 costs 65 s per invocation and d4055 costs 133 s.
+Week 6's `tr_indep` — the 55–67 s run the claim was built against — was job 11249241 on
+**d4053**, so that comparison was node against node from the start. It is the node, or who
+else is on it, and `sinfo` reports all three `mixed`: 11513040 printed its own node's queue
+and found six other users' jobs sharing it.
+
+`F = 131 s` is therefore a d4052/d4055 figure. Week 6's own ≤55 s bound and the 30.0% upper
+bound both stand, because neither borrows anything from these jobs. The cold-cache finding
+stands too: it compared three first calls against their own jobs' later calls, never across
+nodes.
+
+**The rule this leaves.** A per-invocation cost here is not reproducible across nodes to
+better than a factor of two. Any figure of this kind has to name its node, and one measured
+on one node cannot be used to plan a budget that will run on another.
+
+**§8.2's answer.** The JAX compilation cache works once the reward model is on: 1 file,
+928 KB, and cached invocations at 59 s against 74 s uncached, interleaved so drift cannot
+explain it. 15 s per invocation, 20%. The compile is once per process, so applying it to the
+105 week-6 invocations that use the reward model gives 0.44 GPU-h, **1.9% of that run**.
+Option 2 is real, is one line of configuration, and is not a lever worth planning around.
+
+A third thing fell out that nothing had measured: inside one job on one node, the AF2 reward
+model costs **+21 s per invocation**, 133 s against 112 s.
+
+**Claimed by:** Jiahe Cao — done. Week 8 total spend 2.18 GPU-hours.
