@@ -70,21 +70,65 @@ The §2.4 checkpoint grid at `B_max` = 3.0 GPU-h:
 The last row is past the 2.8336 GPU-h the run actually reached and is an extrapolation of the
 ceiling, not a measurement.
 
-## Sensitivity
+## Measured, not reconstructed
 
-The weak link is the uniform-rate assumption. Reading the curve at both ends of the observed
-543–662 s interval:
+The uniform-rate assumption above has been replaced by the real per-invocation timestamps.
+The previous version of this section said that would be "strictly better" if the logs
+survived. They did, at `/scratch/$USER/complexa_week5/logs/<job>.out`, carrying
+`STAGE_TS CALL_start n=<n> remaining=<s> <utc>` on every iteration. Pulled 2026-10-30;
+`bd1_measured_curve.py` in this folder parses them and reads the curve at measured positions.
 
-| Per invocation | BoltzDesign1 mpnn at the five methods' spend | `design_12` lands at |
-|---|---|---|
-| 543 s (fastest observed) | 2, 2, 2, 2, 2 | 1.810 GPU-h |
-| 637.6 s (this run's mean) | 2, 2, 2, 2, 2 | 2.125 GPU-h |
-| 662 s (slowest observed) | 2, 2, 2, 2, 2 | 2.207 GPU-h |
+| Target | Job | Invocations | Parked | Measured interval | Mean | Uniform assumption |
+|---|---|---|---|---|---|---|
+| TrkA | 11074806 | 17 | 16 | 510-721 s | 616 s | 637.6 s |
+| IFNAR2 | 11098998 | 17 | 16 | 451-781 s | 613 s | 637.5 s |
+| VEGFA | 11098211 | 9 | 8 | 847-1296 s | 1130 s | 1275.1 s |
 
-The comparison does not move. `design_02` is reached before the cheapest search method's spend
-under every rate (2 × 662 s = 0.368 GPU-h < 0.7105), and `design_12` is reached after the most
-expensive one's under every rate (12 × 543 s = 1.810 GPU-h > 0.9610). The third unique success is
-outside the compared range however the invocations are distributed.
+The CALL_start count matches `invocations` in each run's `spend.txt` exactly, on all three.
+
+The real spread is wider than the 543-662 s the script's note recorded, on every target, and
+on VEGFA it does not overlap that interval at all. **It changes no cell.** Across all thirty
+comparisons below, reading the curve at measured positions gives the same count as reading it
+at the uniform rate. The reconstruction was right; now it is also checked rather than assumed.
+
+## All three targets
+
+`spend.txt` and the `.out` log exist for every baseline run, on the cluster rather than in
+the repository, so the comparison extends from TrkA to all three targets without a rerun.
+Cluster membership from `scored/<target>/boltzdesign1/summary/<category>/unique_successes.csv`,
+read 2026-10-30.
+
+**IFNAR2** - 10200 s, 17 invocations, 16 parked, 2.8333 GPU-h (job 11098998). Two unique
+clusters in each category, first members `design_03` and `design_07`.
+
+| Method | GPU-h (mpnn) | Complexa | BoltzDesign1 | GPU-h (self) | Complexa | BoltzDesign1 |
+|---|---|---|---|---|---|---|
+| 1 independent sampling | 1.0079 | **21** | 1 | 1.0083 | **11** | 1 |
+| 2 beam search | 0.7044 | **9** | 1 | 0.7045 | **9** | 1 |
+| 3 steered resampling (FK) | 0.8677 | **16** | 1 | 0.8679 | **11** | 1 |
+| 4 tree search (MCTS) | 0.8984 | **12** | 1 | 0.8985 | **11** | 1 |
+| 5 model-seeded refinement | 1.0635 | **17** | 1 | 1.0637 | **15** | 1 |
+
+**VEGFA** - 10201 s, 9 invocations, 8 parked, 2.8336 GPU-h (job 11098211). No unique
+successes in either category, so the row reads zero at every budget.
+
+| Method | GPU-h (mpnn) | Complexa | BoltzDesign1 | GPU-h (self) | Complexa | BoltzDesign1 |
+|---|---|---|---|---|---|---|
+| 1 independent sampling | 0.7724 | **1** | 0 | 0.7727 | **1** | 0 |
+| 2 beam search | 0.9632 | **3** | 0 | 0.9635 | **2** | 0 |
+| 3 steered resampling (FK) | 1.0860 | **4** | 0 | 1.0863 | **3** | 0 |
+| 4 tree search (MCTS) | 0.3917 | 0 | 0 | 0.3920 | **1** | 0 |
+| 5 model-seeded refinement | 1.1714 | **1** | 0 | 1.1717 | 0 | 0 |
+
+Across the thirty comparisons - three targets, two categories, five methods - **Complexa
+leads in 28, ties in 2, and never trails.** Both ties are VEGFA cells where neither arm
+found anything: tree search under mpnn and refinement under self.
+
+Two things worth separating out. BoltzDesign1's per-design cost on VEGFA is roughly double
+its cost on the other two (1130 s against 613-616 s), so at a fixed budget it gets about half
+as many attempts there. And IFNAR2 is where the gap is widest - 21 against 1 for independent
+sampling under mpnn - on a target where BoltzDesign1 did park its full sixteen designs. The
+bias disclosure below applies to all of it.
 
 ## The bias this result carries, stated plainly
 
@@ -113,18 +157,13 @@ can now.
 
 ## Other limits
 
-- **TrkA only.** `runs/2026-10-14-baselines/results/` holds TrkA's 16 design directories and
-  nothing for IFNAR2 or VEGFA, and only TrkA has a `spend.txt`. The scored output for all three is
-  in `scored/`, so the *counts* exist for the other two — the elapsed time and the design ordering
-  do not.
-- **Reconstructed, not measured.** `20_run_baseline.sbatch` writes
-  `STAGE_TS CALL_start n=<n> remaining=<s> <utc>` on every iteration, so real per-invocation
-  timestamps were produced. The `.out` logs were never committed. If they still exist on the
-  cluster, rerunning `reconstruct_bd1_curve.py` against them replaces the uniform-rate assumption
-  with measured positions and this section can be deleted.
-- **The 543–662 s interval is itself two observations**, recorded in the script's note on
-  2026-10-14. A wider true spread would widen the sensitivity table, though `design_12` would have
-  to be more than 1.6× faster than the fastest observed invocation to enter the compared range.
+- **One run per target.** All three targets are covered, but each by a single
+  BoltzDesign1 run at one `B_max`. Nothing here speaks to run-to-run variance in
+  the baseline, which is unmeasured.
+- **The 543-662 s interval was two observations**, recorded in the script's note on
+  2026-10-14. The measured logs put the real spread at 510-781 s on the two 16-design
+  targets and 847-1296 s on VEGFA, so that note understated it. The comparison does not
+  move either way; see the measured table above.
 - **Cross-session.** The search arm's figures are from the week-4 run (2026-10-07) and
   BoltzDesign1's from week 5 (2026-10-14). Same H200, same driver 570.86.15, and
   `runs/2026-10-14-baselines/README.md` records the §2.5 comparability check as passing — but they
@@ -135,12 +174,13 @@ can now.
 
 ## What this changes
 
-- Q1's third blocker — "matched-compute point not precisely readable" — is removed for TrkA. The
+- Q1's third blocker — "matched-compute point not precisely readable" — is removed for all three targets. The
   other two blockers stand: BindCraft and AlphaDesign remain in-loop, and no held-out evaluator
   exists. Q1 stays **partial**, with one fewer reason.
-- `runs/2026-10-14-baselines/analysis/TrkA_arms.csv` still carries `PENDING subtask 1.1-1.3` in all
-  three baseline rows, although the scored results have been in the repo since 2026-10-21. It
-  should be backfilled; the values are in this document and in
-  `analysis/Analysis_of_AI_results.md`.
-- The cheapest way to extend this to IFNAR2 and VEGFA is to commit those two targets' `spend.txt`
-  and design directories, not to rerun anything.
+- The three `*_arms.csv` tables now carry a GPU-hours figure in every baseline row, recovered
+  from the `spend.txt` files on the cluster. Ten of them previously read "GPU-hours not
+  recoverable - no spend.txt committed for this target"; not committed was true, not
+  recoverable was not.
+- Extending this took no GPU time. Everything it needed was already on the cluster: twelve
+  `spend.txt` records, three job logs with per-invocation timestamps, and the scored cluster
+  files. The gap was between what the project had measured and what it had committed.
