@@ -47,7 +47,8 @@ Only what is in the repository and attributable to a run.
 They run their CI agent over the field; we convert the report into a literature review. Open the
 channel early in the week, since we cannot convert a report we do not have.
 
-**Claimed by:**
+**Claimed by:** Poornima Tagaram — reached out to the CI group for their
+report; waiting on it before drafting the literature review section.
 
 ### 2.4 Compare our curves against the paper's appendix figure
 
