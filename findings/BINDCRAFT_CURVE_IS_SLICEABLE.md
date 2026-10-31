@@ -134,3 +134,71 @@ still being written to, not an error.
 - TrkA's BindCraft spend is 13217 s across two jobs, not the 10201 s its `spend.txt` records.
   Whether the CANCELLED second job's time counts toward `B_max` needs a ruling before the arms
   table cell is changed.
+
+## The unattributed 36-56%, split
+
+*Added 2026-10-31. Script: `tools/decompose_overhead.py`. No GPU time — TrkA happens to have
+two jobs of very different length on the same target, which is two equations in two unknowns.*
+
+The section above left this open and said why: "Candidates are model load, the filter passes
+themselves, and start-up. Stated rather than explained, because the files read so far do not
+say." Three more files do.
+
+### It is not start-up
+
+With `gap = charged - sum(TrajectoryTime) = S + c·n`, TrkA's two jobs solve exactly:
+
+| job | state | charged | trajectories | `TrajectoryTime` | gap |
+|---|---|---|---|---|---|
+| 11108575 | COMPLETED | 10201 s | 35 | 6083 s | 4118 s |
+| 11154875 | CANCELLED | 3016 s | 10 | 1767 s | 1249 s |
+
+    c = (4118 - 1249) / (35 - 10) = 114.8 s per trajectory
+    S = 4118 - 114.8 x 35        = 101.4 s per job
+
+**The per-job term is 101 s.** Out of 10201 s that is 1%. The missing time is per trajectory
+and amounts to 115 s on top of each trajectory's 174 s median — about 40% of what a
+trajectory really costs.
+
+### It is not sequence design, relaxation or interface scoring
+
+`mpnn_design_stats.csv` and `final_design_stats.csv` hold **zero rows on all three targets**,
+and in `failure_csv.csv` every gate downstream of the trajectory reads zero — `MPNN_score`,
+`MPNN_seq_recovery`, `pLDDT`, `pTM`, `i_pTM`, `pAE`, `i_pAE`, `Relaxed_Clashes`,
+`Binder_Energy_Score`, `ShapeComplementarity`, `dG`, `dSASA`, every interface metric. The
+only non-zero entries on TrkA are `Trajectory_logits_pLDDT` 8, `Trajectory_softmax_pLDDT` 3,
+`Trajectory_one-hot_pLDDT` 8, `Trajectory_final_pLDDT` 7 and `Trajectory_Clashes` 17.
+ProteinMPNN never ran, PyRosetta never ran. The 115 s is inside the trajectory pipeline.
+
+### It scales with the complex, superlinearly
+
+Counting CA atoms in one trajectory PDB per target:
+
+| target | complex | per-trajectory overhead | ratio to TrkA |
+|---|---|---|---|
+| TrkA | 203 residues | 114.8 s (**measured**) | 1.00 |
+| IFNAR2 | 203 residues | 107.3 s (assumes TrkA's S) | 0.93 |
+| VEGFA | 292 residues | 314.0 s (assumes TrkA's S) | 2.74 |
+
+**Two targets of identical size agree to within 8%.** The third is 1.44 times larger and
+costs 2.74 times as much, which is a power of about 2.8 — the shape of an attention or
+triangle operation over the complex, not of bookkeeping. VEGFA's overhead exceeds its own
+generation time.
+
+IFNAR2's and VEGFA's figures borrow TrkA's `S = 101 s` because each has only one job and
+cannot be solved alone. With `S` set to zero instead, the same three read 117.7, 110.4 and
+319.6 s, so the ordering and the conclusion do not depend on that choice; only the second
+decimal does.
+
+### What is still not named
+
+Which step inside each trajectory spends the 115 s. A per-trajectory AlphaFold2 pass over
+the complex fits the size scaling, but these files do not identify it and this does not
+claim it. What is settled is that it is not start-up, not sequence design, not relaxation,
+and not fixed — which is the part the earlier section listed as candidates.
+
+It is worth putting beside `findings/CAN_AMORTIZE_PER_PAIR_COST.md`, where the same question
+on a different tool came out the other way: there the per-job term dominated an invocation
+and the per-candidate term was unmeasurably small, here the per-job term is 1% and the
+per-unit term is 40%. Two tools, opposite shapes, and a batching strategy chosen from one
+would be wrong for the other.
