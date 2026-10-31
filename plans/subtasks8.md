@@ -96,3 +96,81 @@ Deliverable: a section in analysis/Analysis_week8.md and a fix or flag in the
 run pipeline.
 
 **Claimed by:** Kinshuk Singh
+
+## 6. Separate fixed cost from sampling cost, and close the baselines' cost column
+
+Added by Jiahe Cao, Week 8. Two measurements the repository already asks for in writing, both
+small, neither competing with §1 for the GPU ceiling.
+
+### 6.1 Measure the per-invocation fixed cost
+
+`findings/CAN_AMORTIZE_PER_PAIR_COST.md` closes with one open question: what fraction of the
+67–94 GPU-hour estimate is checkpoint load plus JAX compile, and what fraction is sampling.
+Its recommendation is to instrument one job. That number decides whether batching pairs into
+one job (its option 1) or enabling JAX's persistent compilation cache (its option 2) is worth
+building at all, and `COST_OF_19_TARGETS.md` puts §1 at 67–94 GPU-hours against a standing
+ceiling of 30 — so the answer also shapes the budget conversation §1 needs.
+
+The existing runs cannot answer it. In `runs/2026-10-19-sonnet55/workspace/results/stage_stats.csv`
+every job holds a single distinct value of `candidates` (16 for independent sampling, 8 or 12
+for beam and FK, 3 or 4 for MCTS, 6 for refinement), so fixed cost and per-candidate cost are
+exactly confounded within every job and no regression on that data can separate them. Two
+further checks on the same data confirm the cost is not visible anywhere else: time outside the
+staged work is a median of 22 s per job (0.4% of wall), and the first chunk of a job carries no
+systematic penalty over later chunks (median excess 2 s, 7 of 15 jobs negative) — which is what
+you would expect when every chunk pays the same load, since `complexa generate` is a fresh CLI
+subprocess per chunk.
+
+Deliverable: one GPU job under 1.0 GPU-hour that holds target, method, binder length, seed and
+precision fixed and varies only the candidate count, fitting `wall_s = F + m·candidates`; plus a
+control arm with `JAX_COMPILATION_CACHE_DIR` set against one without, so a small F can be read
+as "nothing to cache" rather than "the cache is already working". Result lands in
+`CAN_AMORTIZE_PER_PAIR_COST.md` under its own "What we could not yet measure" heading.
+
+**Claimed by:** Jiahe Cao
+
+### 6.2 Recover the baselines' missing GPU-hours
+
+`analysis/IFNAR2_arms.csv` and `analysis/VEGFA_arms.csv` carry BoltzDesign1's success counts but
+an empty GPU-hours column, because only the TrkA run wrote a `spend.txt`. The designs exist and
+were scored; only the cost is missing, which is what makes those two rows unusable as curve
+points and leaves `findings/BOLTZDESIGN1_MATCHED_COMPUTE.md` resting on one target instead of
+three.
+
+First step costs nothing: look for `sacct_*.txt` beside the existing results, and failing that
+query Slurm's own accounting for the October job ids. Only if both come back empty is a rerun
+worth proposing, and that proposal would come with a measured cost rather than an estimate.
+
+**Claimed by:** Jiahe Cao
+
+### 6.3 Arm A, queued behind §1.1 and §1.2
+
+Not claimed as a week-8 run. Recording why, so it is not read as an oversight.
+
+`protocol/AB_ARM_SWITCH.md` and `briefs/AGENTS_armA.md` are in place, so the arm is ready to run.
+It stays queued for two independent reasons. First, §1.1 and §1.2 change `AGENTS.md` and
+`PROJECT.md` before §1 starts, taking both to v6; `AGENTS.md`'s own operator checklist states
+that runs are only comparable if they saw the same pair of files, so an arm A run against
+agents-v5 today would not pair with an arm B run against v6. Second, at roughly 24 GPU-hours it
+would take four fifths of a 30-hour ceiling that §1 already exceeds by two to three times.
+
+It should run once `AGENTS.md` reaches v6, with armA and armB regenerated from v6 through the
+marker comments rather than from the v5 copies now in `briefs/`.
+
+### A note for §1, not a claim on it
+
+`eval/emit.py`'s `assemble()` places one curve point per job. Verified by running it: one job
+reporting ten successes yields a one-point curve; the same ten successes split across five jobs
+yield five points. If §1 submits one job per (target, method), each curve carries one point, and
+four of the five checkpoints in `EVALUATION_PROTOCOL.md` §2.4 — {1/16, 1/8, 1/4, 1/2, 1} of
+B_max — read zero. §2.4 of this plan compares our curves against the paper's appendix figure on
+exactly that axis.
+
+The shape that produces a usable curve is already in the repository:
+`runs/2026-10-19-sonnet55/workspace/tools/make_pair_job.py` ran each (target, method) as a
+sequence of chunks inside one job, each chunk recording its own `cum_gpu_h`, which gave 4–22
+points per combination (median 13) across 30 combinations. `eval/proposed_curve_resolution.py`
+sketches the interpolating alternative if changing the job shape is not wanted.
+
+Worth settling before §1 runs rather than after, since re-running 19 targets costs the week's
+whole budget.

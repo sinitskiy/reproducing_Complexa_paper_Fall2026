@@ -49,3 +49,37 @@ Instrument one job to log a timestamp immediately after model/checkpoint load co
 separate from the existing STAGE_TS markers, to measure how much of the ~67–94 GPU-hour
 estimate is fixed cost versus sampling time — this tells us whether amortising is worth the
 engineering effort at all before investing further.
+
+---
+
+## Why no committed run answers this, and where the measurement now lives
+
+Added by Jiahe Cao, 2026-10-30, against
+`runs/2026-10-19-sonnet55/workspace/results/stage_stats.csv` (372 rows, 15 jobs, per
+chunk and stage, with `wall_s` and `candidates` on every row).
+
+The confound is in the job design, not only in the markers. Every job in that run held a
+single distinct value of `candidates` — 16 for independent sampling, 8 or 12 for beam and
+FK, 3 or 4 for MCTS, 6 for refinement. Within a job, `wall_s = F + m·candidates` is then
+one equation in two unknowns and no regression on the committed data can separate them.
+Across jobs the method changes together with the candidate count, so `m` is not shared
+either. The recommendation below therefore cannot be short-cut by re-reading an existing
+run; it needs a job that varies the candidate count with everything else fixed.
+
+Two further checks confirm the cost is not sitting somewhere else in that data:
+
+* Time inside a job but outside any staged work is a median of 22 s, 0.4% of wall,
+  0.096 h summed over the fifteen jobs. The fixed cost is inside the stage timers, not
+  beside them.
+* The first chunk of a job carries no systematic penalty over the rest: median excess
+  2 s, range −146 to +166 s, 7 of 15 negative. That is what a per-invocation cost looks
+  like when every chunk pays it — which is this document's own finding, that `complexa
+  generate` is a fresh CLI subprocess on every invocation.
+
+`tools/fixed_cost/` holds the job the Recommendation asks for. Target, method, binder
+length, seed and precision are held at the values `tr_indep.sbatch` used in that run, and
+only `nrepeat_per_sample` varies, over {1, 2, 4, 8, 16}, under a 1.0 GPU-h budget guard.
+It carries the control case option 2 needs: three REP=1 invocations with
+`JAX_COMPILATION_CACHE_DIR` set against three without, so a small F can be read as
+"nothing to cache" rather than "the cache is already working". Claimed as subtasks8 §6.1.
+Not yet run; this section records the method, not a result.
