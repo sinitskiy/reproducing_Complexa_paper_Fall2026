@@ -4,9 +4,7 @@
 
 ## Central Message
 
-The best inference-time search strategy for protein binder design depends on
-target difficulty, and guided search produces far less structural diversity than
-raw success counts suggest.
+We present the first proof-of-concept study for agentic AI in biopharma.
 
 ## Supporting evidence
 
