@@ -74,3 +74,40 @@ On the budgets themselves: all nine baseline production runs spent 10200–10201
 same 10800 s `B_max` on the same H200, so the baselines did *not* use different budgets from
 each other. What differs is baselines against search arms — 2.83 GPU-h against 0.39–1.17 — and
 that is the gap the matched-compute slicing closes.
+
+---
+
+## Correction, 2026-10-31: AlphaDesign's §2.4 curve needs no rerun
+
+The section above ends:
+
+> Recovering a curve would need a rerun with instrumentation, which is the only baseline
+> question here that does.
+
+That is wrong for the curve §2.4 asks for, and I wrote it. §2.4 asks for a **design list at
+five fractions of `B_max`**, which is read as unique screen-level successes against budget.
+AlphaDesign's count at `B_max` is 0 on all three targets — `per_sequence.csv` has 0 passing
+rows in both categories on TrkA and IFNAR2, and VEGFA produced nothing to score.
+
+A shorter budget is the same single invocation killed earlier, so the designs it writes are
+a prefix of the designs the full run wrote. A subset of an empty passing set is empty, and a
+clustering of nothing has no clusters. So every checkpoint is 0:
+
+| target | 1/16 | 1/8 | 1/4 | 1/2 | 1 |
+|---|---|---|---|---|---|
+| TrkA | 0 | 0 | 0 | 0 | 0 |
+| IFNAR2 | 0 | 0 | 0 | 0 | 0 |
+| VEGFA | 0 | 0 | 0 | 0 | 0 |
+
+The same argument gives BindCraft's success curve, which
+`findings/BINDCRAFT_CURVE_IS_SLICEABLE.md` already reports as flat at zero for the separate
+reason that its own filters rejected every trajectory before sequence design.
+
+What a rerun would recover is the **designs-produced** curve — 48 PDBs on TrkA and 4 on
+IFNAR2, placed on a cost axis. That is a throughput measurement, not what §2.4 asks for, and
+it is not worth 8.5 GPU-h against a 30 GPU-h ceiling to learn how fast an arm produced
+nothing that passed. **No rerun is claimed.**
+
+The sentence corrected above is narrower than it reads but still worth fixing: it would have
+sent somebody to the queue for a number that is derivable, and a derived zero and a measured
+zero are the same zero.

@@ -224,3 +224,87 @@ spent 10200–10201 s against the same 10800 s `B_max` on the same H200. The bas
 use different budgets from each other.
 
 **Needs:** a decision from whoever owns `BEST_VARIANT.md` and the scoring table.
+
+## 8. Results of §6.1, and three items closed without a rerun
+
+Added by Jiahe Cao, 2026-10-31. One GPU measurement at 1.69 GPU-h, one CPU job at zero, and
+two results that came out of files already on the cluster.
+
+### 8.1 Fixed cost measured, and the headline number turned out to be an artefact
+
+§6.1's job ran three times, once by design and twice because an `sbatch` that reported
+`Batch job submission failed: Unexpected message received` had in fact submitted. The three
+jobs started on the same node family at 21:20, 22:06 and 22:22, with the shared files
+progressively warmer, and their opening invocations cost 1243 s, 462 s and 83 s. The term
+§6.1 set out to measure is a cold file cache, not a standing per-job cost.
+
+In the warm steady state, `wall_s = F + m·REP` over 25 invocations gives `F = 131 s` and
+`m = 1.2 s` per candidate — nearly all of an invocation is fixed, and sixteen times the
+candidates costs less than the scatter between two identical invocations.
+
+Two things that matter more than the figure itself. **It does not transfer**: week 6 ran the
+same configuration with the same 16 candidates on the same node family under the same
+allocation, and its invocations took 55–67 s against my 122–206 s, a factor of two to three
+between two software environments that nothing read so far explains. And **week 6's own data
+bounds the answer without borrowing anything**: the shortest complete `generate` invocation
+there was 55 s and the shortest `evaluate` 79 s, over 186 of each, so fixed cost is at most
+30.0% of that run's 83328 staged seconds.
+
+Consequence for the options in `findings/CAN_AMORTIZE_PER_PAIR_COST.md`: option 1 does not
+work as written, because `F` is paid per invocation and batching pairs into one *job* does
+not reduce the invocation count. Full result in that document.
+
+**Claimed by:** Jiahe Cao — done.
+
+### 8.2 §6.1's JAX-cache control arm was void, and is re-running
+
+Both jobs that reached phase 3 reported `0 files` in `JAX_COMPILATION_CACHE_DIR` afterwards,
+which reads as "nothing to cache" and is not that. Every invocation carried
+`++generation.reward_model=null`, held fixed from `tr_indep.sbatch`, and with the reward
+model off the path is PyTorch end to end. The project's only JAX is
+`rewards/alphafold2_reward.py`, reached through the default reward model that beam-search,
+fk-steering and mcts use and that independent and refinement switch off. The control held a
+variable fixed at the one value that removes the effect it was measuring.
+
+`tools/fixed_cost/41_jax_cache.sbatch` repeats it with the reward model on, discards its
+first invocation against the cold-cache transient above, and interleaves the cached and
+uncached arms so a warm-up drift cannot land on one of them. Its prediction is registered in
+the header.
+
+**Claimed by:** Jiahe Cao — submitted, result pending.
+
+### 8.3 The pairwise TM-score matrix is archived — CPU only
+
+`analysis/Analysis_of_AI_results.md` open item 2. 52 pairs, one second of CPU, no GPU. Every
+one of the ten categories reproduces its published unique count.
+
+Two things the matrix shows that the cluster lists cannot. Passing *sequences* are not
+passing *structures* — TrkA's 22 passing sequences sit on 7 backbones, IFNAR2's 29 on 6,
+because ProteinMPNN redesigns each structure eight times. And IFNAR2's unique count of 2
+rests on a single pair at TM-score 0.4996 against a 0.5000 threshold: four ten-thousandths
+from being 1.
+
+Closed for the baselines only. The week-6 search arms' scored outputs are no longer on
+`/scratch`, so their matrices would need rescoring and GPU time. `findings/TM_SCORE_MATRIX_ARCHIVED.md`.
+
+**Claimed by:** Jiahe Cao — done.
+
+### 8.4 BindCraft's unattributed 36-56% is split, and §7.2 is corrected
+
+`findings/BINDCRAFT_CURVE_IS_SLICEABLE.md` left the missing share unexplained. TrkA has two
+jobs of different length on one target, which solves `gap = S + c·n` exactly: the per-job
+term is 101 s and the per-trajectory term is 115 s, about 40% of what a trajectory costs.
+It is not start-up, and it is not sequence design or relaxation — `mpnn_design_stats.csv`
+and `final_design_stats.csv` are empty on all three targets and every downstream gate in
+`failure_csv.csv` reads zero. It scales superlinearly with the complex: two targets of
+identical size agree within 8%, and a 1.44-times-larger one costs 2.74 times as much.
+
+§7.2 above says AlphaDesign's curve "needs instrumentation and a rerun, which is the only
+baseline question here that does". **That is wrong and it is mine.** §2.4 asks for unique
+successes against budget; AlphaDesign's count at `B_max` is 0 on all three targets, a
+shorter budget is the same invocation killed earlier, and a subset of an empty passing set
+is empty. The curve is five zeros on all three targets, derived rather than measured. A
+rerun would recover the designs-produced curve, which §2.4 does not ask for and which is not
+worth 8.5 GPU-h against a 30 GPU-h ceiling. No rerun claimed.
+
+**Claimed by:** Jiahe Cao — done.
