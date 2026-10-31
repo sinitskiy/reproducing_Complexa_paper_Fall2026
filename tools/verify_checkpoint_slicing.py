@@ -14,9 +14,10 @@ usage: python verify_checkpoint_slicing.py <dir with <target>_trajectory_stats.c
 import csv, re, sys
 from pathlib import Path
 
-# spend.txt, pulled 2026-10-30
+# spend.txt, pulled 2026-10-30. TrkA also has a second job, 11154875; this file only checks
+# that TrajectoryTime parses, so it does not need the job split. The per-job attribution and
+# the section 2.4 checkpoints are in attribute_trajectories.py, which does.
 SPEND = {"TrkA": (11108575, 10201), "IFNAR2": (11108584, 10201), "VEGFA": (11108590, 10201)}
-FRACTIONS = [(1, 16), (1, 8), (1, 4), (1, 2), (1, 1)]
 DUR = re.compile(r"(\d+)\s*hours?,\s*(\d+)\s*minutes?,\s*(\d+)\s*seconds?")
 
 
@@ -46,25 +47,18 @@ def main(d):
             continue
         print(f"  per trajectory         {min(secs)}-{max(secs)} s "
               f"(median {sorted(secs)[len(secs)//2]} s)")
-        print(f"  summed                 {total} s = {total/3600:.4f} h, "
-              f"{100*total/b_max:.1f}% of the job's {b_max} s")
-
-        # the slice itself: how many trajectories fall inside each section 2.4 checkpoint
-        cum, out = 0.0, []
-        marks = [(f"{n}/{dd}", b_max * n / dd) for n, dd in FRACTIONS]
-        running = []
-        for s in secs:
-            cum += s
-            running.append(cum)
-        for label, budget in marks:
-            k = sum(1 for c in running if c <= budget)
-            out.append(f"{label}={k}")
-        print(f"  section 2.4 checkpoints  {'  '.join(out)}  (trajectories, not successes)")
+        print(f"  summed                 {total} s = {total/3600:.4f} h "
+              f"(across every job that wrote into this directory, so do NOT divide this by "
+              f"one job's {b_max} s -- see attribute_trajectories.py)")
         print()
 
     print("The column is a duration, not a wall-clock stamp, so the axis is a cumulative sum")
     print("in trajectory order. That is enough for section 2.4: it asks for a design list at")
     print("fractions of B_max, and the cumulative sum places every trajectory on that axis.")
+    print()
+    print("Run attribute_trajectories.py for the checkpoints themselves. It assigns each")
+    print("trajectory to the job that wrote it first, which matters on TrkA, where the")
+    print("directory holds the output of two jobs.")
     return 0
 
 
