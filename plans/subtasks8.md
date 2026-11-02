@@ -226,6 +226,10 @@ use different budgets from each other.
 
 **Needs:** a decision from whoever owns `BEST_VARIANT.md` and the scoring table.
 
+**Claimed by:** Ritwik Mohan — reconciled both documents to state
+both blockers clearly and in sequence. BEST_VARIANT.md and
+Analysis_of_AI_results.md now agree
+
 ## 8. Results of §6.1, and three items closed without a rerun
 
 Added by Jiahe Cao, 2026-10-31. One GPU measurement at 1.69 GPU-h, one CPU job at zero, and
