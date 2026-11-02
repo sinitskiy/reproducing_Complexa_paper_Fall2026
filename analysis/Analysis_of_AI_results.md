@@ -238,17 +238,13 @@ runs. Archival checks per CLUSTERING_PREREGISTRATION.md:
 |---|---|
 | `unique_successes.csv` per tool/target | Present and read — `scored/<target>/<tool>/summary/{self,mpnn}/` |
 | Folded PDB structures | Present — `scored/<target>/boltzdesign1/pdb/` |
-| Pairwise TM-score matrix | **Not found in repo** |
+| Pairwise TM-score matrix | **Archived** — `runs/2026-10-14-baselines/analysis/tm_matrix/` (committed 2026-10-30) |
 | TM-align version string | Present — `TM-align 20220412` (README) |
 | In-loop predictor declared | Yes — Boltz (BoltzDesign1), AF2-class (AlphaDesign), AF2-Multimer (BindCraft) |
 | Evaluator deviations recorded | Yes — `scoring_run.txt` per target/tool |
 | GPU SKU and driver | Yes — H200, driver 570.86.15 (`spend.txt`) |
 | Same SKU as week-4 Complexa arm | Yes — §2.5 comparability holds |
 | BindCraft result path bug | `explorer_board.sh` line 18 globs wrong path; `30_score_designs.sbatch` line 104 correct. Documented in `findings/BINDCRAFT_RAN_AND_WAS_FILTERED.md` |
-
-The pairwise TM-score matrix is the one missing archival artifact.
-The TM-align binary (20220412) and PDBs are present, so recomputation is
-possible but not independently verifiable from committed files alone.
 
 ---
 
@@ -312,11 +308,17 @@ argued.
 
 ## Open items
 
-1. **No held-out evaluator.** Q1, Q4, Q7, Q8, Q11, Q12 cannot be
-   cleanly answered until a non-AF2, non-Boltz evaluator scores every
-   arm (ENDPOINT_SCOPE_RULING.md option 2). Currently on option 1.
-2. **Pairwise TM-score matrix not archived.** Required for independent
-   recomputation of unique-success counts by a second party.
+1. **Two blockers for Q1, Q4, Q7, Q8, Q11, Q12 — both must clear in
+   sequence.** Blocker 1: baselines and Complexa ran in separate sessions
+   at different budgets — a matched-compute comparison requires one combined
+   run (subtasks8.md §1). Blocker 2: BindCraft and AlphaDesign optimise
+   against AF2 and our evaluator is AF2 — circular by construction, does
+   not clear with a rerun alone; requires a held-out evaluator
+   (ENDPOINT_SCOPE_RULING.md option 2). Both must clear; neither alone is
+   sufficient. See also `BEST_VARIANT.md` Gap 4, now reconciled with this.
+2. **Pairwise TM-score matrix archived** — `runs/2026-10-14-baselines/analysis/tm_matrix/`,
+   committed 2026-10-30. Unique-success counts are now independently
+   recomputable. Closed.
 3. **B_max not registered.** 3 GPU-hour ceiling is a stated proposal,
    derived from week-4 measurements. Not a pre-registered value.
 4. **BindCraft path bug not fixed.** `explorer_board.sh` line 18 globs
