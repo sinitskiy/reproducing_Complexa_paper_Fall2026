@@ -16,7 +16,7 @@ comes from memory.
 | `runs/2026-10-07-opus5/` | Opus 5 | `COMPLETE_RUN_BRIEF.md` (body sha256 d94b171b…0696) | 26.74 of 30 | TrkA, IFNAR2, VEGFA | All 5 |
 | `runs/2026-10-06-opus5/01-agentic-smoke-run/` | Opus 5 | `SMOKE_BRIEF.md` | 1.2125 of 2 | TrkA only | Independent sampling only |
 | `runs/2026-10-25-opus5-complexa-v4/` | Opus 5 | `agents-v5` + `complexa-v4` (frozen 2026-10-20/22) | 15.91 of 30 | TrkA, IFNAR2, VEGFA | All 5 |
-| Week 6 Sonnet 5.5 | Sonnet 5.5 | The `AGENTS.md` + `PROJECT.md` pair issued in `f4e58f4` on 2026-10-17 | 24.04 | TrkA, IFNAR2, VEGFA | All 5 |
+| Week 6 Sonnet 5.5 | Sonnet 5.5 | `AGENTS.md` + `PROJECT.md` pair issued in `f4e58f4` on 2026-10-17 | 24.04 | TrkA, IFNAR2, VEGFA | All 5 |
 
 Sources: `runs/2026-10-07-opus5/README.md`, `runs/2026-10-25-opus5-complexa-v4/README.md`,
 `subtasks7.md` §1.
@@ -54,23 +54,15 @@ framing less trustworthy.
 **The smoke test is not a candidate** — one target, one method, designed
 to test plumbing not measure science.
 
-**The week-6 Sonnet 5.5 run has no artifacts under version control.** Corrected
-2026-10-30: an earlier version of this document placed its workspace on
-`kinshuk/week6-results`. That branch is 0 commits ahead of `main` and carries
-no files `main` does not have, and `runs/` holds no directory for this run, so
-the workspace is not in this repository at all. `analysis/Analysis_week6.md`
-cites `workspace/results/curves.csv`, `run_manifest.json` and `vram_log.csv` as
-bare relative paths; none of them resolve here.
-
-Its figures therefore cannot be checked by a second party, which under R8 is the
-condition for not pinning it — not the merge status.
-
-**The workspace is not lost.** Located 2026-10-30 as a local archive the operator
-still holds: 5,960 files including the manifest, both issued briefs, a 464 KB
-`RUN_REPORT.md`, 3,945 structures, 27 job scripts and a 372-row per-chunk curve.
-The ledger reconciles to 24.0364 GPU-h with the raw `sacct` output preserved. So
-this is a commit rather than a recovery, and it is the cheapest item on this list.
-Tracked as `ERROR_REGISTER.md` 3.6 and 3.7.
+**The week-6 Sonnet 5.5 run is now archived at `runs/2026-10-19-sonnet55/`**
+(committed 2026-10-30). 107 files, 7.31 MB. The GPU total (24.0364 GPU-h),
+scored sequences (14,112), and curve (372 rows, 4–22 points per combination)
+are all independently verifiable from files in the repo. The full workspace
+(3,945 structures, 540 MB) is held by the operator and available on request.
+It is not pinned as the best variant because one input difference is on
+record rather than controlled — the Opus run was handed its model name,
+harness string, arm and an operator checksum as facts to copy; this run was
+handed none of them. See `runs/2026-10-19-sonnet55/README.md`.
 
 ---
 
@@ -96,28 +88,22 @@ BoltzDesign1, AlphaDesign were not run in either Complexa arm).
 
 ## What is unsettled, and what would close each gap
 
-### Gap 1 — The base model is unsettled
+### Gap 1 — The base model comparison exists but is not yet checkable
 
 Corrected 2026-10-30. An earlier version of this section said no run had
 compared two models on the same brief at the same budget. One has.
 `analysis/Analysis_week6.md` reports the week-6 Sonnet 5.5 run against the
-Oct 7 Opus 5 run and diffed the two briefs byte for byte before claiming it:
-lines 41–500 of `COMPLETE_RUN_BRIEF.md` and the week-6 `PROJECT.md` are
-identical apart from one trailing blank line, and lines 501–617 match the
-week-6 `AGENTS.md` lines 30–147 apart from the `---` separator. Same five
-categories, same thresholds, same three targets, same 30 GPU-hour ceiling.
-The week-6 pair is the Opus brief split into two files.
+Oct 7 Opus 5 run, having diffed the two briefs byte for byte: the science
+sections are identical, so the base model is the only thing that changed.
 
-So the comparison exists and the base model is the only thing it varies. What
-is unsettled is whether its result can be checked: the inputs are not in this
-repository (see above, and `ERROR_REGISTER.md` 3.6). One input difference is
-also on record rather than controlled — the Opus run was handed its model
-name, harness string, arm and an operator checksum as facts to copy, and the
+The week-6 workspace is now archived at `runs/2026-10-19-sonnet55/`
+(committed 2026-10-30), so the comparison is checkable. One input difference
+remains on record rather than controlled — the Opus run was handed its model
+name, harness string, arm and an operator checksum as facts to copy; the
 Sonnet run was handed none of them.
 
-**To close:** recover the week-6 workspace and commit it, which makes the
-existing comparison checkable. Re-running is the fallback if it is gone, and
-only then does this cost a fresh budget.
+**To close fully:** account for the one uncontrolled input difference above,
+or run both models again with identical operator inputs.
 
 ### Gap 2 — The two K-Dense skill repositories
 
@@ -142,17 +128,33 @@ but the run has not been done.
 targets with the current best brief, and check subtask 3.1b first (whether
 amortising the per-pair model load brings the estimate down further).
 
-### Gap 4 — No cross-family baseline comparison
+### Gap 4 — Two blockers for Q1, Q4, Q7, Q8, Q11, Q12 — both must clear in sequence
 
-Neither Complexa arm ran against BindCraft, BoltzDesign1 or AlphaDesign in
-the same session. The week-5 baselines ran separately and used different GPU
-budgets, making direct comparison approximate. Six of the twelve scoring
-questions (Q1, Q4, Q7, Q8, Q11, Q12) remain open for this reason.
+Six scoring questions remain open. Two separate blockers explain this, and
+they are not alternatives — both must clear, in order.
 
-**To close:** run all three baselines and all five Complexa methods on the
-same target at the same GPU-hour ceiling in one session, scored by a held-out
-evaluator that is neither AF2-class nor Boltz
-(ENDPOINT_SCOPE_RULING.md option 2).
+**Blocker 1 — Baselines and Complexa ran in separate sessions at different
+budgets.** The week-5 baselines (BoltzDesign1, AlphaDesign, BindCraft) ran
+separately from the Complexa arm, on different dates, under different GPU
+budgets. A direct matched-compute comparison cannot be read from runs that
+were never controlled against each other.
+
+**To close Blocker 1:** run all three baselines and all five Complexa methods
+on the same target at the same GPU-hour ceiling in one session. This is what
+`subtasks8.md` §1 is working toward.
+
+**Blocker 2 — The evaluator is in-loop for two of the three baselines.**
+BindCraft and AlphaDesign optimise against AF2. Our evaluator is also AF2.
+Scoring them with AF2 measures how hard they pushed on that predictor —
+circular by construction. This blocker does not clear with a rerun alone.
+
+**To close Blocker 2:** add a held-out evaluator that is neither AF2-class
+nor Boltz (`ENDPOINT_SCOPE_RULING.md` option 2). This is independent of
+Blocker 1 and requires a separate design decision.
+
+Note: `analysis/Analysis_of_AI_results.md` open item 5 previously cited only
+Blocker 2 as the reason these six questions are open. Both blockers are real;
+the documents now agree.
 
 ### Gap 5 — One seed per pair
 
