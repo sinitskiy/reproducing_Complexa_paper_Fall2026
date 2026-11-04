@@ -16,6 +16,8 @@
 #   2. SLURM_JOB_ID reaches the record without anyone typing it
 #   3. concurrent array tasks do not corrupt each other's files
 #   4. the result validates to level 3 after fetch
+#   5. job_cost charges the job it is given, not the job that writes it, and
+#      curve() places both on the axis
 #
 # It does NOT prove anything about GPU jobs, real designs or real scores. The
 # designs below are three lines of text, and the metrics are made up. They are
@@ -27,17 +29,19 @@ export PYTHONUNBUFFERED=1          # Slurm block-buffers; without this a tail sh
 LIB="${HPC_PROJECT_DIR:-$HOME/hpcjobs}/lib"
 export PYTHONPATH="$LIB:${PYTHONPATH:-}"
 
-export RUN_ID="${RUN_ID:-emit-smoke}"
+# One id per submission, shared by array tasks, so a rerun never merges into an
+# earlier run's events directory.
+export RUN_ID="${RUN_ID:-emit-smoke-${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}}"
 export RUN_DIR="${HPC_PROJECT_DIR:-$HOME/hpcjobs}/runs/$RUN_ID"
 TASK="${SLURM_ARRAY_TASK_ID:-0}"
 
 mkdir -p "$RUN_DIR/designs"
 
-echo "PROGRESS 0/5  task=$TASK job=${SLURM_JOB_ID:-none} host=$(hostname)"
+echo "PROGRESS 0/6  task=$TASK job=${SLURM_JOB_ID:-none} host=$(hostname)"
 echo "PROGRESS      RUN_DIR=$RUN_DIR"
 echo "PROGRESS      python=$(python3 -V 2>&1)"
 
-python3 -c "import emit; print('PROGRESS 1/5  imported', emit.SCHEMA)"
+python3 -c "import emit; print('PROGRESS 1/6  imported', emit.SCHEMA)"
 
 # Only one task declares the run. The others just contribute records, which is
 # what several jobs inside one run look like.
@@ -48,7 +52,7 @@ import emit
 emit.write("run_started",
            model="n/a-tooling-smoke", arm="none", harness="sbatch",
            brief_sha256="n/a", workspace_root=".")
-print("PROGRESS 2/5  run_started")
+print("PROGRESS 2/6  run_started")
 PY
 fi
 
@@ -59,7 +63,7 @@ python3 - <<'PY'
 import emit
 emit.write("job_submitted", script="emit_smoke.sbatch",
            partition="short", label="emit tooling smoke")
-print("PROGRESS 3/5  job_submitted")
+print("PROGRESS 3/6  job_submitted")
 PY
 
 # ---- produce something and record it, the way a real stage would ------------
@@ -76,7 +80,7 @@ run  = os.environ["RUN_DIR"]
 for i in (1, 2):
     emit.design(f"{run}/designs/smoke_t{task}_d{i}.pdb",
                 target="SMOKE", method="placeholder", seed=1000 + int(task))
-print("PROGRESS 4/5  designs recorded")
+print("PROGRESS 4/6  designs recorded")
 PY
 
 export RUN_STAGE=evaluation
@@ -94,7 +98,25 @@ for i in (1, 2):
         for rule in ("strict-v1", "repo-v1"):
             emit.score(did, seq_idx=n, seq_source="mpnn", rule_id=rule,
                        ipae_angstrom=ipae, plddt_0to1=plddt, scrmsd_angstrom=scrmsd)
-print("PROGRESS 5/5  scores recorded")
+print("PROGRESS 5/6  scores recorded")
+PY
+
+# ---- cost: this job records an earlier job's cost, the way an admin job would --
+# The other job id is synthetic and costs nothing; what is checked is where the
+# record lands. A job's own sacct figures are not final while it runs, so this
+# job's own cost is left for the operator's collector rather than faked here.
+export RUN_STAGE=admin
+python3 - <<'PY'
+import os, emit
+me = os.environ["SLURM_JOB_ID"]
+other = f"smoke-prior-{os.environ.get('SLURM_ARRAY_TASK_ID', '0')}"
+r = emit.job_cost(other, state="COMPLETED", elapsed_s=0, gpus=0)
+assert r["job_id"] == other, f"cost charged to {r['job_id']}, expected {other}"
+assert r.get("recorded_by_job") == me, f"recorded_by_job={r.get('recorded_by_job')}, expected {me}"
+res = emit.curve()
+placed = {p["job_id"] for p in res["points"]}
+assert other in placed, f"{other} not on the curve; points: {sorted(placed)}"
+print(f"PROGRESS 6/6  job_cost for {other} recorded by {me}; curve -> {res['csv']}")
 PY
 
 if [ "$TASK" -le 1 ]; then
