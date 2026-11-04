@@ -349,3 +349,12 @@ A third thing fell out that nothing had measured: inside one job on one node, th
 model costs **+21 s per invocation**, 133 s against 112 s.
 
 **Claimed by:** Jiahe Cao — done. Week 8 total spend 2.18 GPU-hours.
+
+## 9. Describe significant errors made by AI
+
+For each error found in intermediate or final AI runs, document following this format: brief description of the error, possible negative consequences, how it was detected, how it was fixed or why it cannot be, and recommendations for readers to avoid similar errors in future runs.
+
+Deliverable: `analysis/errors_found_in_AI_results.md`
+
+**Claimed by:** Kinshuk Singh
+
