@@ -131,10 +131,12 @@ KINDS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     # What job_cost() writes. start_utc/end_utc are what put a job in completion
     # order; without them the curve can only fall back on the order rows appear,
     # which is submission order and ranks a long early job as if it finished first.
+    # The envelope job_id is the job that was charged; recorded_by_job is the
+    # process that wrote the line, when that is a different job.
     "job_ended": (
         ("state",),
         ("elapsed_s", "gpu_hours", "gpus", "log",
-         "start_utc", "end_utc", "partition", "node"),
+         "start_utc", "end_utc", "partition", "node", "recorded_by_job"),
     ),
     "design": (
         ("design_id", "path", "sha256"),
@@ -334,8 +336,13 @@ def _writer():
     return _stream
 
 
-def write(kind: str, **fields) -> dict:
-    """Validate, stamp and append one record. Raises rather than guessing."""
+def write(kind: str, *, for_job: str | None = None, **fields) -> dict:
+    """Validate, stamp and append one record. Raises rather than guessing.
+
+    `for_job` sets the envelope job_id to a job other than the one writing. Only
+    job_cost() uses it: a job's final sacct figures exist only after it ends, so
+    its cost is necessarily written by some other process.
+    """
     global _seq
     fields = {k: v for k, v in fields.items() if v is not None}
     check(kind, fields)
@@ -357,6 +364,8 @@ def write(kind: str, **fields) -> dict:
     stage = os.environ.get("RUN_STAGE")
     check_stage(stage)
     job_id, source = _env_job()
+    if for_job is not None and for_job != job_id:
+        job_id, source = for_job, "argument"
     _seq += 1
 
     record = {
@@ -510,14 +519,24 @@ def job_cost(job_id: str, state: str, elapsed_s: int, gpus: int = 1,
 
         sacct -j <id> -X -P -n -o JobID,State,ElapsedRaw,Start,End,Partition,NodeList
 
+    The record is charged to `job_id`, not to the job that writes it, so one
+    admin job can record the cost of every job before it. When the two differ,
+    the writer is kept as `recorded_by_job`.
+
     Written as kind `job_ended`; the verb is named for what it is for.
     """
+    job_id = str(job_id).strip()
+    if not job_id:
+        raise SpecError("job_cost: job_id is empty")
     if elapsed_s < 0 or gpus < 0:
         raise SpecError(f"elapsed_s={elapsed_s} gpus={gpus}: neither may be negative")
-    return write("job_ended", state=state, elapsed_s=int(elapsed_s), gpus=int(gpus),
+    writer, _ = _env_job()
+    return write("job_ended", for_job=job_id,
+                 state=state, elapsed_s=int(elapsed_s), gpus=int(gpus),
                  gpu_hours=round(int(elapsed_s) * int(gpus) / 3600, 6),
                  start_utc=start_utc, end_utc=end_utc,
-                 partition=partition, node=node, log=log)
+                 partition=partition, node=node, log=log,
+                 recorded_by_job=writer if writer != job_id else None)
 
 
 def run_ended(outcome: str, reason: str | None = None,
