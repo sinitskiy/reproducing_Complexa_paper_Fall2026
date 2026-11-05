@@ -184,3 +184,45 @@ for all subsequent planning.
 Always state units explicitly in every figure reported. Cross-check elapsed time against peak
 VRAM and exit code before reporting any cost figure — a 21 minute run is internally
 inconsistent with a 21 GPU-hour cost and should be caught before reporting.
+
+---
+
+*Anukool. Week 8, HW8B. Sources: runs/2026-10-03-gpt5-high/RUN_REPORT.md,
+findings/ERROR_REGISTER.md, runs/2026-10-03-gpt5-high/pair_summary.csv*
+
+---
+
+## Error 9: Success rates counted duplicate candidates
+
+Beam search and steered resampling returned the same sequence more than once across beams. The
+evaluation counted every candidate, so [N] candidates appeared where only [M] were unique.
+
+Duplicates inflated both the denominator and the number of successes, so the success rate for
+these methods could not be compared with methods that return one unique candidate per sample.
+
+Found by comparing the number of candidates in the results folder against the number of unique
+sequences after deduplication.
+
+Fixed by deduplicating candidates before computing success rates and reporting both the raw and
+the unique counts.
+
+Always check what counts as a candidate for each method before comparing rates across methods.
+
+---
+
+## Error 10: The ledger window mixed two time zones
+
+The scheduler logged job times in the cluster's local time, while the harvest script compared
+them against UTC timestamps from the run log. The mismatch shifted the accounting window by a
+fixed number of hours, so jobs near the edge were dropped or counted twice.
+
+Any GPU-hour total built from that window was off by an unknown amount, and the error was easy
+to miss because the totals still looked reasonable.
+
+Found by taking one job near the window edge and comparing its start time in the scheduler
+output with the same job in the run log. The constant offset pointed to the time zone.
+
+Fixed by converting every timestamp to UTC before comparing and printing the window start and
+end in the report.
+
+Always confirm two systems use the same time zone before comparing their timestamps.
