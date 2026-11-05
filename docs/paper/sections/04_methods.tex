@@ -1,0 +1,57 @@
+\section{Methods}
+\label{sec:methods}
+
+% Methods comes AFTER Discussion in all three reference preprints, and is the
+% most heavily subdivided section -- every paragraph opens with a bold run-in
+% head. Paper III's Methods is only ~1.5 columns because it defers to Paper I
+% for everything shared; Papers I and II run 3-4 columns.
+%
+% The run-in heads used there, as a model for ours:
+%   Overall approach.  Paper selection.  Prompt engineering.
+%   Evaluation philosophy.  Use of AI in preparing this manuscript.
+
+\runin{Overall approach.}
+\todo{The primary methodology: reproduce a published inference-time scaling
+result for protein binder design, with the reproduction driven end-to-end by an
+agentic AI system rather than by hand.}
+
+\runin{Target selection.}
+\todo{Why TrkA, IFNAR2 and VEGFA; how difficulty was assigned; what the other
+16 targets were and why they were not run.}
+
+\runin{Search methods.}
+\todo{The five inference-time methods compared, each defined precisely enough
+to re-implement: independent sampling, beam search, steered resampling,
+\todo{method 4}, \todo{method 5}.}
+
+\runin{Success criterion.}
+\todo{The scoring rule and its thresholds --- ipAE, pLDDT, scRMSD --- stated
+with units, plus which rule variant was used (strict-v1 vs.\ repo-v1) and why.
+Every threshold carries the source it came from.}
+
+\runin{Structural clustering.}
+\todo{How unique designs were counted: method, threshold, and whether
+structures were actually compared or only sequences.}
+
+\runin{Compute environment and budget.}
+\todo{Cluster, GPU model, partition, walltime, precision, and the per-job
+accounting. GPU-hours are reported as a running total in completion order.}
+
+\runin{Seeding and independence.}
+\todo{One seed per (target, method) pair, recorded per run; state plainly that
+differently-seeded and identically-seeded runs are not pooled onto one curve
+without saying which.}
+
+\runin{Agent configuration.}
+\todo{Which model, at what effort setting, under which harness, with what tool
+access and what was withheld from it.}
+
+\runin{Evaluation philosophy.}
+\todo{Reference-paper wording to adapt: evaluation was verified against
+computational artifacts rather than against the system's own narrative
+summaries; every quantitative claim reported here was checked by a human author
+against the underlying files.}
+
+\runin{Use of AI in preparing this manuscript.}
+\todo{All three reference papers carry this paragraph and it is expected. State
+what the AI drafted, what the human authors verified, and what they rewrote.}

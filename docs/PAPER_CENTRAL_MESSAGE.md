@@ -26,6 +26,8 @@ We present the first proof-of-concept study for agentic AI in biopharma.
    Binder Design
 3. What the Agent Got Right and Wrong: An Agentic Reproduction of Inference-Time
    Search for Protein Binder Design
+4. An Agent Can Run the Cluster: Autonomous Reproduction of a Protein Design
+   Pipeline, and the Errors That Go Unnoticed
 
 ## What this does not claim
 

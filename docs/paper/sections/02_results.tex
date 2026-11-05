@@ -1,0 +1,166 @@
+\section{Results}
+\label{sec:results}
+
+% Structure follows the HW8 Results plan: four Results, in this order.
+%   R1  The agent reproduced the whole pipeline on GPUs (with minor issues).
+%   R2  The original paper's results are partly confirmed, partly questioned.
+%   R3  The most expensive model was not necessary; a cheaper tier sufficed.
+%   R4  Several AI error types, with recommendations for detecting them.
+%
+% One multi-panel figure per Result -- four figures total, 4-8 panels each.
+% See docs/figures_for_our_paper.md.
+%
+% House style from the reference preprints: Results opens with NO introductory
+% paragraph -- the first run-in head starts immediately. Each block runs:
+%   1. the practical question this Result answers
+%   2. what was done, at what scope, with numbers
+%   3. what we obtained
+%   4. what went wrong, named without hedging
+%   5. the figure or table that makes it concrete
+
+% ---------------------------------------------------------------------------
+% R1
+% ---------------------------------------------------------------------------
+\runin{\todo{R1 heading --- e.g.\ ``An agentic system reproduced the full
+pipeline on GPU hardware.''}}
+\todo{What the agent was given and what it had to work out for itself. End to
+end: environment build, job submission, scheduler recovery, artifact harvest,
+cost accounting. State the scope in numbers --- jobs submitted, GPU-hours,
+wall-clock span.}
+
+\todo{The minor issues, named here rather than deferred to R4: what needed
+operator intervention and what did not. The distinction that matters is
+between a step the agent could not do and a step it did wrongly --- the second
+belongs in R4.}
+
+\begin{figure}[t]
+\centering
+\todo{\rule{\columnwidth}{4.5cm}}
+% \includegraphics[width=\columnwidth]{fig1.pdf}
+\caption{\todo{Fig.~1. General statement that the agent executed the pipeline
+end to end. (a) \ldots{} (b) \ldots{} --- 4--8 panels, each a complete
+statement. Candidates: the pipeline as a block diagram with agent-run vs.\
+operator-run steps marked; tool-call timeline; jobs by state; GPU-hours
+accumulating in completion order.}}
+\label{fig:r1_pipeline}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+% R2
+% ---------------------------------------------------------------------------
+\runin{\todo{R2 heading --- e.g.\ ``The original results are partly confirmed
+and partly questioned.''}}
+\todo{Which specific claims of the reference study reproduced and which did
+not. Be explicit about what ``confirmed'' means here --- same direction, same
+magnitude, or same ranking --- before using the word.}
+
+\todo{The per-target findings sit here: a different method wins on each target
+(steered resampling on TrkA, independent sampling on IFNAR2, beam search on
+VEGFA); independent sampling degrades monotonically with difficulty; guided
+search re-finds one structural basin, where 36 raw successes on IFNAR2
+collapsed to 9 unique designs against 17 that stayed 17.}
+
+\todo{What is questioned, and on what evidence. Separate ``we measured
+something different'' from ``we could not measure it at all''.}
+
+\begin{table}[t]
+\centering
+\caption{\todo{Full-sentence caption stating the finding, reference-paper
+style --- not a label for the contents. Two to four sentences, defining every
+column. E.g.\ ``On the \ldots{} target set, \ldots{} reproduced \ldots{} while
+\ldots{} did not.''}}
+\label{tab:r2_claims}
+\small
+\begin{tabular}{llcc}
+\toprule
+\todo{Claim} & \todo{Target} & \todo{Original} & \todo{Ours} \\
+\midrule
+\todo{} & \todo{TrkA}   & & \\
+\todo{} & \todo{IFNAR2} & & \\
+\todo{} & \todo{VEGFA}  & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\todo{\rule{\columnwidth}{4.5cm}}
+% \includegraphics[width=\columnwidth]{fig2.pdf}
+\caption{\todo{Fig.~2. General statement on what reproduced and what did not.
+(a) \ldots{} (b) \ldots{} Candidates: success count per (target, method);
+compute curve per method; unique-vs-raw design counts; rank of each method
+against target difficulty.}}
+\label{fig:r2_science}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+% R3
+% ---------------------------------------------------------------------------
+\runin{\todo{R3 heading --- e.g.\ ``The most capable model was not required.''}}
+\todo{Which model tiers were run, on what identical task, under what budget.
+State the comparison's limits up front: how many runs per tier, and whether
+the tiers saw the same seeds.}
+
+\todo{What the cheaper tier matched and where it fell short --- scientific
+outcome, cost, wall-clock, error rate. Show the arithmetic on any cost ratio.}
+
+\todo{Note the scope: this is one task on one pipeline. A cheaper tier
+sufficing here is not a general claim about model tiers.}
+
+\begin{figure}[t]
+\centering
+\todo{\rule{\columnwidth}{4.5cm}}
+% \includegraphics[width=\columnwidth]{fig3.pdf}
+\caption{\todo{Fig.~3. General statement that the cheaper tier matched the
+expensive one on this task. (a) \ldots{} (b) \ldots{} Candidates: cost per
+tier; outcome per tier on the same axis; tool calls and tokens per tier;
+errors per tier.}}
+\label{fig:r3_cost}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+% R4
+% ---------------------------------------------------------------------------
+\runin{\todo{R4 heading --- e.g.\ ``Several classes of error were not
+surfaced by the run that produced them.''}}
+\todo{The error taxonomy from analysis/errors\_found\_in\_AI\_results.md.
+Group the individual errors into classes rather than listing them one by one
+--- the list belongs in the appendix, the classes belong here.}
+
+\todo{For each class, how it was detected: manually (which files were checked,
+and what prompted a human to check them) or automatically (what the script
+looked at). This is the part a reader can reuse, so it carries the detail.}
+
+\todo{Which errors were fixed and which could not be, with the reason. An
+error that cannot be easily fixed is a finding, not an omission.}
+
+\todo{The recommendations. Frame them as checks a reader can run on their own
+agentic pipeline, not as advice.}
+
+\begin{table}[t]
+\centering
+\caption{\todo{Caption stating what the table shows about detectability ---
+e.g.\ that errors of class X were caught only by manual inspection of
+artifacts, never by the agent's own reporting.}}
+\label{tab:r4_errors}
+\small
+\begin{tabular}{llll}
+\toprule
+\todo{Error class} & \todo{Consequence} & \todo{Detected by} & \todo{Fixed?} \\
+\midrule
+\todo{} & \todo{} & \todo{} & \todo{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\todo{\rule{\columnwidth}{4.5cm}}
+% \includegraphics[width=\columnwidth]{fig4.pdf}
+\caption{\todo{Fig.~4. General statement on the error classes and how they
+were caught. (a) \ldots{} (b) \ldots{} Candidates: errors by class and
+severity; detection route (manual vs.\ automated) per class; a worked example
+of one error in the artifacts that revealed it; the recommended check that
+would have caught each class.}}
+\label{fig:r4_errors}
+\end{figure}

@@ -1,0 +1,124 @@
+% ---------------------------------------------------------------------------
+% bioRxiv submission skeleton.
+%
+% Layout copied from the three reference preprints by the same group:
+%   Gulluoglu et al., 10.64898/2026.06.23.734132
+%   Ahmed et al.,     10.64898/2026.06.24.734302
+%   Bhutada et al.,   10.64898/2026.09.03.749176
+%
+% Features taken from them, verified against the published PDFs:
+%   - single-column title/author/abstract block over a two-column body
+%   - UNNUMBERED top-level headings; no numbered sections anywhere
+%   - section order: Abstract, Introduction, Results, Discussion, Methods,
+%     Acknowledgements, References, Appendix  (Methods AFTER Discussion)
+%   - subsections are bold RUN-IN heads ending in a period, not display heads
+%   - superscript numeric (Vancouver) citations
+%   - author block: superscript letters for affiliations, * for equal
+%     contribution, section-mark for the corresponding author
+%   - no keywords line, no data/code availability section, no author
+%     contributions section, no competing-interests section in the body
+%     (bioRxiv collects the competing-interest statement at submission)
+%   - tables and figures inline, with multi-sentence captions that state the
+%     finding rather than naming the contents
+%
+% Build:  latexmk -pdf manuscript.tex
+% ---------------------------------------------------------------------------
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[letterpaper,margin=0.75in,columnsep=0.3in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[super,comma,sort&compress]{natbib}
+
+\graphicspath{{figures/}}
+\bibliographystyle{unsrtnat}   % numeric, cited order -- Vancouver-like
+
+% Top-level headings: bold, unnumbered, flush left.
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.4em}
+
+% Subsections as bold run-in heads. Usage:
+%   \runin{Paper selection.} Papers were selected to reflect ...
+% This is how all three reference papers mark subsections inside Results and
+% Methods. Keep the period inside the argument.
+\newcommand{\runin}[1]{\par\medskip\noindent\textbf{#1}}
+
+% Captions: small, no bold "Table 1:" colon -- the reference papers run
+% "Table 1. <full sentence stating the finding>".
+\captionsetup{font=small,labelsep=period,labelfont=bf,justification=justified}
+
+% Drafting aid. Delete the macro before submission so nothing unresolved can
+% survive into the PDF unnoticed.
+\newcommand{\todo}[1]{\textcolor{gray}{[\,#1\,]}}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% Single-column front matter spanning both columns.
+% ---------------------------------------------------------------------------
+\twocolumn[{%
+\begin{center}
+{\large\bfseries
+An Agent Can Run the Cluster:\\
+Autonomous Reproduction of a Protein Design Pipeline,\\
+and the Errors That Go Unnoticed\\
+}
+\end{center}
+
+\vspace{0.8em}
+
+% Author line. Superscript letters key the affiliations; * marks equal
+% contribution among the student co-first authors; the section mark is the
+% corresponding author. Reference papers put all names in one running
+% paragraph, not one per line.
+{\small\noindent
+\todo{Author One},\textsuperscript{a*}
+\todo{Author Two},\textsuperscript{a*}
+\todo{Author Three},\textsuperscript{a*}
+\todo{Collaborator},\textsuperscript{b}
+\todo{Senior Author}\textsuperscript{a\S}
+\par}
+
+\vspace{0.6em}
+
+{\footnotesize\noindent
+\textsuperscript{a}\,College of Professional Studies, Northeastern University,
+Boston, MA 02115, USA\\
+\textsuperscript{b}\,\todo{second affiliation, if any}\\
+\textsuperscript{*}\,Equal contribution first co-authors\\
+\textsuperscript{\S}\,Corresponding author, email: \todo{email}
+\par}
+
+\vspace{1.2em}
+
+\section*{Abstract}
+{\small\input{sections/00_abstract}}
+
+\vspace{1.5em}
+}]
+
+% ---------------------------------------------------------------------------
+\input{sections/01_introduction}
+\input{sections/02_results}
+\input{sections/03_discussion}
+\input{sections/04_methods}
+\input{sections/05_acknowledgements}
+
+\small
+\bibliography{refs}
+\normalsize
+
+\input{sections/06_appendix}
+
+\end{document}

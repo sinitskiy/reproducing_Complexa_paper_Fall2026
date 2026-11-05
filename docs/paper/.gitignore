@@ -1,0 +1,12 @@
+# LaTeX build intermediates.
+# manuscript.pdf is deliberately NOT ignored: most of the team cannot build
+# LaTeX locally, and bioRxiv wants a PDF. Commit it whenever the text changes.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
