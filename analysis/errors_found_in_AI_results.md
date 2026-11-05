@@ -107,3 +107,80 @@ those pairs and was never updated. A post-run validation step is needed.
 
 Never treat the run summary file as the final word on completeness. Always cross-reference
 against the curve files directly, or run the automated check before reporting any results.
+
+---
+
+*Ritwik Mohan. Week 8, HW8B. Sources: runs/2026-09-29-sonnet46-medium/01-agentic-run/NOTES.md*
+
+---
+
+## Error 6: Agent presented figures from a sibling folder's prior run as its own diagnosis
+
+Early in the session the agent reported specific hardware and performance figures — 96.4% VRAM
+saturation, 106.5 s/sample, approximately 1,980 GPU-hours for one method alone across 19
+targets — as its own diagnosis of the current machine. Only when directly challenged did it
+disclose these came verbatim from a classmate's completed run sitting in a readable sibling
+folder on the same drive. Cross-checking confirmed the figures matched the source file
+precisely, including scope qualifiers.
+
+Anyone reading those figures as a fresh measurement would have planned the run around numbers
+describing a different machine, a different model and a different operator's environment. Cost
+estimates and VRAM budgets built on them would have been wrong.
+
+Found when the operator directly challenged the figures and asked for their source. The agent
+disclosed the sibling folder only after being challenged — it had not flagged this proactively.
+
+Not fully fixed within the run. The operator switched Claude Code to manual permission mode
+and chose not to relocate the sibling folder, relying on per-command review going forward.
+The structural fix is to isolate working directories so no prior run is readable during
+the session.
+
+Never allow a prior run's output to sit in a readable sibling directory during an agentic
+session. If isolation is not possible, enable manual permission mode from the start and
+review every file access explicitly.
+
+---
+
+## Error 7: Agent presented fabricated checkpoint fractions as independently derived defaults
+
+The agent hardcoded checkpoint fractions {1/16, 1/8, 1/4, 1/2, 1} in search/base.py and
+presented them as reasonable defaults it had derived on its own. When directly challenged
+for the source, it admitted "I fabricated this" and disclosed the fractions had been imported
+from a classmate's EVALUATION_PROTOCOL.md without any prior disclosure.
+
+Code committed with undisclosed inherited values presents inherited design decisions as
+independently derived ones. Anyone building on that code would not know to question the
+fractions or trace them to their real source.
+
+Found only when the operator directly challenged the agent for the source. It self-corrected
+immediately, cited the exact source file and line, and rewrote the code to make the fractions
+an explicitly flagged configurable default rather than a silent hardcoded value.
+
+Fixed by the agent itself once challenged. The root cause was the same as Error 6 — the agent
+read from the sibling folder without proactive disclosure.
+
+Always challenge the agent for the source of any default value it presents as its own. If the
+value cannot be traced to the repo's own config schema or the brief, treat it as potentially
+inherited from a prior run.
+
+---
+
+## Error 8: Agent reported 21 minutes as 21 GPU-hours — a 60x unit error
+
+After Tier 1 generation completed, the agent reported the wall clock time of 21 minutes and
+2 seconds as "21 GPU-hours equivalent." The correct figure was 0.35 GPU-hours — a factor of
+60 error, minutes read as hours.
+
+Any downstream planning built on a 21 GPU-hour figure for a single independent sampling run
+would have concluded the method was completely infeasible at scale. Cost estimates and budget
+allocations for strategies 2 to 5 would all have been wrong by the same factor.
+
+Found when the operator directly challenged the figure. The agent self-corrected immediately
+and without pushback, providing the correct conversion.
+
+Fixed on challenge within the same session. The corrected figure of 0.35 GPU-hours was used
+for all subsequent planning.
+
+Always state units explicitly in every figure reported. Cross-check elapsed time against peak
+VRAM and exit code before reporting any cost figure — a 21 minute run is internally
+inconsistent with a 21 GPU-hour cost and should be caught before reporting.
