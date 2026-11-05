@@ -1,12 +1,5 @@
 # How the Run Was Conducted: Condensed Run Report
 
-> **Run and original report:** Kinshuk ([@sinitskiy](https://github.com/sinitskiy)), executed by an AI agent (claude-opus-5) on NEU's Explorer cluster.
-> **This version:** condensed and reformatted by Anukool with Kinshuk's permission. Job logs, local paths, account details and the long command transcript were left out for length and privacy. All numbers shown are unchanged from the original `RUN_REPORT.md`, which remains the full record.
-
-Results are in `RESULTS.md`. This document covers how the run was done and what is wrong with it. Numbers are *measured*, *inherited* from the brief, or *inferred* from other numbers.
-
----
-
 ## 1. Run at a glance
 
 | Item | Detail |
