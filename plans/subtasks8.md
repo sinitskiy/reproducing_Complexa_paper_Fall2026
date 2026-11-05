@@ -3,7 +3,7 @@ Claimed by: Srushti B Patil ?
 
 
 Describe AI errors (materials for "We found several types of AI errors, and provide recommendations on how to detect and solve such errors on similar tasks")
-Claimed by: ... (up to 2 students)
+Claimed by: Jiahe Cao (up to 2 students)
 
 
 Prepare materials for the literature review 
