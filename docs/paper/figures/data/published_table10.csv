@@ -1,0 +1,19 @@
+# Unique successes reported by the reference study for Proteina-Complexa.
+#
+# source: Didi et al., arXiv:2603.27950v1, Appendix I.5, Table 10,
+#   "De novo binder design performance for all protein targets. Unique
+#    successes for different models and three sequence redesign methods
+#    per target."
+#   Retrieved 2026-11-05 from https://arxiv.org/html/2603.27950v1
+#
+# These are GENERATIVE BASE-MODEL results at 200 samples per target, with no
+# inference-time search and no compute figure reported. They are NOT the
+# paper's search-method results: those appear only in Figures 7, 21 and 22 as
+# plots, with no numeric table anywhere in the paper. Any per-method curve
+# comparison therefore still requires digitising those figures.
+#
+# Only the three targets our run covers are transcribed here.
+target,tier,mpnn,mpnn_fi,self
+TrkA,easy,25,20,16
+IFNAR2,easy,51,52,39
+VEGFA,hard,5,2,1
