@@ -1,8 +1,5 @@
 # Search-Strategy Results by Target (15 of 15 Pairs Complete)
 
-> **Source data and experiments:** Kinshuk ([@sinitskiy](https://github.com/sinitskiy)), run on NEU's Explorer cluster.
-> **This version:** reformatted by Anukool with Kinshuk's permission. All numbers are unchanged from the original `RESULTS.md`.
-
 **How to read the numbers.** Counts and successes come from the pipeline's own evaluation tables. GPU-hours come from `sacct` via `scripts/ledger.py`. Unique counts come from `scripts/cluster_successes.py`, which superimposes structures on shared target chains. Everything is measured unless it is marked *inferred*.
 
 **Definition of success.** A design succeeds if ipAE < 7, complex pLDDT > 0.9 and binder scRMSD < 1.5 Å, all on the same sequence. Results are reported separately for the native sequence (`self`) and the 8 ProteinMPNN sequences (`mpnn`), never pooled. "Unique" means near-duplicates collapsed structurally at 2.0 Å.
