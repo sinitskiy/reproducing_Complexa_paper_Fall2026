@@ -1,6 +1,6 @@
 *Anukool. Week 8, HW8B. Sources: `runs/2026-10-25-opus5-complexa-v4/RUN_REPORT.md`, `findings/ERROR_REGISTER.md`, `runs/2026-10-25-opus5-complexa-v4/pair_summary.csv`*
 
-# Errors Found in AI Results
+# Errors Found in AI Results 
 
 ## Error 1: Search methods produced more candidates than requested
 
