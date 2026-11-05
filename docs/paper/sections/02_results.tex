@@ -7,31 +7,60 @@
 %   R3  The most expensive model was not necessary; a cheaper tier sufficed.
 %   R4  Several AI error types, with recommendations for detecting them.
 %
-% One multi-panel figure per Result -- four figures total, 4-8 panels each.
-% See docs/figures_for_our_paper.md.
+% One multi-panel figure per Result. See docs/figures_for_our_paper.md.
+%
+% NO INVENTED NUMBERS. Every figure not yet measured is \mock{\ldots}, which
+% renders as an orange ellipsis. The tables carry their real shape -- rows,
+% columns, units -- so the paper's structure is visible, while nothing in them
+% can be mistaken for a result.
+%
+% \real{} marks figures that DO exist, taken from docs/PAPER_CENTRAL_MESSAGE.md
+% and produced by completed runs. Those render normally.
 %
 % House style from the reference preprints: Results opens with NO introductory
-% paragraph -- the first run-in head starts immediately. Each block runs:
-%   1. the practical question this Result answers
-%   2. what was done, at what scope, with numbers
-%   3. what we obtained
-%   4. what went wrong, named without hedging
-%   5. the figure or table that makes it concrete
+% paragraph -- the first run-in head starts immediately.
+
+\newcommand{\tbd}{\mock{\ldots}}
 
 % ---------------------------------------------------------------------------
 % R1
 % ---------------------------------------------------------------------------
-\runin{\todo{R1 heading --- e.g.\ ``An agentic system reproduced the full
-pipeline on GPU hardware.''}}
-\todo{What the agent was given and what it had to work out for itself. End to
-end: environment build, job submission, scheduler recovery, artifact harvest,
-cost accounting. State the scope in numbers --- jobs submitted, GPU-hours,
-wall-clock span.}
+\runin{An agentic system executed the full pipeline on GPU hardware.}
+\todo{What the agent was given and what it had to work out for itself.}
+Over \tbd{} days the agent submitted \tbd{} Slurm jobs totalling \tbd{}
+GPU-hours, of which \tbd{} completed, \tbd{} failed and \tbd{} were cancelled
+while pending (Table~\ref{tab:r1_jobs}). \todo{State which of these the agent
+recovered from unaided.}
 
-\todo{The minor issues, named here rather than deferred to R4: what needed
-operator intervention and what did not. The distinction that matters is
-between a step the agent could not do and a step it did wrongly --- the second
-belongs in R4.}
+\todo{The minor issues, named here rather than deferred to R4. The distinction
+that matters is between a step the agent could not do and a step it did
+wrongly --- the second belongs in R4.} \tbd{} operator interventions were
+required: \todo{list them}.
+
+\begin{table}[t]
+\centering
+\caption{\todo{Caption stating the finding, reference-paper style --- e.g.\
+that the agent carried the pipeline end to end while requiring operator action
+at a small number of identifiable points.} Columns: stage of the pipeline;
+whether the agent performed it unaided; jobs submitted at that stage; and
+GPU-hours charged, including failed and cancelled allocations.}
+\label{tab:r1_jobs}
+\small
+\begin{tabular}{lccr}
+\toprule
+Stage & Agent-run & Jobs & GPU-h \\
+\midrule
+Environment build   & \tbd & \tbd & \tbd \\
+Target preparation  & \tbd & \tbd & \tbd \\
+Design generation   & \tbd & \tbd & \tbd \\
+Evaluation          & \tbd & \tbd & \tbd \\
+Clustering          & \tbd & \tbd & \tbd \\
+Recording module    & \tbd & \tbd & \tbd \\
+\midrule
+Total               &      & \tbd & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[t]
 \centering
@@ -39,45 +68,49 @@ belongs in R4.}
 % \includegraphics[width=\columnwidth]{fig1.pdf}
 \caption{\todo{Fig.~1. General statement that the agent executed the pipeline
 end to end. (a) \ldots{} (b) \ldots{} --- 4--8 panels, each a complete
-statement. Candidates: the pipeline as a block diagram with agent-run vs.\
-operator-run steps marked; tool-call timeline; jobs by state; GPU-hours
-accumulating in completion order.}}
+statement. Candidates: pipeline block diagram with agent-run vs.\ operator-run
+steps marked; tool-call timeline; jobs by final state; GPU-hours accumulating
+in completion order.}}
 \label{fig:r1_pipeline}
 \end{figure}
 
 % ---------------------------------------------------------------------------
 % R2
 % ---------------------------------------------------------------------------
-\runin{\todo{R2 heading --- e.g.\ ``The original results are partly confirmed
-and partly questioned.''}}
-\todo{Which specific claims of the reference study reproduced and which did
-not. Be explicit about what ``confirmed'' means here --- same direction, same
+\runin{The original results are partly confirmed and partly questioned.}
+\todo{Be explicit about what ``confirmed'' means here --- same direction, same
 magnitude, or same ranking --- before using the word.}
 
-\todo{The per-target findings sit here: a different method wins on each target
-(steered resampling on TrkA, independent sampling on IFNAR2, beam search on
-VEGFA); independent sampling degrades monotonically with difficulty; guided
-search re-finds one structural basin, where 36 raw successes on IFNAR2
-collapsed to 9 unique designs against 17 that stayed 17.}
+A different method won on each target: \real{steered resampling on TrkA,
+independent sampling on IFNAR2, and beam search on VEGFA}. Independent
+sampling degraded monotonically with target difficulty, ranking
+\real{second, first, then fourth of five} as the targets got harder
+(Table~\ref{tab:r2_claims}).
+
+Guided search re-found a single structural basin. On IFNAR2, beam search
+produced \real{36} raw successes that collapsed to \real{9} unique designs,
+while independent sampling produced \real{17} that stayed \real{17} --- not one
+near-duplicate. \todo{Give the clustering method and threshold here or cite
+Methods.}
 
 \todo{What is questioned, and on what evidence. Separate ``we measured
-something different'' from ``we could not measure it at all''.}
+something different'' from ``we could not measure it at all''.} The reference
+study reported \tbd; we obtained \tbd{} under \todo{which filter thresholds}.
 
 \begin{table}[t]
 \centering
-\caption{\todo{Full-sentence caption stating the finding, reference-paper
-style --- not a label for the contents. Two to four sentences, defining every
-column. E.g.\ ``On the \ldots{} target set, \ldots{} reproduced \ldots{} while
-\ldots{} did not.''}}
+\caption{\todo{Caption stating which claims reproduced and which did not.}
+Methods are ranked by successful designs per target, 1 being best of five.
+Entries without a figure are not yet measured.}
 \label{tab:r2_claims}
 \small
 \begin{tabular}{llcc}
 \toprule
-\todo{Claim} & \todo{Target} & \todo{Original} & \todo{Ours} \\
+Target & Winning method & Indep.\ rank & Successes \\
 \midrule
-\todo{} & \todo{TrkA}   & & \\
-\todo{} & \todo{IFNAR2} & & \\
-\todo{} & \todo{VEGFA}  & & \\
+TrkA   & \real{steered resampling} & \real{2} & \tbd     \\
+IFNAR2 & \real{independent}        & \real{1} & \real{17} \\
+VEGFA  & \real{beam search}        & \real{4} & \tbd     \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -88,24 +121,46 @@ column. E.g.\ ``On the \ldots{} target set, \ldots{} reproduced \ldots{} while
 % \includegraphics[width=\columnwidth]{fig2.pdf}
 \caption{\todo{Fig.~2. General statement on what reproduced and what did not.
 (a) \ldots{} (b) \ldots{} Candidates: success count per (target, method);
-compute curve per method; unique-vs-raw design counts; rank of each method
-against target difficulty.}}
+compute curve per method; raw vs.\ unique design counts; method rank against
+target difficulty.}}
 \label{fig:r2_science}
 \end{figure}
 
 % ---------------------------------------------------------------------------
 % R3
 % ---------------------------------------------------------------------------
-\runin{\todo{R3 heading --- e.g.\ ``The most capable model was not required.''}}
-\todo{Which model tiers were run, on what identical task, under what budget.
-State the comparison's limits up front: how many runs per tier, and whether
-the tiers saw the same seeds.}
+\runin{The most capable model tier was not required.}
+\todo{Which tiers were run, on what identical task, under what budget. State
+the comparison's limits up front: how many runs per tier, and whether the
+tiers saw the same seeds.}
 
-\todo{What the cheaper tier matched and where it fell short --- scientific
-outcome, cost, wall-clock, error rate. Show the arithmetic on any cost ratio.}
+The cheaper tier reached \todo{which outcome} at \tbd{} of the cost and
+\tbd{} the wall-clock time (Table~\ref{tab:r3_tiers}). \todo{Show the
+arithmetic on the cost ratio.}
 
-\todo{Note the scope: this is one task on one pipeline. A cheaper tier
-sufficing here is not a general claim about model tiers.}
+\todo{Where the cheaper tier fell short --- interventions required, errors
+produced, anything it did not find.}
+
+\todo{Note the scope: one task, one pipeline, \tbd{} runs per tier. A cheaper
+tier sufficing here is not a general claim about model tiers.}
+
+\begin{table}[t]
+\centering
+\caption{\todo{Caption stating whether the cheaper tier matched the scientific
+outcome, and at what cost.} Cost is API spend only and excludes GPU-hours.
+\todo{Name the tiers once they are fixed.}}
+\label{tab:r3_tiers}
+\small
+\begin{tabular}{lccc}
+\toprule
+Model tier & Cost (USD) & Wall-clock & Methods found \\
+\midrule
+\tbd & \tbd & \tbd & \tbd \\
+\tbd & \tbd & \tbd & \tbd \\
+\tbd & \tbd & \tbd & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[t]
 \centering
@@ -113,7 +168,7 @@ sufficing here is not a general claim about model tiers.}
 % \includegraphics[width=\columnwidth]{fig3.pdf}
 \caption{\todo{Fig.~3. General statement that the cheaper tier matched the
 expensive one on this task. (a) \ldots{} (b) \ldots{} Candidates: cost per
-tier; outcome per tier on the same axis; tool calls and tokens per tier;
+tier; scientific outcome per tier on one axis; tool calls and tokens per tier;
 errors per tier.}}
 \label{fig:r3_cost}
 \end{figure}
@@ -121,11 +176,13 @@ errors per tier.}}
 % ---------------------------------------------------------------------------
 % R4
 % ---------------------------------------------------------------------------
-\runin{\todo{R4 heading --- e.g.\ ``Several classes of error were not
-surfaced by the run that produced them.''}}
+\runin{Several classes of error were reported as success by the run that
+produced them.}
 \todo{The error taxonomy from analysis/errors\_found\_in\_AI\_results.md.
-Group the individual errors into classes rather than listing them one by one
---- the list belongs in the appendix, the classes belong here.}
+Group the individual errors into classes --- the per-error list belongs in the
+appendix, the classes belong here.} We observed \tbd{} classes
+(Table~\ref{tab:r4_errors}), of which \tbd{} left the job's Slurm exit status
+at zero.
 
 \todo{For each class, how it was detected: manually (which files were checked,
 and what prompted a human to check them) or automatically (what the script
@@ -134,21 +191,25 @@ looked at). This is the part a reader can reuse, so it carries the detail.}
 \todo{Which errors were fixed and which could not be, with the reason. An
 error that cannot be easily fixed is a finding, not an omission.}
 
-\todo{The recommendations. Frame them as checks a reader can run on their own
-agentic pipeline, not as advice.}
+\todo{The recommendations, framed as checks a reader can run on their own
+agentic pipeline rather than as advice.}
 
 \begin{table}[t]
 \centering
 \caption{\todo{Caption stating what the table shows about detectability ---
-e.g.\ that errors of class X were caught only by manual inspection of
-artifacts, never by the agent's own reporting.}}
+e.g.\ that errors of certain classes were caught only by inspecting artifacts,
+never by the agent's own reporting.} ``Silent'' means the job exited zero and
+the agent reported success. \todo{Populate from
+analysis/errors\_found\_in\_AI\_results.md.}}
 \label{tab:r4_errors}
 \small
 \begin{tabular}{llll}
 \toprule
-\todo{Error class} & \todo{Consequence} & \todo{Detected by} & \todo{Fixed?} \\
+Class & Error & Detected by & Silent \\
 \midrule
-\todo{} & \todo{} & \todo{} & \todo{} \\
+\tbd & \tbd & \tbd & \tbd \\
+\tbd & \tbd & \tbd & \tbd \\
+\tbd & \tbd & \tbd & \tbd \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -160,7 +221,7 @@ artifacts, never by the agent's own reporting.}}
 \caption{\todo{Fig.~4. General statement on the error classes and how they
 were caught. (a) \ldots{} (b) \ldots{} Candidates: errors by class and
 severity; detection route (manual vs.\ automated) per class; a worked example
-of one error in the artifacts that revealed it; the recommended check that
+of one error in the artifact that revealed it; the recommended check that
 would have caught each class.}}
 \label{fig:r4_errors}
 \end{figure}
