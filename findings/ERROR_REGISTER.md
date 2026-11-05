@@ -330,3 +330,216 @@ paper's numbers". *Source:* `README.md`.
 - `findings/AGENTIC_RUN_ANATOMY.md` Part 5 records two places where the week-3 analysis is out of
   date. Those are corrections to a write-up rather than errors in a result, and are not repeated
   here.
+
+---
+
+## Four entries added in week 8
+
+**1.3 · A detector that read logs instead of products reported absence while the product
+existed.** `41_jax_cache.sbatch` decided whether JAX compilation caching had engaged by grepping
+each `generate.log` for the string `jax`. It reported that no log mentioned jax, in the same run
+that wrote a 928 KB compilation cache to disk. The text was never the evidence; the cache file was.
+A grep over a log tests whether a program chose to narrate something, which is a different question
+from whether the program did it. *Source:* `tools/fixed_cost/41_jax_cache.sbatch`, and the cache
+file count recorded in `tools/fixed_cost/raw/jaxcache_11512852.out`. *Status:* closed — the script
+now counts files in the cache directory, and the finding was pushed with the warning attached.
+
+**1.4 · A column name that does not exist reads as a failed test.** The archival script counted
+passing sequences with `row.get('pass')` against a CSV whose column is `_pass`. Every lookup
+returned `None`, every sequence scored as not passing, and all ten target-method categories came
+back at zero. The script did not error; a missing key and a failed test are the same value to it.
+This is §1.1 again in a different tool, and it is the third instance of the same shape in this
+project. *Source:* `tools/archive_tm_matrix.py`. *Status:* closed, and the script now checks its
+derived counts against the committed `unique_successes.csv` and exits non-zero on any mismatch,
+so the same failure cannot pass silently a fourth time.
+
+**3.9 · A per-invocation cost measured on one machine, compared against a number from another
+machine, produced a published attribution that was wrong.** Commit `281dc85e` reported that
+generate invocations in week 8 cost two to three times what week 6 recorded, and attributed the
+difference to the software environment, naming `hw6run/env/.venv` as a separate build. The same
+venv on a different compute node landed inside week 6's own range, which the environment
+explanation cannot produce. The real variable was the node. With configuration held fixed, d4055
+costs roughly twice d4053, and week 6's comparison run had itself been on d4053, so the comparison
+was machine against machine from the start. The direction confirms it: the arm doing more work was
+the fast one, which a slow environment cannot explain. *Source:* `findings/
+CAN_AMORTIZE_PER_PAIR_COST.md`, and the by-node table in `tools/fixed_cost/by_node.py`.
+*Status:* closed by `b418aeed`, whose subject line states that `281dc85e` had it wrong.
+
+**3.10 · No measurement this project has taken was taken on an idle machine.** `sinfo` reports
+every node used this week as `mixed`, and one job printed its own node's queue at startup and found
+six other users' jobs sharing it, seven GPUs between them. Allocating one GPU does not allocate the
+machine. Cross-node reproducibility of a single-invocation timing is no better than a factor of
+two, which is larger than most of the effects this project has tried to measure with such timings.
+*Source:* `tools/fixed_cost/raw/nodecfg_11513040.out`. *Status:* open and not closable — it is a
+property of a shared cluster, and the response is in R3 below rather than a fix.
+
+---
+
+## Recommendations: detecting these errors, and what to do about each
+
+The register categorizes its entries according to cause and not symptom, and the recommendations
+must do the same, because a check which can detect one cause is blind to the others. A hash check
+would not have detected the silent zeroes, and a filesystem audit would have missed the inherited
+defaults. These six types err in six different ways, and a team which deploys a single detection
+mechanism and considers the problem solved is doomed to fail in five out of six.
+
+There is one piece of encouraging news hiding beneath this list, and it merits stating before the
+recommendations follow. Every entry in the register has been discovered, and none of them has been
+uncovered in a general-purpose audit, because this project has not yet received one. Each one has
+been uncovered by a single individual looking into a specific file for a specific purpose, usually
+in the course of just minutes. What follows is an effort to state what this particular look
+consisted of, in a way that an individual performing a similar task could do deliberately instead
+of inadvertently.
+
+### R1 · Make absence an error, never a value
+
+A lookup which returns negative and a measurement of zero are the same in almost any programming
+language, and this project has now produced four examples of the confusion. A glob statement which
+reached two levels up from its target reported that no tools had produced anything for two days
+while ninety-five structures existed on disk. A summary file stated five out of fifteen pairs were
+empty relative to two other files in the same directory, both containing full data for them. A
+detector which grepped a log file for a word concluded that the work had not been done in a
+process which had left its product on disk. A script which read a non-existent column reported
+that every sequence had failed.
+
+The solution in all of these cases is to render absence noisy. Any code that performs a search
+ought to output whatever it searched for, and a zero that arrives without a record of the search
+is not a measurement and should not be recorded as one. A strong version of the same rule is to
+test for presence rather than absence: to count the files produced by a process instead of
+grepping its log file for a claim that it produced them. Products constitute evidence; narrative
+does not.
+
+*The cheapest version:* run the detector once against input you have independently confirmed is
+non-empty, and require a non-zero answer before you trust a zero from it. §1.1's control case is
+`30_score_designs.sbatch`, which looked in three wrong places, printed all three and exited 10. It
+was just as wrong as the monitoring board and cost nothing, because it refused to answer.
+
+### R2 · Verify the quantity a setting actually produces, on a pilot, before committing compute
+
+Any agent on this project takes two files it was told to read, and then adopts a whole repository
+of settings nobody ever read. Three entries of this type have been found by three people working
+independently, which says less about how thoroughly they searched than it says about the density
+of the category, and the search has never been systematic. Their consequences are not
+insignificant. One unexamined default caused three processes between seventeen and eighty-one
+times their required amount of work, and then to fail at the walltime, wasting six GPU hours.
+
+Documentation is not evidence of operation, and this project possesses a documented constant wrong
+by more than a factor of two to prove it. The settings of importance are those converting what you
+request to what you will be charged for, and each of them must be checked once rather than read.
+The same pilot also answers a question that the configuration file itself cannot answer: what the
+scheduler really allotted, as opposed to what the job script requested.
+
+*The cheapest version:* a ten-minute job at the smallest viable size that prints how many
+candidates were emitted, how many were scored, and what the scheduler actually allocated. Against
+§2.1 that job would have cost minutes and saved 6.02 GPU-hours; against §2.3 it would have shown a
+GPU allocated to a job whose header read "CPU-ONLY, zero GPU-hours".
+
+### R3 · Give every number a unit and an instrument, and never compare across machines
+
+This is the largest category in the register, and the one week eight added most to. The entries
+have little in common on the surface, ranging from a timezone miscalculation to a transfer which
+altered line endings but preserved file size, but they have a great deal in common in terms of
+structure. A number has been produced by an instrument under certain conditions, and then it
+travels to a planning document, results table or paper without either instrument or conditions
+travelling along with it. A single column in this project contains two different quantities under
+the same heading, and a reader comparing it to another table sees a contradiction where there is
+only a units difference.
+
+The worst traveling conditions are those nobody remembers to measure. And on a shared cluster, the
+machine is first among them. The time of execution is not a property of the program. It is a
+property of this particular program executed on this particular computer when other people were
+running whatever was left to run. Two machines of the same kind varied by a factor of two in their
+identical performance on identical tasks this week, and this variation is greater than most of the
+effects our project has attempted to measure by timing things. Such a figure needs to name its
+computer and should not be relied on elsewhere.
+
+*The cheapest version:* when two arms must be compared, run them interleaved inside one job on one
+machine rather than as two jobs. Entry 3.9 is what the alternative produces, and the interleaved
+version of the same measurement recovered the real effect — the reward model costs 21 seconds per
+invocation — which the cross-job comparison had buried under a node difference of 68 seconds and
+reported with the sign reversed.
+
+### R4 · Check the instruction against the artifact, not only the execution
+
+The best example of something having gone wrong within the project's scope is one of the runs
+where the agent did everything correctly. It was informed that a brief had been updated and had to
+scale the run accordingly. It checked before acting, found the hash unchanged, found the
+modification time earlier than its own first read, cited the two sentences in the brief that
+forbade exactly the widening of the scope being asked for, proceeded under the instruction anyway,
+and recorded itself as no longer conformant with results not comparable to a conformant run.
+
+An automated error-finding tool built to analyze the execution process would find the run
+perfectly clean, which is the point. The correct execution of an incorrect instruction is
+completely indistinguishable from the correct execution of a right one in the results table, and
+the difference lies solely in the instruction. Any tooling built from this register must do more
+than verify whether the instruction was followed; it needs to compare what was asked against the
+artifact that instruction refers to. The procedure of doing so is inexpensive, and the run in
+question provides an entire example of it.
+
+*The cheapest version:* hash every input brief when the run starts and keep the hash. When anyone
+says a brief has changed, compare the hash and the modification time against the time the run read
+it, and report the comparison before acting. §4.1 is the whole procedure already working.
+
+### R5 · Report the distance from your data to every threshold you chose
+
+Two entries in the register contain information about an analysis choice altering an answer.
+Changing one tool for analyzing structural clustering for another reversed the ranking of two
+methods on a target. All unique-design counts in the project are conditional on a threshold chosen
+by the author of the experiment without a sensitivity analysis, and changing the threshold would
+have changed all the counts and possibly the ranking of the methods too. These are not execution
+errors. Nothing has been run improperly, and nothing has changed within the experiment itself.
+What has changed is the conclusion drawn from it.
+
+Two habits cover most of this category. Provide the quantity independent of the choice alongside
+the one dependent on it, which the register already does by providing both raw counts and the
+collapsed ones. And then provide how close your data is to the threshold you picked, because a
+conclusion based on a value four ten-thousandths of a unit away from a cutoff is a quite different
+claim from a one based on a value farther from the cutoff, and the two are indistinguishable in a
+results table with just a count printed.
+
+*The cheapest version:* for each threshold, print the nearest value on either side of it. On the
+archived TM-score matrix this is one extra column, and it is what revealed that IFNAR2's count of
+two unique designs turns on a single pair at 0.4996 against a cutoff of 0.5000.
+
+### R6 · Write the limits before the compute, not after
+
+This last category contains the kind of mistake no tooling helps with. Two out of three baselines
+are optimized against the same structure predictor as used to assess them, which means that a
+comparison involving them cannot answer the questions requiring a held-out evaluator. The finding
+that the best method depends on target difficulty rests on a single hard target and a reversal
+observed once. Blinding of the process is impossible according to the instructions, as the agent
+is asked to clone a repository containing the name of the source paper in its first line. There is
+nothing that can be fixed by execution here, and no audits would spot them because there is
+nothing wrong.
+
+Whether a limits section would help depends on when it was written. Written after the results have
+been produced, it would seem like a hedge, and it is also written by someone knowing about the
+inconvenient limitations discovered in the course of producing those results. Written prior to
+committing any compute to experiments, the same list becomes a design document, and it may still
+affect what would be run. This project has both, and the one written first is the only document in
+it whose claims would not need to be revised.
+
+*The cheapest version:* one document, written before any job is submitted, listing what the planned
+comparison will not be able to answer. `PREMISE_CRITIQUE.md` is that document for this project, and
+none of its claims has needed revising since.
+
+---
+
+## What generalises beyond this project
+
+One thing more useful than anything else that could be learned from this register is the thing
+that is not there. Nothing was invented. For every number recomputed independently, none turned
+out to be fabricated, and the runs report even more than is required from them in terms of listing
+all the things that their authors could not have verified independently. The failure mode of this
+project is an agent executing correctly something that was incorrect, and a tooling reporting the
+absence of something as a zero count. The two need opposite reactions, and a team coming in with
+fabrication as the model will look in the wrong place.
+
+Secondly, one should keep in mind that the checking is very cheap. Each and every suggestion
+described above can be performed by taking only a couple of minutes from computer time or by
+writing just a little bit of code. All of these checks have to be made before the actual
+processing takes place. Mistakes identified by these checks include wasted GPU-hours, wrong
+numbers in planning documents, a published attribution that had to be retracted and in one case,
+two days during which it was said that the tool did not produce anything when the results were
+right there on the disk. The asymmetry is the argument. None of these checks is interesting, and
+that is why none of them was run.
