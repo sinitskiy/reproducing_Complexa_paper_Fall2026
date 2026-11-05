@@ -81,11 +81,11 @@ in completion order.}}
 \todo{Be explicit about what ``confirmed'' means here --- same direction, same
 magnitude, or same ranking --- before using the word.}
 
-A different method won on each target: \real{steered resampling on TrkA,
-independent sampling on IFNAR2, and beam search on VEGFA}. Independent
-sampling degraded monotonically with target difficulty, ranking
-\real{second, first, then fourth of five} as the targets got harder
-(Table~\ref{tab:r2_claims}).
+A different method won on each target: \real{steered resampling on TrkA
+(13 unique designs), independent sampling on IFNAR2 (17), and beam search on
+VEGFA (3)} (Fig.~\ref{fig:r2_science}, Table~\ref{tab:r2_claims}).
+Independent sampling degraded with target difficulty, ranking \real{second on
+TrkA, first on IFNAR2, and fourth of five on VEGFA} as the targets got harder.
 
 Guided search re-found a single structural basin. On IFNAR2, beam search
 produced \real{36} raw successes that collapsed to \real{9} unique designs,
@@ -93,38 +93,117 @@ while independent sampling produced \real{17} that stayed \real{17} --- not one
 near-duplicate. \todo{Give the clustering method and threshold here or cite
 Methods.}
 
-\todo{What is questioned, and on what evidence. Separate ``we measured
-something different'' from ``we could not measure it at all''.} The reference
-study reported \tbd; we obtained \tbd{} under \todo{which filter thresholds}.
+Against the reference study's own reported counts, our run recovered a
+substantial fraction of its unique successes while spending far less
+(Fig.~\ref{fig:r2_published}). On TrkA we obtained \real{13} unique designs
+against the study's \real{25}, on IFNAR2 \real{17} against \real{51}, and on
+VEGFA \real{3} against \real{5}, at \real{0.60}, \real{0.91} and \real{1.02}
+GPU-hours respectively. On native sequences the VEGFA comparison reverses:
+\real{4} against the study's \real{1}.
+
+These are not matched budgets, and the comparison has a second limit we cannot
+remove from published material. The study reports per-method search results
+only as plots \real{(its Figures~7, 21 and 22)}; no numeric table for them
+appears anywhere in the paper, so a curve-level comparison per search method
+is not constructible from reported numbers. \todo{Decide whether to digitise
+those figures --- week 8 §2.4 --- or to state the limitation and stop here.}
+
+\runin{What this comparison will look like when the run is finished.}
+The figures above come from an interim run and are reported here to fix the
+shape of the result, not its values. Table~\ref{tab:scope} states what that
+run covers against what the study covers, and what the final run is intended
+to add. \todo{Confirm the planned column against the group's compute
+allocation before this is circulated --- every entry in it is an intention,
+not a commitment.}
+
+\begin{table}[t]
+\centering
+\caption{\todo{Caption stating what the interim run establishes and what it
+cannot.} The first column is measured from
+\texttt{runs/2026-10-25-opus5-complexa-v4}; the second is planned and nothing
+in it has been run; the third is the reference study's own scope, from its
+Appendix~I.6 and Table~10.}
+\label{tab:scope}
+\small
+\begin{tabular}{lll l}
+\toprule
+ & This draft & Final run & Study \\
+\midrule
+Targets          & \real{3 of 19}   & \tbd & \real{19}       \\
+\quad easy       & \real{2}         & \tbd & \real{12}       \\
+\quad hard       & \real{1}         & \tbd & \real{7}        \\
+Search methods   & \real{5 of 5}    & \tbd & \real{5}        \\
+Seeds per pair   & \real{1}         & \tbd & \todo{n/s}      \\
+GPU-h per method & \real{0.60--1.06} & \tbd & \real{$\le$16 / 32} \\
+Per-method curve & \real{no}        & \tbd & \real{plots only} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[t]
 \centering
 \caption{\todo{Caption stating which claims reproduced and which did not.}
-Methods are ranked by successful designs per target, 1 being best of five.
-Entries without a figure are not yet measured.}
+Methods are ranked by unique successful designs per target, 1 being best of
+five. Successes are the winning method's endpoint. All figures from
+\texttt{runs/2026-10-25-opus5-complexa-v4}, ProteinMPNN-redesign sequences.}
 \label{tab:r2_claims}
 \small
 \begin{tabular}{llcc}
 \toprule
 Target & Winning method & Indep.\ rank & Successes \\
 \midrule
-TrkA   & \real{steered resampling} & \real{2} & \tbd     \\
+TrkA   & \real{steered resampling} & \real{2} & \real{13} \\
 IFNAR2 & \real{independent}        & \real{1} & \real{17} \\
-VEGFA  & \real{beam search}        & \real{4} & \tbd     \\
+VEGFA  & \real{beam search}        & \real{4} & \real{3}  \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\todo{\rule{\columnwidth}{4.5cm}}
-% \includegraphics[width=\columnwidth]{fig2.pdf}
-\caption{\todo{Fig.~2. General statement on what reproduced and what did not.
-(a) \ldots{} (b) \ldots{} Candidates: success count per (target, method);
-compute curve per method; raw vs.\ unique design counts; method rank against
-target difficulty.}}
+\includegraphics[width=\textwidth]{fig2.pdf}
+\caption{No single search method wins across targets, and the ordering
+changes with target difficulty. Each line is one inference-time search
+method; the vertical axis counts unique successful designs after structural
+clustering, and the horizontal axis is the GPU-hours charged to that method
+in completion order, including failed and cancelled allocations. Only the
+filled endpoint of each line sits at a measured GPU-hour value, taken from
+\texttt{sacct}; the intermediate points carry real success counts but have
+their horizontal position assigned by spreading each job's total GPU-hours
+uniformly across its chunks, so the lines show where a method finished
+rather than the path it took. (a) On TrkA, steered resampling reached 13
+unique designs against
+7 for independent sampling. (b) On IFNAR2, independent sampling led with 17,
+and beam search --- which produced the most raw successes of any method ---
+collapsed to 9 after clustering. (c) On VEGFA, the hard target, every method
+stayed in single digits and beam search led with 3. Sequences are the
+ProteinMPNN-redesign set; one seed per (target, method) pair.
+\todo{Add panel letters to the figure itself, and state the clustering
+threshold here or in Methods.}}
 \label{fig:r2_science}
-\end{figure}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3.pdf}
+\caption{Our run recovers a substantial share of the reference study's
+reported unique successes at a small fraction of its inference budget, but
+the two sides are not matched and must not be read as a head-to-head. Blue
+bars are the study's reported counts for Proteina-Complexa, transcribed from
+its Appendix~I.5 Table~10, which is a \emph{generative base-model} benchmark
+at 200 samples per target with no compute figure reported. Orange bars are
+the best-performing search method in our run at the measured GPU-hours
+printed beneath each count. The study's own search budget is up to 16
+GPU-hours for easy targets and 32 for hard ones, against the 0.60--1.06
+GPU-hours per method our run spent, so the orange bars sit at roughly
+3--7\% of that allowance. (a) Under ProteinMPNN redesign our counts are
+lower on all three targets. (b) Under native sequences the hard target
+reverses, with 4 unique designs against the study's 1. A per-search-method
+comparison is not shown because the study reports those results only as
+plots, with no numeric table in the paper.
+\todo{Add panel letters to the figure itself.}}
+\label{fig:r2_published}
+\end{figure*}
 
 % ---------------------------------------------------------------------------
 % R3
