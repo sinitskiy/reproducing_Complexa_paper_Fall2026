@@ -9,7 +9,7 @@ Claimed by: Jiahe Cao (up to 2 students)
 Prepare materials for the literature review 
 Claimed by: ... (up to 4 students)
 
-** Result 3: Claimed by: Poornima Tagaram ** —
+Result 3: Claimed by: Poornima Tagaram —
 CI group never responded, researched independently instead (Google Scholar
 + arXiv + bioRxiv). 22 sources for Result 3 (cheaper model matched a more
 expensive one), added to analysis/bibliography.bib and
