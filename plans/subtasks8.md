@@ -9,11 +9,11 @@ Claimed by: Jiahe Cao (up to 2 students)
 Prepare materials for the literature review 
 Claimed by: ... (up to 4 students)
 
-Prepare materials for the literature review Claimed by: Poornima Tagaram —
+** Result 3: Claimed by: Poornima Tagaram ** —
 CI group never responded, researched independently instead (Google Scholar
 + arXiv + bioRxiv). 22 sources for Result 3 (cheaper model matched a more
 expensive one), added to analysis/bibliography.bib and
-analysis/previous_literature.md. Done.
+analysis/previous_literature.md. A cheaper base model (Sonnet 5.5) matched a more expensive one (Opus 5) on this task. Done.
 
 
 Plan figures for the Results section
