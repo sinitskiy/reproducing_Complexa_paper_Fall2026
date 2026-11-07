@@ -48,8 +48,10 @@ Only what is in the repository and attributable to a run.
 independently instead (Google Scholar, arXiv, bioRxiv — not just a single
 AI pass, per the task instructions). Covered Result 3 (a cheaper model,
 Sonnet 5.5, matched a more expensive one, Opus 5). 22 sources added to
-analysis/bibliography.bib and analysis/previous_literature.md. Done.
-Status also mirrored in plans/subtasks8.md, the live tracker.
+analysis/bibliography.bib and analysis/previous_literature.md. 
+Status also mirrored in plans/subtasks8.md, the live tracker.**Done.**
+
+
 **Claimed by:** Poornima Tagaram 
 
 ### 2.4 Compare our curves against the paper's appendix figure
