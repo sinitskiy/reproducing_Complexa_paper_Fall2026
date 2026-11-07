@@ -44,12 +44,13 @@ Only what is in the repository and attributable to a run.
 
 ### 2.3 Literature review, with the CI group
 
-  ### Result -3 ** Claimed by:** Poornima Tagaram — CI group never responded, so I researched
+**Result - 3**  I researched
 independently instead (Google Scholar, arXiv, bioRxiv — not just a single
 AI pass, per the task instructions). Covered Result 3 (a cheaper model,
 Sonnet 5.5, matched a more expensive one, Opus 5). 22 sources added to
 analysis/bibliography.bib and analysis/previous_literature.md. Done.
 Status also mirrored in plans/subtasks8.md, the live tracker.
+**Claimed by:** Poornima Tagaram 
 
 ### 2.4 Compare our curves against the paper's appendix figure
 
