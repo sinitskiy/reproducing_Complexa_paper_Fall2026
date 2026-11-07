@@ -44,11 +44,12 @@ Only what is in the repository and attributable to a run.
 
 ### 2.3 Literature review, with the CI group
 
-They run their CI agent over the field; we convert the report into a literature review. Open the
-channel early in the week, since we cannot convert a report we do not have.
-
-**Claimed by:** Poornima Tagaram — reached out to the CI group for their
-report; waiting on it before drafting the literature review section.
+  ### Result -3 ** Claimed by:** Poornima Tagaram — CI group never responded, so I researched
+independently instead (Google Scholar, arXiv, bioRxiv — not just a single
+AI pass, per the task instructions). Covered Result 3 (a cheaper model,
+Sonnet 5.5, matched a more expensive one, Opus 5). 22 sources added to
+analysis/bibliography.bib and analysis/previous_literature.md. Done.
+Status also mirrored in plans/subtasks8.md, the live tracker.
 
 ### 2.4 Compare our curves against the paper's appendix figure
 
