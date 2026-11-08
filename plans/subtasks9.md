@@ -4,7 +4,7 @@
 
 2. Split step-by-step-manual.md into 3 pieces (and move images correspondingly). Claimed by: 
 
-3. Correct instructions on the Evaluation pipeline. Claimed by: 
+3. Correct instructions on the Evaluation pipeline. Claimed by: Jiahe Cao
 
 # Other subtasks
 
