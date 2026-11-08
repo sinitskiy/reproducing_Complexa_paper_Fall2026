@@ -1,10 +1,15 @@
 # Top priority subtasks (some other subtasks depend on them)
 
-Split AGENTS.md into 5 pieces. Claimed by: 
+1. Split AGENTS.md into 5 pieces. Claimed by: 
 
-Split step-by-step-manual.md into 3 pieces (and move images correspondingly). Claimed by: 
+2. Split step-by-step-manual.md into 3 pieces (and move images correspondingly). Claimed by: 
 
-Correct instructions on the Evaluation pipeline. Claimed by: 
+3. Correct instructions on the Evaluation pipeline. Claimed by: 
 
 # Other subtasks
-to be published later
+
+4. Visualize in 3D the best antibodies generated so far and record instructions on how-to-do it
+
+5. Manually (without AI) check the scores for the best antibodies and check clustering, record instructions on how-to-do it
+
+more subtasks to be published later, after subtasks 1-3 are done
