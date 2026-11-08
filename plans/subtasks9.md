@@ -2,7 +2,7 @@
 
 1. Split AGENTS.md into 5 pieces. Claimed by: 
 
-2. Split step-by-step-manual.md into 3 pieces (and move images correspondingly). Claimed by: 
+2. Split step-by-step-manual.md into 3 pieces (and move images correspondingly). Claimed by: kinshuk singh
 
 3. Correct instructions on the Evaluation pipeline. Claimed by: Jiahe Cao
 
