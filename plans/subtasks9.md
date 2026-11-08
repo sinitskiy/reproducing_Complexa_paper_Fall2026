@@ -1,6 +1,6 @@
 # Top priority subtasks (some other subtasks depend on them)
 
-1. Split AGENTS.md into 5 pieces. Claimed by: 
+1. Split AGENTS.md into 5 pieces. Claimed by: Thaneesh Shanand
 
 2. Split step-by-step-manual.md into 3 pieces (and move images correspondingly). Claimed by: kinshuk singh
 
