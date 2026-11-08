@@ -101,7 +101,7 @@ surfaces deep inside a running job, after queueing, not at submit time. Note: Ex
 `courses-gpu` partition pairs the longest walltime (24h) with the oldest cards (P100/V100) in the
 same queue — the convenient option is also the incompatible one.
 
-*Evidence: `agenticAI_with_GPUs/compute/RUNBOOK_hpc.md` §2; `AGENTS_gpu_section.md`.*
+*Evidence: `agenticAI_with_GPUs/compute/RUNBOOK_hpc.md` §2; `AGENTS_hpc.md`.*
 
 ### S4. Measure VRAM on the smallest unit first, logged with its precision
 

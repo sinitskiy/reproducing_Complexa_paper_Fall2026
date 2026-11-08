@@ -121,7 +121,7 @@ def main() -> int:
     ap.add_argument("--dest", type=Path, required=True)
     ap.add_argument("--records", type=Path, default=Path("eval/out/records"))
     ap.add_argument("--workspace", type=Path, default=None,
-                    help="the agent's working directory, holding AGENTS.md and "
+                    help="the agent's working directory, holding AGENTS_project.md and "
                          "its connector copy. Without it the record has no "
                          "identity and no trace can be matched to the run.")
     ap.add_argument("--connector", type=Path, default=None,

@@ -26,7 +26,7 @@ artifacts it produced.
 
 ```mermaid
 flowchart LR
-    B["<b>Brief</b><br/>AGENTS.md<br/>instruction + guardrails"] --> A["<b>Agent</b><br/>Claude / GPT / Gemini<br/>via Claude Code"]
+    B["<b>Brief</b><br/>AGENTS_project.md + PROJECT.md<br/>+ shared AGENTS_*.md<br/>instruction + guardrails"] --> A["<b>Agent</b><br/>Claude / GPT / Gemini<br/>via Claude Code"]
     A --> P["<b>Execution</b><br/>preflight · stage weights<br/>sample · search · fold<br/>score · cluster"]
     P --> E["<b>Evaluation</b><br/>rerun for stability<br/>compare search algorithms<br/>compare hyperparameters"]
     E -.->|revise the brief| B
@@ -48,7 +48,8 @@ better instruction would have prevented.
 
 | Path | What it holds |
 |---|---|
-| `AGENTS.md` | The full task specification: 19 targets, 5 search categories, 3 baselines |
+| `PROJECT.md` | The science: 19 targets, 5 search categories, 3 baselines, success criteria, compute ceiling |
+| `AGENTS_project.md` | This project's computational instructions, and the index to the shared brief files in the submodule |
 | `Smoke_test_AGENTS.md` | Reduced brief with 1 target, 1 category, 2 GPU-hour ceiling |
 | `Complete_run_AGENTS.md` | Scoped brief with 3 targets, 5 categories, 30 GPU-hour ceiling, baselines deferred |
 | `SURVIVAL_GUARDRAILS.md` | Rules that keep a run alive (quota, hardware attestation, GPU model, ledger) |
@@ -56,8 +57,8 @@ better instruction would have prevented.
 | `AGENTIC_RUN_ANATOMY.md` | Anatomy of a run and where they break |
 | `EVALUATION_PROTOCOL.md` | The scientific scoring pipeline (ipAE / pLDDT / scRMSD / clustering) |
 | `PREMISE_CRITIQUE.md` | Standing critique of the experiment's own premise |
-| `runs/` | One directory per attempt, holding the brief as issued, artifacts, report, review |
-| `agenticAI_with_GPUs/` | Submodule holding the HPC connector that reaches NEU Explorer over SSH |
+| `runs/` | One directory per attempt, holding the brief as issued, artifacts, report, review. These name `AGENTS.md` because that is what they were issued; they are not updated |
+| `agenticAI_with_GPUs/` | Submodule holding the HPC connector and the shared brief files (`AGENTS_general.md`, `AGENTS_gpu.md`, `AGENTS_hpc.md`, `AGENTS_aws.md`) |
 | `subtasks3.md`, `subtasks4.md` | Weekly plans and who claimed what |
 
 Each run directory follows the same shape: a `README.md` summarising it, the agent's own report
