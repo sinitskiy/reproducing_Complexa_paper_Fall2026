@@ -2,7 +2,8 @@
 <!-- Operator note. Computational instructions specific to this project.
      The bio/chem scope of the work is in PROJECT.md, not here.
      Split out of this repository's AGENTS.md (agents-v6, 2026-11-04).
-     Text carried from that file is unchanged. -->
+     Text carried from that file is unchanged except the brief_sha256 row,
+     which named a file the split removes. -->
 
 # Takeda project: computational instructions
 
@@ -44,6 +45,12 @@ as the work happens, and write the curve with it. Do not write your own ledger, 
 curve plotter in its place: a curve assembled any other way cannot be put on the same axis as
 another run's.
 
+### Reaching `emit`: Explorer and Slurm only
+
+**Everything in this subsection is backend-specific.** The contract below it is not. On a backend
+with no Slurm scheduler, `emit` as staged has no equivalent yet: report that and stop rather than
+inventing one.
+
 `emit` is one Python module, standard library only, which the operator stages to the cluster before
 the run at `$HPC_PROJECT_DIR/lib/emit.py` (default `$HOME/hpcjobs/lib/`). Its docstring is the
 reference; read it there. If it is not there, report that and stop rather than writing a substitute.
@@ -59,6 +66,12 @@ export RUN_DIR="${HPC_PROJECT_DIR:-$HOME/hpcjobs}/runs/$RUN_ID"
 **One `RUN_ID` for the whole run**, not one per job, chosen once and recorded in your report — it
 is what groups your jobs into one run, and what the operator uses to collect them. `connector.py
 submit` exports only `HPC_PROJECT_DIR`, so a script that omits these fails at the first record.
+
+### What to record
+
+Four places below name Slurm directly, because `emit` reads `SLURM_JOB_ID` itself and takes a
+job's cost from `sacct`: the `design` and `job_cost` rows of the table, and the two sentences
+after it about when to record a cost. Everything else here is true of any backend.
 
 ```python
 import emit
