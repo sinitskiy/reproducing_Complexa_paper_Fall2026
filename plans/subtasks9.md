@@ -8,8 +8,8 @@
 
 # Other subtasks
 
-4. Visualize in 3D the best antibodies generated so far and record instructions on how-to-do it
+4. Visualize in 3D the best antibodies generated so far and record instructions on how-to-do it. Claimed by: 
 
-5. Manually (without AI) check the scores for the best antibodies and check clustering, record instructions on how-to-do it
+5. Manually (without AI) check the scores for the best antibodies and check clustering, record instructions on how-to-do it. Claimed by: 
 
 more subtasks to be published later, after subtasks 1-3 are done
