@@ -72,7 +72,7 @@ JOBDIR=$BASE/chunks/$JOB
 mkdir -p "$JOBDIR"
 
 export PYTHONUNBUFFERED=1
-export XLA_PYTHON_CLIENT_PREALLOCATE=false      # JAX and torch share one GPU (AGENTS.md)
+export XLA_PYTHON_CLIENT_PREALLOCATE=false      # JAX and torch share one GPU (AGENTS_gpu.md)
 export HF_HOME=/scratch/$USER/hf PIP_CACHE_DIR=/scratch/$USER/pip TORCH_HOME=/scratch/$USER/torch
 export WANDB_MODE=disabled
 
