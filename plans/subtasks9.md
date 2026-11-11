@@ -14,7 +14,7 @@
 
 6. Update the Explorer login instructions for the new SSH policy. Claimed by: Venkat Neelraj Nitta
 
-7. Analyze errors from my run (ref0_2026-11-06) and improve instructions for AI. Claimed by:
+7. Analyze errors from my run (ref0_2026-11-06) and improve instructions for AI. Claimed by: Poornima Tagaram
 
 8. Run the latest version with Sonnet 5.5 Extra High. Claimed by:
 
