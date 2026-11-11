@@ -6,6 +6,7 @@
 
 3. Correct instructions on the Evaluation pipeline. Claimed by: Jiahe Cao
 
+# Next priority
 
 4. Visualize in 3D the best antibodies generated so far and record instructions on how-to-do it. Claimed by: Venkat Neelraj Nitta
 
@@ -13,4 +14,10 @@
 
 6. Update the Explorer login instructions for the new SSH policy. Claimed by: Venkat Neelraj Nitta
 
-more subtasks to be published later, after subtasks 1-3 are done
+7. Analyze errors from my run (ref0_2026-11-06) and improve instructions for AI. Claimed by:
+
+8. Run the latest version with Sonnet 5.5 Extra High. Claimed by:
+
+9. Implement the AWS option instead of the HPC Explorer (maybe 2 AI students working together). Claimed by: 
+
+*more subtasks to be published later; remind me if I don't publish them on time*
