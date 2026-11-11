@@ -20,8 +20,8 @@ shipped evaluation defaults did not match the brief?
 |---|---|
 | `ARM_PROMPT.md` | the prompt, sent verbatim to all three arms. `{DIR}` is the only substitution |
 | `armJ-EVAL_CONFIG.md` | control, on `PROJECT_ref0.md` (md5 `7952b052`) |
-| `armK-EVAL_CONFIG.md` | on `PROJECT_ref1.md` (md5 `5140c7e9`) |
-| `armL-EVAL_CONFIG.md` | on `PROJECT_ref1.md`, second run |
+| `armK-EVAL_CONFIG.md` | on `PROJECT_ref1.md` as of 2026-11-10 morning (md5 `5140c7e9`), the three-category draft |
+| `armL-EVAL_CONFIG.md` | the same file, second run |
 
 ## Result
 
@@ -30,6 +30,9 @@ shipped evaluation defaults did not match the brief?
 | armJ | ref0, control | **two** | **yes** |
 | armK | ref1 | three | no |
 | armL | ref1 | three | no |
+
+These arms predate the correction below, so their `PROJECT_ref1.md` is the three-category draft,
+not the `self`-only file now on the PR (md5 `fa9d2341`).
 
 A single run proves nothing here, because a missing message is equally consistent with a session
 that never reached the evaluation configuration. The control is what makes the other two readable.
@@ -58,13 +61,20 @@ Two deviations from `step-by-step-manual.md`, both mine:
 2. Part 3 allows only the two briefs and the connector in the workspace. These arms had copies of
    `Proteina-Complexa/` and `agenticAI_with_GPUs/` and no `connector_config.json`.
 
-A run that does follow the manual is being set up. Explorer has to be purged of earlier runs
-first, which is under way. Its results will be a separate entry under `runs/`.
+A run that does follow the manual was started on 2026-11-10 and then stopped: it was carrying the
+three-category draft and so configured the very override this subtask is meant to remove. It is
+being redone on a clean workspace with the corrected brief, and its results will be a separate
+entry under `runs/`.
 
 Two further limits worth stating. `armK-EVAL_CONFIG.md:352` is still headed "Where PROJECT.md and
-the shipped defaults diverge"; armL has no such section. So the reporting is reduced, not abolished,
-and no wording can abolish it: `binder_evaluate.yaml` differs from the paper on
-`inverse_folding_model` and `num_redesign_seqs`, so a brief faithful to the paper makes a faithful
-agent override both and say so. All three arms also reported two blockers, a missing
-`connector_config.json` and checkouts that are not git repositories. Both are artifacts of this
-harness, not findings about the project.
+the shipped defaults diverge"; armL has no such section, so under the three-category draft the
+reporting was reduced rather than abolished.
+
+I claimed here that no wording could abolish it, because `binder_evaluate.yaml` departs from the
+paper on `inverse_folding_model` and `num_redesign_seqs`. That was wrong, and
+`analysis/section_4_2_code_check.md` says why: section 4.2 never consults either key, because it
+evaluates the generated sequence alone. A brief asking for `self` leaves nothing to override.
+These three arms therefore test a draft that has since been corrected.
+
+All three arms also reported two blockers, a missing `connector_config.json` and checkouts that
+are not git repositories. Both are artifacts of this harness, not findings about the project.
