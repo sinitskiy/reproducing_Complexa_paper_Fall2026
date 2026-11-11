@@ -1,5 +1,5 @@
 Implement the AWS option instead of the HPC Explorer
-Claimed by: Srushti B Patil ?
+Claimed by: - missed this week, subtask moved to week 9
 
 
 Describe AI errors (materials for "We found several types of AI errors, and provide recommendations on how to detect and solve such errors on similar tasks")
