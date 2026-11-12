@@ -4,11 +4,15 @@
 
 2. Split step-by-step-manual.md into 3 pieces (and move images correspondingly). Claimed by: Kinshuk singh, Venkat Neelraj Nitta
 
+2a. Test run new manual after HPC policy update. Claimed by: Kevar Griffin/Jeziel Auguste
+
 3. Correct instructions on the Evaluation pipeline. Claimed by: Jiahe Cao
 
 # Next priority
 
 4. Visualize in 3D the best antibodies generated so far and record instructions on how-to-do it. Claimed by: Venkat Neelraj Nitta
+
+4a. Assist with visualization parameters for project central messaging and assess appropriate biological/scientific inputs for potential dataset. Claimed by: Kevar Griffin/Jeziel Auguste
 
 5. Manually (without AI) check the scores for the best antibodies and check clustering, record instructions on how-to-do it. Claimed by: Vishak Shashikumar
 
