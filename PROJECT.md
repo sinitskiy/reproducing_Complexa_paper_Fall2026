@@ -62,17 +62,16 @@ Identical for every method and every target. Run all of it.
 
 For each generated candidate:
 
-1. Produce 8 redesigned binder sequences via ProteinMPNN, and evaluate the model's own native
-   sequence directly with no redesign, reporting the two as separate categories. Both are required.
-2. Fold the complex using an AlphaFold2-based predictor with target templating and initial-guess
-   initialisation enabled.
-3. Score each folded result on interface predicted alignment error (ipAE), complex pLDDT (normalised to 0–1), and binder
-   self-consistency RMSD (scRMSD). Do not reuse the generation reward as your final evaluation score. Re-fold and re-score every
-   design through this full pipeline.
-4. A design counts as a success only if, for a single sequence: ipAE < 7 Å, complex pLDDT > 0.9,
-   and binder scRMSD < 1.5 Å.
-5. Collapse near-duplicate successful designs by structural similarity before counting, and
-   report the number of distinct clusters as your "the number of unique successes" figure. Use Foldseek as the clustering method.
+1. Evaluate the model's own generated sequence and nothing else. This section does no inverse
+   folding, so do not run ProteinMPNN and do not report an mpnn or mpnn_fixed category.
+2. Fold the complex with an AlphaFold2-based predictor, target templating and initial guess enabled.
+3. Score each folded result on interface predicted alignment error (ipAE), complex pLDDT
+   (normalised to 0–1), and binder self-consistency RMSD (scRMSD). Re-fold and re-score every
+   design; the generation reward is never an evaluation score.
+4. A candidate succeeds when ipAE < 7 Å, complex pLDDT > 0.9 and scRMSD < 1.5 Å all hold for
+   its sequence.
+5. Cluster the successes with Foldseek on the extracted binder chain alone, at TM-score 0.5, and
+   report the cluster count as the number of unique successes.
 
 ## Compute
 
