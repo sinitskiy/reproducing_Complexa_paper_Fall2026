@@ -318,3 +318,53 @@ Never assume a written rule in AGENTS.md was followed just because it exists. Ru
 eval/validate.py <run_dir> --require 2 and check directly for events/*.jsonl before treating
 any run as evaluation-framework-compliant, especially before using that run as the reference
 for grading or comparing future ones.
+
+---
+
+*Ritwik Mohan. Sources: analysis/evaluation_pipeline_vs_paper.md,
+analysis/section_4_2_code_check.md *
+
+---
+
+## Error 13: The complex_pLDDT column measures binder residues only, not the full complex
+
+The output column named `complex_pLDDT` is computed over binder residues alone. The source
+code comment at `community_models/colabdesign/af/loss.py:53` reads `# plddt over binder`,
+making the naming directly contradictory to what a reader would expect.
+
+Anyone applying the `> 0.9` threshold would believe they are filtering on whole-complex
+confidence, when they are actually filtering on binder-only confidence. Success counts built
+on this column are not what the brief describes.
+
+Found by reading the vendored source directly —
+`analysis/evaluation_pipeline_vs_paper.md` documents the exact line. The column name gives
+no indication of the masking.
+
+Not fixable without patching the upstream repo. The correct approach is to report the number
+under its true definition — binder-masked mean pLDDT — wherever it appears in results.
+
+Always read the source definition of any metric column before reporting it. A column named
+`complex_X` may not cover the full complex.
+
+---
+
+## Error 14: The TM-score clustering threshold is a hidden Python default, never stated in any config
+
+The 0.5 TM-score threshold used for Foldseek clustering is set only as a Python function
+default in `diversity.py:20` — `tm_threshold: float = 0.5`. No config file states it
+explicitly, so anyone reading the pipeline configs would not know what threshold was used.
+
+A reader trying to reproduce the unique-success counts would have no way to find the
+threshold without reading the source code directly. A different version of the library with
+a different default would silently change every cluster count with no visible config change.
+
+Found by reading `analysis/section_4_2_code_check.md`, which traced the threshold from the
+analyze stage back to the Python function signature.
+
+Not fixed yet — the threshold needs to be stated explicitly in the config or the brief.
+`CLUSTERING_PREREGISTRATION.md` already registers 0.5 as the correct value, so the fix is
+to pass it explicitly in the pipeline call rather than relying on the default.
+
+Always verify that clustering thresholds are explicitly declared in config files rather than
+inherited from code defaults. A threshold that only exists as a function default is invisible
+to anyone reading the configuration.
