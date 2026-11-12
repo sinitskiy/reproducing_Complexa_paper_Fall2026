@@ -1,4 +1,4 @@
-Week 9 #Subtask 5 how-to — checking scores and clustering in ref0_2026-11-06
+#Subtask 5 how-to — checking scores and clustering in ref0_2026-11-06 (week 9)
 
 Nov 12, 2026 · Vishak Shashikumar
 
