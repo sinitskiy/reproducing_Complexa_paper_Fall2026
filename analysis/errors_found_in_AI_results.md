@@ -282,3 +282,39 @@ What would produce two extra clusters is not established. Candidates I did not t
 
 **Lesson**
 Re-run the clustering command and diff against the committed output before reporting any unique count. Reading a _cluster.tsv tells you what the file says, not whether the pipeline that wrote it would say it again; a unique count is only verified once a re-run over the same input directory reproduces the same set of representatives, and the diff — not the count alone — is what shows whether it did.
+
+---
+
+*Vaibhav Yadav. Week 8, HW8B. Sources: AGENTS.md (commit history), eval/README.md,
+eval/validate.py, runs/2026-10-19-sonnet55/, runs/2026-10-25-opus5-complexa-v4/*
+
+---
+
+## Error 12: a recording rule written into AGENTS.md was never followed by any run
+
+AGENTS.md added a rule on 2026-10-20 requiring every run to record designs, scores, and job
+costs through eval/emit.py as the run happens. Checking every run created on or after that
+date, none produced any events/*.jsonl files — the structured record emit is supposed to
+write — and eval/validate.py confirms this directly ("no events under [run]... expected
+events/*.jsonl").
+
+If left unnoticed, the group would continue to believe runs are tracked through the new
+evaluation framework because the rule exists in AGENTS.md, while every actual run keeps
+reconstructing its own ad hoc tracking after the fact — which is the exact problem emit was
+built to solve. Any comparison that assumes emit records exist would find nothing to compare.
+
+Found by running eval/validate.py against the two runs created after the rule took effect
+and checking directly for an events/ directory. runs/2026-10-19-sonnet55/ predates the rule
+by one day, which is expected; runs/2026-10-25-opus5-complexa-v4/, created five days after
+the rule, also has zero emit usage, which is not expected. That run instead built its own
+separate tracking (chunks.jsonl, jobs_defined.jsonl under workspace/state/) rather than using
+emit.
+
+Not fixed. This is an adoption gap in the brief, not a bug in emit itself — the module works
+when called (eval/README.md documents a separate pilot run that called emit.design but
+skipped emit.score). No run to date has called any emit function at all.
+
+Never assume a written rule in AGENTS.md was followed just because it exists. Run
+eval/validate.py <run_dir> --require 2 and check directly for events/*.jsonl before treating
+any run as evaluation-framework-compliant, especially before using that run as the reference
+for grading or comparing future ones.
