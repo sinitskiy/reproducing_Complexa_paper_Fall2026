@@ -116,7 +116,7 @@ per-target preprocessing.
 
 ### 1.2 IFNAR2 — same shape as 1.1
 
-**Claimed by:** Vaibhav Yadav
+**Claimed by:** Vaibhav Yadav — see runs/2026-10-15-ifnar2-baselines/README.md for environment setup and debugging. Generation jobs submitted; full scoring not completed within the week-5 window.
 
 ### 1.3 VEGFA — same shape as 1.1
 
