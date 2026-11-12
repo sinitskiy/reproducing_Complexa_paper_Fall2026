@@ -230,8 +230,10 @@ Always confirm two systems use the same time zone before comparing their timesta
 ## Error 11: a reported unique-success count that the run's own clustering command does not reproduce
 
 Error 11: a reported unique-success count that the run's own clustering command does not reproduce. The committed clustering for trka_beamsearch__mpnn in run ref0_2026-11-06 reports 16 unique binders; re-running the logged Foldseek command on the committed inputs, with the run's own bundled binary, gives 14.
+
 Vishak Shashikumar. Week 9, HW9 subtask 5. Sources: agenticAI_run_ref0_2026-11-06 archive — harvest/cluster/trka_beamsearch__mpnn/{pdbs/, fsclust_cluster.tsv}, harvest/target_chains.json, env/tools/foldseek/bin/foldseek, and Claude_session_ref0_2026-11-06 session log (lines 1698, 1703, 1708, 1940, 1961, 5674–5682, 5724–5735).
-What happened
+
+**What happened**
 The cell is harvest/cluster/trka_beamsearch__mpnn in the archived run ref0_2026-11-06. Its committed fsclust_cluster.tsv holds 150 distinct members in column 2 and 16 distinct representatives in column 1, and that 16 is the unique-success count the final harvest reports for the cell. The input directory pdbs/ holds 150 binder-only PDB files, so inputs and committed output agree on the member set exactly.
 Re-running the command the session log records at lines 1698, 1703, 1708, 1940 and 1961 —
 foldseek easy-cluster <cell>/pdbs <cell>/fsclust <cell>/tmp -c 0.8 -e 0.001 --min-seq-id 0.0
@@ -263,15 +265,20 @@ committed fsclust_cluster.tsv
 The difference is one-sided. Two representatives appear in the committed file and in none of my runs; no representative appears in mine and not in theirs. The committed partition is therefore strictly finer by two clusters, splitting off:
 • 000004_job_0_n_198_id_33_beam_orig3_bm3-s0to100br0-s100to200br2-s200to300br1_mpnn_seq_4_model1
 • 000023_job_0_n_161_id_25_beam_orig0_bm3-s0to100br2-s100to200br1_mpnn_seq_2_model1
-Why it matters
+
+**Why it matters**
 A reader takes 16 as the count of structurally distinct successful binders for the project's strongest TrkA cell, and that count is the diversity claim — the number that says a design run produced variety rather than one binder found sixteen times. On the evidence in the archive the number the run's own command produces is 14, which is also what the early and v2 harvests reported for this cell; the rise to 16 in the final harvest is the part the committed artifact does not support.
 The wider consequence is not the two clusters. It is that this cell's count does not regenerate from the inputs committed beside it, and because one harvest pass wrote all ten fsclust_cluster.tsv files inside the same 70 seconds, the same check should be run on the other nine before any of those counts is treated as verified. I tested one cell, so that is scope to check, not a measured result. Success counts are unaffected — the ipAE, pLDDT and scRMSD threshold passes come from a separate path and were not re-clustered — so what is in question is diversity, not whether the designs succeeded.
-How it was found
+
+**How it was found**
 By re-running the clustering step instead of reading its output: easy-cluster four times on the committed pdbs/ directory (counts in the table above), representatives diffed against column 1 of the committed TSV, inputs confirmed identical at 150 files against 150 distinct members, and all ten cluster-file timestamps listed against the v5 commit time.
-Fixed? No
+
+**Fixed? No**
 Not fixed, and the mechanism is undetermined. Two explanations that would have made the discrepancy harmless are ruled out.
 Foldseek version. Run 4 used the Foldseek binary shipped inside the archive itself, env/tools/foldseek/bin/foldseek (169,509,520 bytes, dated 2024-05-09), on the same inputs with the same flags, and returned 14. The gap is therefore not drift between the release I installed and the one the run used.
+
 A stale committed file. All ten fsclust_cluster.tsv files under harvest/cluster/ carry timestamps inside a 70-second window, 2026-11-07 17:47:44 to 17:48:52, so they were written by a single clustering pass rather than accumulated across harvests. They all predate the v5 commit (2026-11-08T00:25Z), which means the final harvest re-clustered nothing — but that holds uniformly for all ten cells, so it does not single this cell out, and it does not account for a partition that is finer than the command produces.
 What would produce two extra clusters is not established. Candidates I did not test include a flag set other than the one logged — the v5 commit message claims single-step clustering, while the logged commands carry no --single-step-clustering — a different input set present when the file was written, or non-determinism in easy-cluster's cascaded redundancy pre-step. Which harvest version wrote this particular TSV also remains open. None of these is evidence; they are the places to look next.
-Lesson
+
+**Lesson**
 Re-run the clustering command and diff against the committed output before reporting any unique count. Reading a _cluster.tsv tells you what the file says, not whether the pipeline that wrote it would say it again; a unique count is only verified once a re-run over the same input directory reproduces the same set of representatives, and the diff — not the count alone — is what shows whether it did.
