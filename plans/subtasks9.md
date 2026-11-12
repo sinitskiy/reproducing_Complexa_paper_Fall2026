@@ -16,7 +16,7 @@
 
 7. Analyze errors from my run (ref0_2026-11-06) and improve instructions for AI. Claimed by: Poornima Tagaram
 
-8. Run the latest version with Sonnet 5.5 Extra High. Claimed by:
+8. Run the latest version with Sonnet 5.5 Extra High. Claimed by: Vaibhav Yadav
 
 9. Implement the AWS option instead of the HPC Explorer (maybe 2 AI students working together). Claimed by: Srushti Patil
 
