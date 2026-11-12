@@ -227,7 +227,7 @@ end in the report.
 
 Always confirm two systems use the same time zone before comparing their timestamps.
 
-##Error 11 — trka_beamsearch__mpnn clustering not reproducible
+## Error 11: a reported unique-success count that the run's own clustering command does not reproduce
 
 Error 11: a reported unique-success count that the run's own clustering command does not reproduce. The committed clustering for trka_beamsearch__mpnn in run ref0_2026-11-06 reports 16 unique binders; re-running the logged Foldseek command on the committed inputs, with the run's own bundled binary, gives 14.
 Vishak Shashikumar. Week 9, HW9 subtask 5. Sources: agenticAI_run_ref0_2026-11-06 archive — harvest/cluster/trka_beamsearch__mpnn/{pdbs/, fsclust_cluster.tsv}, harvest/target_chains.json, env/tools/foldseek/bin/foldseek, and Claude_session_ref0_2026-11-06 session log (lines 1698, 1703, 1708, 1940, 1961, 5674–5682, 5724–5735).
