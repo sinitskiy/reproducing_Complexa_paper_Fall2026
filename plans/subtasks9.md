@@ -6,7 +6,7 @@
 
 2a. Test run new manual after HPC policy update. Claimed by: Kevar Griffin/Jeziel Auguste
 
-3. Correct instructions on the Evaluation pipeline. Claimed by: Jiahe Cao
+3. Correct instructions on the Evaluation pipeline. Claimed by: Jiahe Cao,  Ritwik Mohan
 
 # Next priority
 
