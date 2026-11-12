@@ -18,6 +18,6 @@
 
 8. Run the latest version with Sonnet 5.5 Extra High. Claimed by:
 
-9. Implement the AWS option instead of the HPC Explorer (maybe 2 AI students working together). Claimed by: 
+9. Implement the AWS option instead of the HPC Explorer (maybe 2 AI students working together). Claimed by: Srushti Patil
 
 *more subtasks to be published later; remind me if I don't publish them on time*
