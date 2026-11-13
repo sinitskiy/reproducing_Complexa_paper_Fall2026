@@ -6,6 +6,25 @@ Compared against Anton's ref0_2026-11-06 run, using whatever ref0 data
 already exists in this repo. Round 1 is interim: one slice per method-target
 pair, one seed, and the run is not finished.
 
+## Recommendation for ref1
+Run Sonnet 5.5 Extra High, on practical grounds rather than a measured
+advantage. One interim round (2.72 of 30 GPU-hours) cannot rank models, and
+analysis/Analysis_week6.md says the same of its own single run.
+
+In round 1 the pipeline ran end to end on both targets and all three methods,
+with strict-pass designs on both, and emit.design, emit.score and emit.job_cost
+were exercised and recorded in the run folder (cluster, curve and run-end
+records are still to come); Error 12 in analysis/errors_found_in_AI_results.md
+found no earlier run recording through emit. The run was not trouble-free: one
+job failed through the run's own script, and the open findings are in
+runs/2026-11-12-sonnet55-extrahigh/KEY_FINDINGS.md. Two stage-control mistakes
+found here are proposed as brief rules S23 and S24 in agenticAI_with_GPUs PR #14,
+with main-repo PR #15 moving the submodule pin. Both are unmerged, so ref1 can
+avoid them once they land.
+
+Cost is not measured: analysis/Analysis_week6.md calls Sonnet 5.5 the cheaper
+model but records no token or dollar figures, and neither does this run.
+
 ## Caveat on comparability
 Project brief: this run's PROJECT.md is byte-identical to PROJECT_ref0.md
 (sha256 20de318f11aa2328cfad54c60196a2a4e3a4099b310b3ea404d5883971e21a1b).
