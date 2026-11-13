@@ -1,0 +1,7 @@
+pair,target,method,job_id,size,seed_gen,finals_generated,evaluated,unevaluated,elapsed_s,slice_fill_pct,gpu_hours,designs_with_a_success,seq_successes_native,seq_successes_mpnn,seq_successes_total,clusters_tm05,clusters_tm07,clusters_tm09,gen_ipae_min_A,gen_ipae_median_A,gen_ipae_max_A,generate_prestart_s,generate_inside_main_s,evaluate_4proc_s
+CD45/best_of_n,CD45,best_of_n,11841815,40,10100,40,40,0,1237,52,0.3436,1,1,0,1,1,1,1,6.63,25.63,28.45,18,724.4,475
+CD45/beam_search,CD45,beam_search,11840238,4,10110,16,16,0,1158,48,0.3217,5,5,0,5,2,2,2,5.59,7.47,17.43,103,732.34,302
+CD45/fk_steering,CD45,fk_steering,11841828,4,10120,16,16,0,1107,46,0.3075,0,0,0,0,0,0,0,7.4,9.44,21.21,67,719.03,294
+TrkA/best_of_n,TrkA,best_of_n,11840257,60,10130,60,60,0,1762,73,0.4894,20,7,44,51,15,19,20,4.01,19.5,26.75,88,916.16,680
+TrkA/beam_search,TrkA,beam_search,11841839,4,10140,16,16,0,848,35,0.2356,12,12,57,69,2,2,4,4.09,4.67,20.7,81,501.41,245
+TrkA/fk_steering,TrkA,fk_steering,11841848,4,10150,16,16,0,734,31,0.2039,14,9,61,70,4,4,5,4.89,5.99,8.67,19,502.67,200
