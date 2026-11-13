@@ -370,35 +370,36 @@ inherited from code defaults. A threshold that only exists as a function default
 to anyone reading the configuration.
 
 
-Poornima Tagaram. Week 9, HW9 subtask 7. Sources: Anton Sinitskiy — MS Teams post on the ref0_2026-11-06 run.
+---
+Poornima Tagaram. Week 9, HW9 subtask 7. Sources: Anton Sinitskiy — MS Teams post on the ref0_2026-11-06 run; AGENTS_ref0.md (survival/reporting rules).
 
 Error 15: Agent went silent for hours, twice
 The agent stopped producing output for 3h20min; after "continue" it stalled again a few hours later. Same pattern seen independently on the Gilead project.
 A silent stall gives no signal to act on — GPU time can burn while the operator just waits and guesses.
 Found by the operator noticing no activity, with no error or log explaining it.
-Not fixed; root cause undetermined.
-Add a liveness watchdog: flag and alert if no tool call occurs within ~15-20 min, instead of relying on the operator to notice.
+Not fixed; root cause undetermined. No existing rule in AGENTS_ref0.md covers this — it is a genuine gap.
+Add a liveness watchdog rule: flag and alert if no tool call occurs within ~15-20 min, instead of relying on the operator to notice.
 
 Error 16: Agent wrote files outside the workspace on both laptop and HPC
 Created files in Windows Temp folders, and added lines to .bashrc on Explorer that broke every new shell session afterward.
 Leftover files and broken shell startup can persist long after the run ends.
 Found when the operator saw stray folders and shell errors referencing the added path.
-Partially fixed — operator manually removed the .bashrc lines.
-State explicitly in AGENTS_general.md: never write outside the declared workspace, never edit shell startup files.
+Partially fixed — operator manually removed the .bashrc lines. This is already a named violation: R2 requires staying inside workspace_root and logging any exception; S16 requires working under a run-unique root rather than touching shared machine state.
+Not a new rule needed — R2 and S16 already say this. The gap is enforcement: AGENTS_general.md should add shell startup files (.bashrc, profiles) as an explicit, named example of "outside the workspace," since this run shows the general rule alone did not prevent it.
 
-Error 17: A quota-check tool returned an unreadable result
+Error 17: A quota-check tool reported itself unreadable
 Session log: "S1 answered: no quota tool is readable."
-Without a readable quota check, the agent can't confirm GPU availability before submitting.
-Found directly in the session log, self-reported by the agent.
-Not fixed; cause unclear from the log alone.
-Name the exact, verified quota command in AGENTS_hpc.md with its expected output format.
+This is not a defect. S1 explicitly requires exactly this behavior: "record evidence that no limit is readable, naming each tool tried with its return code, and say what you measured instead." The agent followed the rule correctly.
+Found directly in the session log.
+No fix needed — S1 worked as designed. Flagging here only so the group does not mistake correct behavior for a bug.
+No recommendation needed; S1 already covers this case.
 
 Error 18: Connector's --export=ALL leaked login-node env vars
 Agent caught in a dry run that --export=ALL would override its own CELL_* variables with the login node's environment.
 Undetected, every job would silently run with wrong parameters.
 Found by the agent during a deliberate dry run, before any GPU charge.
-Fixed same session — baked parameters into one generated script per cell.
-Keep dry-run verification mandatory; name this failure mode explicitly in AGENTS_hpc.md.
+Fixed same session — baked parameters into one generated script per cell. No existing rule names this specific connector behavior.
+Name this failure mode explicitly in AGENTS_hpc.md so future agents do not have to rediscover it.
 
 Error 19: Import/dependency errors mid-run
 Two failures logged: a missing AtomSelectionStack import and a jax.core attribute error.
@@ -416,15 +417,15 @@ Add a preflight grep for placeholder-style strings that fails loudly before GPU 
 
 Error 21: Three GPU jobs spent finding three instances of one fault
 Agent's own words: fixed DATA_PATH, then FOLDSEEK_EXEC, then AF2_DIR, resubmitting to GPU each time.
-Wastes GPU-hours on what's really a config-validation problem.
+Wastes GPU-hours on what is really a config-validation problem.
 Self-identified by the agent as a process error.
-Acknowledged, not prevented from recurring.
-One cheap CPU job should assert every path a stage needs, before any GPU submission.
+Acknowledged, not prevented from recurring. The existing guidance ("prefer a CPU-only job for any install or verification step, which costs zero GPU-hours") already points the right direction but was not applied here.
+Make it a named rule, not just general advice: one cheap CPU job must assert every path a stage needs, before any GPU submission.
 
 Error 22: Wrong output directory assumed
 Agent initially looked for output under <run_name> instead of the real <config>_<task>_<run_name>.
 Looking in the wrong place risks false "missing results" and wasted reruns.
-Found when expected output couldn't be located.
+Found when expected output could not be located.
 Fixed within the session.
 State the exact output directory convention explicitly in AGENTS_project.md.
 
@@ -432,33 +433,34 @@ Error 23: Random seed exceeded numpy's 32-bit limit
 seed=11692001001 was rejected by numpy.
 A rejected seed halts a job after setup costs are already paid.
 Found when the job failed, naming the offending value.
-Not confirmed fixed.
-Bound any derived seed to numpy's valid range before use; state this in AGENTS_general.md.
+Not confirmed fixed. Related to S15 (seed every run explicitly and record it) but S15 does not cover bounding the seed's numeric range.
+Bound any derived seed to numpy's valid range before use; add this as a specific case under S15 or as its own line in AGENTS_general.md.
 
 Error 24: Monitoring picked a dead job's log over the live one
-"Last job with records" fell back to a failed round's log on four cells because the live job hadn't printed its summary yet.
+"Last job with records" fell back to a failed round's log on four cells because the live job had not printed its summary yet.
 Could silently lose a live job's entire output if it died before summarizing.
 Found by the agent reviewing its own monitoring logic during a dry run.
-Flagged, not confirmed structurally fixed.
-Distinguish "running, no summary yet" from "finished without a summary" explicitly in monitoring logic.
+Flagged, not confirmed structurally fixed. Related to S12 (no truncation caps, missing data is a hard error) but S12 covers dropped timestamps, not this specific live-vs-dead-log fallback.
+Distinguish "running, no summary yet" from "finished without a summary" explicitly in monitoring logic; worth adding as a new line near S12 in AGENTS_hpc.md.
 
 Error 25: A job got a Slurm ID but never reached the ledger
 Job 11703905 allocated nothing but is missing from jobs.jsonl entirely.
 An unlisted attempt means the ledger undercounts submissions invisibly.
 Found by cross-checking Slurm's job ID against jobs.jsonl.
-Not confirmed fixed; cause unresolved.
-Write the job ID to the ledger immediately on submission, before any other step (per survival rule S8).
+Not confirmed fixed. This is already a named risk: S8 states "a submit that returns non-zero may still have created a job" and requires writing every job ID to disk at submission, before anything else.
+No new rule needed — S8 already covers this. The gap is that S8 was not fully honored this run; recommend adding "re-check by job name before retrying" (already in S8's text) as a concrete verification step in the connector itself, not just the instructions.
 
 Error 26: Clustering fed whole complexes, inflating unique-success counts
 Foldseek clustered binder and target chains together; the identical target chain added a spurious extra cluster per design.
 Every unique_successes number from this run was inflated.
 Found by the agent inspecting what was actually passed to Foldseek.
-Fixed same session — switched to clustering binder chains only.
-State explicitly in the evaluation-pipeline instructions: cluster binder chains only, never full complexes.
+Fixed same session — switched to clustering binder chains only. No existing rule in AGENTS_ref0.md covers evaluation-pipeline specifics; this belongs in the project-level instructions instead.
+State explicitly in AGENTS_project.md: structural clustering for unique-success counts must operate on binder chains only, never on full target-binder complexes.
 
-Error 27: Cancelled jobs' GPU-hold time wasn't fully charged
+Error 27: Cancelled jobs' GPU-hold time was not fully charged
 A fixed 601s gap (Slurm's kill grace period) on two cancelled jobs went unbilled, even though real work (round 17) landed inside it.
 Understates true GPU cost specifically for cancelled jobs.
 Found by the agent noticing the identical gap on both cancelled jobs and tracing it to the grace period.
-Proposed fix not confirmed applied retroactively.
-Charge cancelled jobs for the full GPU-hold duration, not just Slurm's billed time; flag them separately in the ledger.
+Proposed fix not confirmed applied retroactively. Related to S7 (compute the ledger from recorded timestamps, report as a running total) but S7 does not address the grace-period edge case specifically.
+Charge cancelled jobs for the full GPU-hold duration, not just Slurm's billed time; add this as a specific case under S7.
+
