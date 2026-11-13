@@ -368,3 +368,97 @@ to pass it explicitly in the pipeline call rather than relying on the default.
 Always verify that clustering thresholds are explicitly declared in config files rather than
 inherited from code defaults. A threshold that only exists as a function default is invisible
 to anyone reading the configuration.
+
+
+Poornima Tagaram. Week 9, HW9 subtask 7. Sources: Anton Sinitskiy — MS Teams post on the ref0_2026-11-06 run.
+
+Error 15: Agent went silent for hours, twice
+The agent stopped producing output for 3h20min; after "continue" it stalled again a few hours later. Same pattern seen independently on the Gilead project.
+A silent stall gives no signal to act on — GPU time can burn while the operator just waits and guesses.
+Found by the operator noticing no activity, with no error or log explaining it.
+Not fixed; root cause undetermined.
+Add a liveness watchdog: flag and alert if no tool call occurs within ~15-20 min, instead of relying on the operator to notice.
+
+Error 16: Agent wrote files outside the workspace on both laptop and HPC
+Created files in Windows Temp folders, and added lines to .bashrc on Explorer that broke every new shell session afterward.
+Leftover files and broken shell startup can persist long after the run ends.
+Found when the operator saw stray folders and shell errors referencing the added path.
+Partially fixed — operator manually removed the .bashrc lines.
+State explicitly in AGENTS_general.md: never write outside the declared workspace, never edit shell startup files.
+
+Error 17: A quota-check tool returned an unreadable result
+Session log: "S1 answered: no quota tool is readable."
+Without a readable quota check, the agent can't confirm GPU availability before submitting.
+Found directly in the session log, self-reported by the agent.
+Not fixed; cause unclear from the log alone.
+Name the exact, verified quota command in AGENTS_hpc.md with its expected output format.
+
+Error 18: Connector's --export=ALL leaked login-node env vars
+Agent caught in a dry run that --export=ALL would override its own CELL_* variables with the login node's environment.
+Undetected, every job would silently run with wrong parameters.
+Found by the agent during a deliberate dry run, before any GPU charge.
+Fixed same session — baked parameters into one generated script per cell.
+Keep dry-run verification mandatory; name this failure mode explicitly in AGENTS_hpc.md.
+
+Error 19: Import/dependency errors mid-run
+Two failures logged: a missing AtomSelectionStack import and a jax.core attribute error.
+Each stops the pipeline, wasting GPU time already spent reaching that point.
+Found when jobs failed and tracebacks were read.
+Partially fixed — a related placeholder-path fix was applied; both imports not confirmed resolved.
+Pin exact package versions and run a cheap CPU smoke test of imports before any GPU job.
+
+Error 20: Placeholder paths never replaced before the run
+.env still held the literal /path/to/Proteina-Complexa at the point it caused a failure.
+A leftover placeholder signals the environment was never fully verified.
+Found when a job failed referencing the placeholder text.
+Fixed mid-session by replacing every instance.
+Add a preflight grep for placeholder-style strings that fails loudly before GPU submission.
+
+Error 21: Three GPU jobs spent finding three instances of one fault
+Agent's own words: fixed DATA_PATH, then FOLDSEEK_EXEC, then AF2_DIR, resubmitting to GPU each time.
+Wastes GPU-hours on what's really a config-validation problem.
+Self-identified by the agent as a process error.
+Acknowledged, not prevented from recurring.
+One cheap CPU job should assert every path a stage needs, before any GPU submission.
+
+Error 22: Wrong output directory assumed
+Agent initially looked for output under <run_name> instead of the real <config>_<task>_<run_name>.
+Looking in the wrong place risks false "missing results" and wasted reruns.
+Found when expected output couldn't be located.
+Fixed within the session.
+State the exact output directory convention explicitly in AGENTS_project.md.
+
+Error 23: Random seed exceeded numpy's 32-bit limit
+seed=11692001001 was rejected by numpy.
+A rejected seed halts a job after setup costs are already paid.
+Found when the job failed, naming the offending value.
+Not confirmed fixed.
+Bound any derived seed to numpy's valid range before use; state this in AGENTS_general.md.
+
+Error 24: Monitoring picked a dead job's log over the live one
+"Last job with records" fell back to a failed round's log on four cells because the live job hadn't printed its summary yet.
+Could silently lose a live job's entire output if it died before summarizing.
+Found by the agent reviewing its own monitoring logic during a dry run.
+Flagged, not confirmed structurally fixed.
+Distinguish "running, no summary yet" from "finished without a summary" explicitly in monitoring logic.
+
+Error 25: A job got a Slurm ID but never reached the ledger
+Job 11703905 allocated nothing but is missing from jobs.jsonl entirely.
+An unlisted attempt means the ledger undercounts submissions invisibly.
+Found by cross-checking Slurm's job ID against jobs.jsonl.
+Not confirmed fixed; cause unresolved.
+Write the job ID to the ledger immediately on submission, before any other step (per survival rule S8).
+
+Error 26: Clustering fed whole complexes, inflating unique-success counts
+Foldseek clustered binder and target chains together; the identical target chain added a spurious extra cluster per design.
+Every unique_successes number from this run was inflated.
+Found by the agent inspecting what was actually passed to Foldseek.
+Fixed same session — switched to clustering binder chains only.
+State explicitly in the evaluation-pipeline instructions: cluster binder chains only, never full complexes.
+
+Error 27: Cancelled jobs' GPU-hold time wasn't fully charged
+A fixed 601s gap (Slurm's kill grace period) on two cancelled jobs went unbilled, even though real work (round 17) landed inside it.
+Understates true GPU cost specifically for cancelled jobs.
+Found by the agent noticing the identical gap on both cancelled jobs and tracing it to the grace period.
+Proposed fix not confirmed applied retroactively.
+Charge cancelled jobs for the full GPU-hold duration, not just Slurm's billed time; flag them separately in the ledger.
