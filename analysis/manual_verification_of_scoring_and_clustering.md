@@ -4,6 +4,10 @@ Nov 12, 2026 · Vishak Shashikumar
 
 How to re-check the reported scores and clustering for run `ref0_2026-11-06` by hand, starting from a fresh copy of the archive.
 
+## Conclusion
+
+On whether the run's numbers hold: the pass/fail logic does, since the thresholds and the counting are what we've been claiming and I read them in source, but ipAE and complex pLDDT can't be recomputed from what the archive kept, so the success counts rest on values nobody outside the run can check. The diversity counts are the real problem — re-clustering `trka_beamsearch__mpnn` with the run's own command and its own Foldseek binary gives 14 representatives against a committed 16, with a one-sided diff, posted separately for the error register. My call: quote the success counts if we flag them as unverified downstream of AF2, and don't quote any unique-binder count until it has been re-clustered, which includes the nine cells I haven't checked. The one thing I've left open rather than guessed at is what `complex_pLDDT` is actually measuring — see Limits.
+
 ## 1. Getting the run
 
 The run is distributed as four archives in a shared course directory on Explorer: `/courses/ALY6980.202710/shared/agenticAI_run_ref0_2026-11-06/`. Read access is enough — you copy them out, you do not work in place.
