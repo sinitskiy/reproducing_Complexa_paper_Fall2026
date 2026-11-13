@@ -11,12 +11,35 @@ Unique successes are counted after Foldseek clustering.
 
 | | |
 |---|---|
-| Model / harness | `claude-sonnet-5-5`, Claude Code VS Code extension. The folder name's "extrahigh" is the operator's label; the agent-side manifest recorded `effort: 30` (the session's reasoning_effort value, scale not documented to the agent) |
+| Model / harness | `claude-sonnet-5-5`, Claude Code VS Code extension. Effort: the folder name's "extrahigh" is the operator's label; the agent-side manifest recorded `effort: 30`. **These two are not shown to be the same thing**: see "Effort setting" below |
 | Arm | "B" as in the manifest template (the operator did not assign one) |
 | Briefs (sha256, first 12 hex) | AGENTS_project agents-project-v1 `b941f29d1951`; PROJECT.md (no version line) `20de318f11aa`; AGENTS_general v1 `9c96df1a966f`; AGENTS_gpu v1 `6d832412b978`; AGENTS_hpc v1 `0dae1de8abfc` |
 | Third-party code | Proteina-Complexa `618a5a0b34a5` (mirrored); checkpoints from Hugging Face `nvidia/NV-Proteina-Complexa-Protein-Target-160M-v1` revision `ffed199e3261` (size and sha256 verified); connector repo commit `0a9353216d31` |
 | Compute | NEU Explorer, one H200 per job (driver 570.86.15, CUDA runtime 12.6), partition `gpu-short`; torch 2.7.0+cu126, JAX 0.4.29 |
 | Run id | `complexa_agent_run_2026-11-12` |
+
+## Effort setting: what is confirmed and what is not
+The label "Extra High" and the number 30 come from two different places, and nothing I found connects them. The session's own request log supports `xhigh` as the level that was sent (below). **Still open: what the number 30 is, and why it differs.**
+
+**Seen directly in this run**
+- The agent's session context carried `reasoning_effort` = 30. `run_manifest.json` recorded `effort: 30` with the note that the scale was not documented to the agent.
+- The operator's `~/.claude/settings.json` (read-only look, effort lines and their block only) has `"model": "sonnet"` and `modelSettings` entries `claude-sonnet-5` and `claude-sonnet-5-5`, both with `effortLevel: "xhigh"`.
+- This session's transcript (the harness's own log of the session, searched read-only with bounded greps) records `"output_config":{"effort":"xhigh"}` in every logged API request: 221 occurrences, no other value, model `claude-sonnet-5-5`, thinking mode `adaptive`, from 2026-11-12T13:45Z to the time of the search (2026-11-13T01:44Z). The number 30 appears in none of those request parameters; the transcript mentions it only where the agent wrote it (the run manifest). This is the harness's record of what it sent, not the editor's effort indicator, which the agent cannot see.
+- `CLAUDE_CODE_EFFORT_LEVEL` is not set in the agent's shell (the extension's own environment was not inspected). The two project `settings.local.json` files and the VS Code user settings contain no effort, model or thinking keys. Claude Code was 2.1.211.
+
+**Documented** (read by a documentation lookup through a summarising fetch, so the wording is not verified verbatim; check the pages before citing them externally)
+- Claude Code (https://code.claude.com/docs/en/model-config.md): effort is a named level, `low`, `medium`, `high`, `xhigh` or `max`, set with `/effort`, the `/model` picker's Effort row, `--effort`, the `CLAUDE_CODE_EFFORT_LEVEL` variable or `effortLevel` / `modelSettings` in settings. Precedence: environment variable, then session pick, then `--effort`, then saved settings, then the model default. The page says the scale "is calibrated per model, so the same level name does not represent the same underlying value across models".
+- Claude API (https://platform.claude.com/docs/en/build-with-claude/effort.md): the parameter is `output_config.effort`, with string values `low`, `medium`, `high`, `xhigh`, `max`, described as "a behavioral signal, not a strict token budget".
+- VS Code (https://code.claude.com/docs/en/vs-code.md): the picker shows an Effort row and the selected level when the model supports it.
+
+**Not documented, not known**
+- What the number 30 means. No page I could reach defines a numeric effort, so I cannot say it is on a 0-100 scale, that it is the API's effort parameter (the documented API parameter takes names, not numbers, and is not called `reasoning_effort`), or which named level it corresponds to.
+- Whether the harness turns a named level into a number before showing it to the model, and whether 30 is what it would show for `xhigh`.
+- Whether the picker's label "Extra High" is the same setting as `xhigh` (the docs say `xhigh`; I did not see the label in the picker).
+- What the editor's effort indicator shows. The agent cannot see the UI. The saved setting and the request log both say `xhigh`, but only the operator can read the indicator itself.
+- Whether "Extra High" in the picker is the same setting as `xhigh` in the request (see above; not seen).
+
+**What this README therefore claims:** the operator configured and labels the run "Sonnet 5.5 Extra High"; the saved setting is `xhigh`; every logged API request carries `effort: xhigh`. The agent separately saw an unexplained `reasoning_effort` of 30 in its context, which is not in the logged request parameters. It does not claim that 30 equals `xhigh` or Extra High, nor that it contradicts it. The remaining direct check is the level the operator reads in the session's `/model` or `/effort` display.
 
 ## What ran
 1. **Setup on CPU nodes (0 GPU-h):** environment built with the repo's own installer, weights staged and verified, `emit` module read, configuration composed and checked against PROJECT.md (87 expectations), Foldseek smoke tests.
@@ -65,6 +88,7 @@ Raw logs, telemetry, structures, `emit` event files and curves (on the cluster u
 its HEAD when this folder was exported was `7df5d0ff6ff0`. The final `RUN_REPORT.md` will follow when the run finishes.
 
 ## Unverified claims
+- The meaning of `effort: 30` and its relation to the "Extra High" / `xhigh` setting (see "Effort setting" above).
 - The cause of the extra 93 s the J4 generate process ran after a `timeout` TERM: the saved log shows `Received SIGTERM: 15` from Lightning and Lightning 2.5.6's handler logs and sets a flag without exiting (observed), but whether the predict loop ever polls that flag was not observed.
 - The 70-minute silence in the connector audit log after the first canary submission: assumed to be a laptop suspend, not verified.
 - Best-of-N generation costing about twice as much per sample in production (15.3 s) as at one fixed length (7.75 s): attributed to per-length recompilation of the AF2 reward fold; not observed in any log.
