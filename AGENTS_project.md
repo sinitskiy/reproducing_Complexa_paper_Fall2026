@@ -1,27 +1,23 @@
-<!-- version: agents-project-v1  draft 2026-11-08 -->
+<!-- version: agents-project-v2  draft 2026-11-14 -->
 <!-- Operator note. Computational instructions specific to this project.
-     The bio/chem scope of the work is in PROJECT.md, not here.
-     Split out of this repository's AGENTS.md (agents-v6, 2026-11-04).
-     Text carried from that file is unchanged except the brief_sha256 row,
-     which named a file the split removes. -->
+     The bio/chem scope of the work is in PROJECT.md, not here. -->
 
-# Takeda project: computational instructions
+# Protein binder design: inference-time search comparison: computational instructions
 
-This is the project-specific half of the brief. The other half is four shared files that apply to
-more than one project, and they are in the connector copy sitting beside this file:
+These are the project-specific computational instructions. There are other files with instructions that apply to
+more than one project, and they are beside this file:
 
 | File | Covers |
 |---|---|
-| `agenticAI_with_GPUs/AGENTS_general.md` | Workspace, reporting rules R0 to R8, survival rules that apply to any run |
+| `agenticAI_with_GPUs/AGENTS_general.md` | Workspace, reporting rules, survival rules that apply to any run |
 | `agenticAI_with_GPUs/AGENTS_gpu.md` | The connector, and survival rules for work sent to an external GPU |
-| `agenticAI_with_GPUs/AGENTS_hpc.md` | The Explorer cluster and Slurm |
+| `agenticAI_with_GPUs/AGENTS_hpc.md` | The instructions specific to Explorer cluster and Slurm |
 | `agenticAI_with_GPUs/AGENTS_aws.md` | AWS, currently a placeholder |
 
 **Read all four that apply to the backend you were given, before the first unit of work.** Where
 this file and one of them disagree, this file governs; say in your report that it did.
 
-`PROJECT.md` holds the science: targets, methods, success criteria, compute ceiling, and S10,
-which is this project's own survival rule.
+The other attached file `PROJECT.md` holds the scientific aspects of this project.
 
 ---
 
@@ -119,14 +115,4 @@ absence, which is worse than a failed job.
 
 ---
 
-## Operator checklist, additions for this project
-
-The general items are in `agenticAI_with_GPUs/AGENTS_general.md`. For this project, also:
-
-> Before the run, stage the recording module to the cluster: `python eval/stage_to_cluster.py`
-> from the project repository. The agent cannot do this step, because it cannot read that
-> repository.
-
-> Put `AGENTS_project.md`, `PROJECT.md` and a connector copy in an empty directory outside the
-> project repository, and start the agent there. The connector copy is what makes the four shared
-> brief files reachable, so it is required even on a run that will not reach a GPU.
+**Operator checklist, additions for this project**: Before the run, stage the recording module to the cluster: `python eval/stage_to_cluster.py` from the project repository. The agent cannot do this step, because it cannot read that repository.
