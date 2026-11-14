@@ -72,6 +72,7 @@ For each generated candidate:
    its sequence.
 5. Cluster the successes with Foldseek on the extracted binder chain alone, at TM-score 0.5, and
    report the cluster count as the number of unique successes.
+6. Before running Foldseek, verify the input files contain only the binder chain and not the full complex — e.g., check the chain    count or atom-record chain IDs against what the extraction step should have produced. A pipeline that silently clusters full      complexes will still run without error; only this check catches it.
 
 ## Compute
 

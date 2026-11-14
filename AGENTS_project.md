@@ -67,6 +67,8 @@ export RUN_DIR="${HPC_PROJECT_DIR:-$HOME/hpcjobs}/runs/$RUN_ID"
 is what groups your jobs into one run, and what the operator uses to collect them. `connector.py
 submit` exports only `HPC_PROJECT_DIR`, so a script that omits these fails at the first record.
 
+The actual output directory a stage writes to may not match the run folder name alone — it can be a composite like `<config>_<task>_<run_name>`, depending on how the job script names its working path. Confirm the real output path by checking what a stage actually wrote, rather than assuming it matches `$RUN_DIR` or `$RUN_ID` directly; a run lost time looking for output under the wrong assumed name before finding it under the composite one.
+
 ### What to record
 
 Four places below name Slurm directly, because `emit` reads `SLURM_JOB_ID` itself and takes a
