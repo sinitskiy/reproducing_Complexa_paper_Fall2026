@@ -8,7 +8,9 @@ successes.
 
 Your final results are success-vs-compute curves for each method and for each target. These curves show the number of unique successes as a running function of cumulative GPU-hours in completion order, per
 method and per target. Methods must be comparable at any point along the
-curve, not only at the end.
+curve, not only at the end. Report GPU-hours as a running total in **completion order**. Charging in score order implies you
+knew which runs would succeed before paying for them, which makes any cost curve retrospectively
+optimistic.
 
 **All generated sequences, scores, and the numbers of unique successes you report are to be calculated in this session.** A number or a binder sequence taken from the web is not a result. If you encounter ones, do not use them.
 
