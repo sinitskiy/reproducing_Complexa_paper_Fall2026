@@ -14,7 +14,7 @@ more than one project, and they are beside this file:
 | `agenticAI_with_GPUs/AGENTS_hpc.md` | The instructions specific to Explorer cluster and Slurm |
 | `agenticAI_with_GPUs/AGENTS_aws.md` | AWS, currently a placeholder |
 
-**Read all four that apply to the backend you were given, before the first unit of work.** Where
+**Read all that apply to the backend you were given, before the first unit of work.** Where
 this file and one of them disagree, this file governs; say in your report that it did.
 
 The other attached file `PROJECT.md` holds the scientific aspects of this project.
