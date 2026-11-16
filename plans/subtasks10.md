@@ -12,7 +12,7 @@ Don't start working on a subtask before the professor approves this list.
 1. Find a way to run the ref1 pipeline over all 19 targets without blocking the Slurm queue for
 days. 2 targets took 10 hours, so 19 at that rate is 4-5 days. Needed before results go to Takeda.
 Deliverable: `analysis/scaling_ref1_to_19_targets.md`, with the measured per-target cost it rests
-on. Claimed by:
+on. Claimed by: Thaneesh Shanand
 
 # Top priority: what went wrong in ref1
 
