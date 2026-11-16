@@ -32,9 +32,9 @@ Deliverable: `analysis/ref1_clustering_verification.md`. Claimed by: Vishak Shas
 
 5. Read ref1's logs and workspace for errors and silent failures other than the scores, including
 the hidden `.git` under `workspace/` in `laptop_ref1_2026-11-14.zip`. Deliverable: new entries in
-`analysis/errors_found_in_AI_results.md`, each citing the file it was read from. Claimed by:
+`analysis/errors_found_in_AI_results.md`, each citing the file it was read from. Claimed by: Kinshuk Singh
 
-6. Explain why ref1's numbers differ from Figures 21 and 22 of the Proteina-Complexa paper.
+7. Explain why ref1's numbers differ from Figures 21 and 22 of the Proteina-Complexa paper.
 Deliverable: `analysis/ref1_vs_paper_fig21_22.md`. Claimed by:
 
 # Next priority: improvements for ref2
