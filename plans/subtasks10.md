@@ -28,7 +28,7 @@ Claimed by:
 
 4. Check ref1's clustering: that the Foldseek inputs held the binder chain alone, that TM-score 0.5
 was the threshold actually used, and that each unique-success count follows from its cluster file.
-Deliverable: `analysis/ref1_clustering_verification.md`. Claimed by:
+Deliverable: `analysis/ref1_clustering_verification.md`. Claimed by: Vishak Shashikumar
 
 5. Read ref1's logs and workspace for errors and silent failures other than the scores, including
 the hidden `.git` under `workspace/` in `laptop_ref1_2026-11-14.zip`. Deliverable: new entries in
