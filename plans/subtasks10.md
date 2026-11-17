@@ -21,7 +21,7 @@ Read ref1's logs and workspace for errors and silent failures. Deliverable: new 
 `analysis/errors_found_in_AI_results.md`, each citing the file it was read from. Claimed by: Kinshuk Singh
 
 Explain why ref1's numbers differ from Figures 21 and 22 of the Proteina-Complexa paper.
-Deliverable: `analysis/ref1_vs_paper_fig21_22.md`, very concise (no copying of AI output). Claimed by:
+Deliverable: `analysis/ref1_vs_paper_fig21_22.md`, very concise (no copying of AI output). Claimed by: Vishak Shashikumar
 
 # Next priority: new ideas for major improvements for ref2
 
