@@ -56,6 +56,11 @@ a verdict on whether it worked. Claimed by:
 # Lower priority
 
 10. The paper: literature review and the sections that depend on it. Deliverable: as agreed in the
-writing thread. Claimed by:
+writing thread. Claimed by: 10. The paper: literature review and the sections that depend on it.
+
+Claimed by: Poornima Tagaram — extending the Week 8 literature review
+(Result 3: cheaper model matched a more expensive one; 22 sources in
+analysis/bibliography.bib and analysis/previous_literature.md). Will
+cover the paper sections that depend on it.
 
 *more subtasks to be published later*
