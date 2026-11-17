@@ -149,7 +149,7 @@ channel early in the week — we cannot convert a report we do not have.
 The manual (3.3) and the register plus table (2.1, 2.2), within a week of the task post. Both are
 outward-facing and need a read-through by someone who did not write them.
 
-**Claimed by:**
+**Claimed by:** Srushti Patil
 
 ## 6. Evaluation framework
 
