@@ -15,7 +15,7 @@ Claimed by: ... (somebody who didn't do it last time)
 
 Check ref1's clustering: that the Foldseek inputs held the binder chain alone, that TM-score 0.5
 was the threshold actually used, and that each unique-success count follows from its cluster file.
-Deliverable: `analysis/ref1_clustering_verification.md`, very concise (no copying of AI output). Claimed by: ... (somebody who didn't do it last time)
+Deliverable: `analysis/ref1_clustering_verification.md`, very concise (no copying of AI output). Claimed by: Jiahe Cao
 
 Read ref1's logs and workspace for errors and silent failures. Deliverable: new entries in
 `analysis/errors_found_in_AI_results.md`, each citing the file it was read from. Claimed by: Kinshuk Singh
