@@ -38,5 +38,5 @@ else on a comparable scale. One major new idea for improvement per claimant. Cla
 *Only if you don't have suggestions on the previous items*
 
 - literature review and the sections that depend on it. Claimed by: Poornima Tagaram and Srushti Patil
-- ...
+- Creating visualization efforts, and error analysis. Claimed by: Jeziel Auguste and Kevar Griffin
   
