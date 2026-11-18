@@ -23,6 +23,10 @@ Read ref1's logs and workspace for errors and silent failures. Deliverable: new 
 Explain why ref1's numbers differ from Figures 21 and 22 of the Proteina-Complexa paper.
 Deliverable: `analysis/ref1_vs_paper_fig21_22.md`, very concise (no copying of AI output). Claimed by: Vishak Shashikumar
 
+Analyze why ref1 results may be inflated — connect findings from `analysis/ref1_input_instructions_audit.md` to specific inflation risks in the reported numbers. Four rules that existed to prevent inflated results were removed before ref1 ran; this document connects each removal to a specific risk.
+Deliverable: `analysis/ref1_results_inflation_risk.md`, very concise, citing exact findings from the audit.
+Claimed by: Ritwik Mohan
+
 # Next priority: new ideas for major improvements for ref2
 
 Not ref1 bug fixes: a change to PROJECT.md or/and AGENT*.md, plus a run that shows whether it works.
