@@ -7,7 +7,6 @@ ref1 ran each of its eight cells to about 3.35 GPU-hours, measured at 3.1153 to 
 **complex pLDDT: the paper specifies the complex, the repo computes the binder.** Appendix F names the metric complex predicted local distance difference test and sets the bar at 0.9. The repo averages binder residues only. Recomputing every round under both definitions, from `workspace/results/curves_all.csv`:
 
 | Cell | repo (binder-only) | all residues |
-| --- | --- | --- |
 | beam TrkA | 1534 | 1899 |
 | fk TrkA | 1085 | 1482 |
 | mcts TrkA | 1214 | 1411 |
