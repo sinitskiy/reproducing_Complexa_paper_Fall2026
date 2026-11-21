@@ -9,8 +9,8 @@
     with emit.stage("evaluation"):
         emit.score("trka_040", seq_idx=3, ipae_angstrom=5.8,
                    plddt_0to1=0.934, scrmsd_angstrom=1.12)
-        emit.cluster("c1", ["trka_040", "trka_041"], method="tmalign",
-                     threshold=2.0, compared_structurally=True)
+        emit.cluster("c1", ["trka_040", "trka_041"], method="foldseek",
+                     threshold=0.5, compared_structurally=True)
 
     with emit.stage("admin"):
         emit.job_cost("11451240", state="COMPLETED", elapsed_s=415, gpus=1)

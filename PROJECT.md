@@ -52,6 +52,7 @@ For each generated candidate:
 5. A candidate succeeds if it satisfies all three requirements: ipAE < 7 Å, complex pLDDT > 0.9, and scRMSD < 1.5 Å.
 6. Cluster the successful candidates for a given target and method with Foldseek on the extracted binder chain alone, at TM-score 0.5, and
    report the cluster count as the number of unique successes. Before running Foldseek, verify the input files contain only the binder chain and not the full complex. A pipeline that clusters full complexes will still run without error, but the result will be useless.
+7. The cluster count depends on the order the structures reach Foldseek. Its default greedy mode picks representatives in input order, and the model repository names the inputs by their position in a list it never sorts. The same structures under four different orderings moved a TrkA count by up to 6 clusters out of about 45, wider than the gap between two of the four methods. Cluster each set under four orderings and report the number of unique successes as a range. Draw the curve from one ordering and say which one. `--cluster-mode 1` does not remove the spread, and clustering is CPU-only, so the repeats cost no GPU-hours.
 
 ## Compute
 
