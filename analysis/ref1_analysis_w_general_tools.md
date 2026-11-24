@@ -10,5 +10,9 @@
 
 # AgentDebugX
 
+*Jiahe Cao. AgentDebugX 0.5.2, heuristic rules only, run offline; its judge and deep modes need an LLM endpoint.*
+
+Two real errors out of 39 findings, written up as Error 28 and Error 29 in `analysis/errors_found_in_AI_results.md`. Error 28: a staging call hit its 400 s timeout uncaught, so Python printed the whole ssh command line, and the archived transcript under `/courses/ALY6980.202710/shared/` now shows the `-i` key path and the login account to the course group. Error 29: a redirect one slash short of `/tmp/` dropped four CD45 submissions, caught and retried in session. The other 37 are keyword hits, 32 of them because the rule list contains `json`, which matches any mention of a `.json` file. Converter at `tools/ref1_session_to_trajectory.py` if another tool wants the same trajectory.
+
 # Arize Phoenix
 - is this the same as Arize Phoenix Solid?

@@ -464,3 +464,21 @@ Found by the agent noticing the identical gap on both cancelled jobs and tracing
 Proposed fix not confirmed applied retroactively. Related to S7 (compute the ledger from recorded timestamps, report as a running total) but S7 does not address the grace-period edge case specifically.
 Charge cancelled jobs for the full GPU-hold duration, not just Slurm's billed time; add this as a specific case under S7.
 
+---
+
+*Jiahe Cao. Week 11, HW11 subtask 2. AgentDebugX 0.5.2, heuristic mode, over the ref1 session
+export. Short version in `analysis/ref1_analysis_w_general_tools.md`.*
+
+Error 28: A timed-out staging call printed the ssh command line, key path included
+`remote.py` let `subprocess.TimeoutExpired` propagate, so the traceback printed the whole command line: the account, the login host, and the `-i` path to the private key file.
+The transcript is in the run archive under `/courses/ALY6980.202710/shared/`, readable by the course group. The key itself did not leak; its filename, its directory and the account did.
+AgentDebugX flagged the step; reading the traceback showed what it exposes.
+Not fixed. The agent noted it in its own report; the archived copy still carries it.
+Catch `TimeoutExpired` in `remote.py` and print the host and the timeout only. Worth one line in `AGENTS_general.md`: a traceback carrying a command line is a disclosure, so a tool wrapper reports the error itself.
+
+Error 29: A shell redirect swallowed four GPU submissions
+The CD45 wave-1 loop sent each submit to `/tmp_submit_$m.txt`, one slash short of `/tmp/`, so bash failed with Permission denied before `connector.py` ran.
+All four reported `exit=1` and `jobs.jsonl` was unchanged, so nothing was submitted twice.
+Found by AgentDebugX. The agent had caught it and retried one step later.
+Fixed in session: the retry logged inside the workspace and all four jobs went out.
+No new rule. S8 already says a non-zero `submit` may still have created a job, so re-check by name before retrying.
