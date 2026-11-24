@@ -30,3 +30,16 @@ actually have.
 Recommendation: start with TrajAudit, then Aegis if needed. If you run
 one of these, claim it below and add what you find to
 errors_found_in_AI_results.md, citing the tool.
+
+
+Update after actually running these (Poornima Tagaram, HW11):
+
+TrajAudit could not be run on ref1 at all — confirmed its core investigator requires
+gold_patch and failed_test_* fields with no equivalent for GPU/science runs. Downgrading
+from "try this first" to "not usable for this project without modifying its source code."
+
+Arize Phoenix worked well in practice — flexible dataset upload, custom evaluator prompts,
+no rigid schema requiring test/patch fields. Ran its hallucination evaluator over all 110
+steps of ref1 successfully. Recommend moving Phoenix to top priority instead of TrajAudit
+for any further tool-based analysis on this project. Results in
+analysis/ref1_analysis_w_general_tools.md.
