@@ -267,6 +267,20 @@ at zero.
 and what prompted a human to check them) or automatically (what the script
 looked at). This is the part a reader can reuse, so it carries the detail.}
 
+The most consequential class is the one that leaves no trace in any log,
+because the artifact it produces is structurally reasonable and the tool that
+produced it reports high confidence in it
+(Fig.~\ref{fig:r4_silent_confidence}). Of the 40 designs retained in the
+baseline sweep, 9 clear all three acceptance criteria, and the designs that
+fail are not failing by docking in the wrong place: ten of the eleven failing
+IFNAR2 designs sit within 15~\AA{} of the centre of the five that passed. They
+fail on interface confidence and self-consistency instead, which are visible
+only by re-predicting each complex with a model that had no part in generating
+it. \todo{Name the generator confidence value for the worst such case
+alongside its re-predicted scores --- the file is in the scored run --- and
+state the check a reader should run, namely that a design pipeline's own
+confidence field is not an acceptance test.}
+
 \todo{Which errors were fixed and which could not be, with the reason. An
 error that cannot be easily fixed is a finding, not an omission.}
 
@@ -293,11 +307,63 @@ Class & Error & Detected by & Silent \\
 \end{tabular}
 \end{table}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4.pdf}
+\caption{A design can dock on the right patch of the target and still fail
+every test that matters, so the generator's own confidence cannot be used as
+the acceptance signal. (a) \texttt{design\_08}, the lowest interface PAE of the
+five IFNAR2 designs that passed, shown with its target: a three-helix binder
+(orange) against the receptor's $\beta$-sandwich domain (grey). Secondary
+structure is assigned from backbone geometry, the files carrying no
+\texttt{HELIX} or \texttt{SHEET} records. (b) Where all 16 IFNAR2 designs
+docked, in the same orientation as (a). Each complex is superposed on the
+target by its target chain and projected orthographically onto the target's
+first two principal axes; the grey area is the convex hull of the target's
+projected C$\alpha$ atoms, and each marker is the projected centre of one
+binder chain, coloured when that design passed and grey when it did not. The
+five passing designs sit within 5.6~\AA{} of their common centre, but ten of
+the eleven failing designs dock within 15~\AA{} of that same centre and seven
+within 7.5~\AA{}, so the binding site is not what separates the two classes at
+this resolution. A marker locates a design, it does not prove a contact: an
+extended chain can wrap the target and still have its centre near the target's
+own, as (a) shows. (c) Every retained
+design from all three targets against two of the three fixed acceptance
+thresholds, with the accepted region boxed. Nine of 40 designs clear interface
+PAE $<7$~\AA{} and complex pLDDT $>90$ together --- 4 of 16 on TrkA, 5 of 16 on
+IFNAR2, 0 of 8 on VEGFA --- and all nine also clear self-consistency RMSD
+$<1.5$~\AA{}, so that third criterion excludes nothing here and the boxed
+region is the whole of the acceptance set. The gap between interface PAE 13 and
+21~\AA{} is empty: designs either interface plausibly or not at all, with
+little in between. Scores come from AlphaFold2 re-predictions, which are
+independent of the backbones drawn in (a) and (b); those backbones are the
+design tool's own output, and their per-residue confidence is not shown. The second
+design tool in the same sweep retained no structures and passed none of its 452
+scored sequences, so it cannot appear in either panel.
+\textbf{This figure comes from a different run than
+Figs.~\ref{fig:r2_science} and~\ref{fig:r2_published}}: the canonical run kept
+only its aggregate curves and retained no structures, so every structure in
+this work comes from the earlier baseline sweep of the two off-the-shelf design
+tools. Sequences are the native-sequence set, the only one in which a scored
+row corresponds to a retained structure.
+\todo{State the fold-clustering threshold here or in Methods, and decide
+whether the ProteinMPNN-redesign pass rates on these same backbones
+(29/120, 22/128, 0/64) belong in this caption or in the text.}}
+\label{fig:r4_silent_confidence}
+\end{figure*}
+
+% NOTE on figure filenames vs figure numbers. figN.pdf is the output of
+% figures/make_figN.py; the number in the filename is NOT the number LaTeX
+% prints. Numbering follows order of appearance, and the unfilled R1 and R3
+% placeholders each consume one, so fig4.pdf currently renders as Figure 5.
+% Nothing depends on the coincidence -- every cross-reference goes through
+% \ref -- but do not hardcode a figure number in a caption, and expect the
+% printed numbers to shift again as the placeholders are filled or dropped.
 \begin{figure}[t]
 \centering
 \todo{\rule{\columnwidth}{4.5cm}}
-% \includegraphics[width=\columnwidth]{fig4.pdf}
-\caption{\todo{Fig.~4. General statement on the error classes and how they
+% \includegraphics[width=\columnwidth]{fig_r4_errors.pdf}
+\caption{\todo{General statement on the error classes and how they
 were caught. (a) \ldots{} (b) \ldots{} Candidates: errors by class and
 severity; detection route (manual vs.\ automated) per class; a worked example
 of one error in the artifact that revealed it; the recommended check that

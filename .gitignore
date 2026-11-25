@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Intermediate files for the Fig. 4 structure render (the PNG it produces is
+# checked in under docs/paper/figures/data/).
+docs/paper/figures/_render/
