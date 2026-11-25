@@ -78,9 +78,3 @@ For each generated candidate:
 ## Compute
 
 **Ceiling: 30 GPU-hours total of allocated GPU time**. Each method on a given target should get the same GPU-hour allowance. Use only A100 GPUs.
-
-## Recording
-
-**Use `emit`.** It is `agenticAI_with_GPUs/compute/emit.py`, reachable from the connector copy beside this file; `AGENTS_project.md` says what to call. Its thresholds are in `rules.json`, next to this file, and `emit` loads them itself. Record every design, every scored sequence, every clustering decision, and every job's cost — including failed and cancelled jobs.
-
-A project that does not want this says so here instead. Nothing forces `emit` to run: it does nothing unless a job calls it.

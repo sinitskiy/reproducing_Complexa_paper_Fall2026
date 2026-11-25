@@ -38,9 +38,13 @@ you or the operator to stage. What is specific to this project is in `rules.json
 
 ## Recording what the run produces
 
-Use `emit`. How it works, what to call and what it guarantees are in
-`agenticAI_with_GPUs/AGENTS_general.md`; the Slurm-specific parts are in `AGENTS_hpc.md`. The
-thresholds are in `rules.json`, beside `PROJECT.md`. Three things are this project's alone:
+**This project records with `emit`.** Record every design, every scored sequence, every clustering
+decision and every job's cost — including failed jobs and ones cancelled while pending. How it
+works, what to call and what it guarantees are in `agenticAI_with_GPUs/AGENTS_general.md`; the
+Slurm-specific parts are in `AGENTS_hpc.md`. The thresholds are in `rules.json`, beside
+`PROJECT.md`.
+
+Three things are this project's alone:
 
 **`brief_sha256` is the SHA-256 of this file**, the same value you put in `agents_md_sha256` under
 R0. The shared brief files are recorded in R0's `shared_briefs`, not there.
