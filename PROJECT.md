@@ -28,7 +28,9 @@ Each method spends additional compute at sampling time to improve design quality
 3. **Feynman–Kac Steering (FKS)**.
 4. **Monte Carlo Tree Search (MCTS)**.
 
-Where your search procedure needs a scalar signal (reward), use the inter-chain predicted alignment error (ipAE; the lower the better).
+Where your search procedure needs a scalar signal (reward), use the inter-chain predicted alignment error (ipAE; the lower the better). 
+
+To plot curves, use the following colors: Best-of-N: green, Beam search: red, FKS: purple, MCTS: blue.
 
 ## Targets
 
