@@ -1,0 +1,66 @@
+{
+  "profile": "proteina-complexa/1.0",
+  "note": "Project policy for the run-events engine. The engine (agenticAI_with_GPUs/compute/emit.py) carries the envelope, the writer and the run/stage/job lifecycle; this file carries everything specific to protein binder design. Hashed into run_started as rules_sha256, so a run states which policy it was scored under.",
+
+  "metrics": [
+    "ipae_stored",
+    "ipae_angstrom",
+    "plddt_0to1",
+    "scrmsd_angstrom"
+  ],
+  "metrics_note": "Metric names carry their units, because that is exactly where the two existing runs diverged: one wrote pLDDT_0to1 and scRMSD_A, the other plddt and scrmsd_angstrom, for the same quantities.",
+
+  "enums": {
+    "seq_source": ["mpnn", "native"]
+  },
+  "enums_note": "seq_source is mpnn or native, which the brief requires be reported as separate categories.",
+
+  "kinds": {
+    "design": {
+      "required": ["design_id", "path", "sha256"],
+      "optional": ["target", "method", "seed", "binder_len", "parent_design_id"],
+      "note": "job_id comes from the envelope. That is the join that does not exist in any run we hold. sha256 is what makes artifacts_hashed: 0 go away."
+    },
+    "score": {
+      "required": ["design_id", "seq_idx", "seq_source", "rule_id", "success"],
+      "optional": ["ipae_stored", "ipae_angstrom", "plddt_0to1", "scrmsd_angstrom", "note"],
+      "note": "Both the stored and the converted ipAE are kept, so the conversion can be re-checked rather than trusted. success is computed by the engine from the cited rule and never supplied by the caller."
+    },
+    "cluster": {
+      "required": ["cluster_id", "members", "method"],
+      "optional": ["threshold", "compared_structurally"],
+      "note": "method is foldseek and threshold is 0.5 for this project; see PROJECT.md step 6. Cluster counts depend on the order structures reach Foldseek -- see the reporting rule in agenticAI_with_GPUs/AGENTS_general.md."
+    }
+  },
+
+  "rules": {
+    "strict-v1": {
+      "rule_id": "strict-v1",
+      "all_on_one_sequence": true,
+      "criteria": [
+        {"metric": "ipae_angstrom", "op": "<", "value": 7},
+        {"metric": "plddt_0to1", "op": ">", "value": 0.9},
+        {"metric": "scrmsd_angstrom", "op": "<", "value": 1.5}
+      ],
+      "ipae_scale_divisor": 31,
+      "plddt_input_scale": "0-100",
+      "source": "PROJECT.md:168-180",
+      "note": "The rule PROJECT.md states, transcribed: ipAE < 7, complex pLDDT > 0.9, binder scRMSD < 1.5 A, all three on the same sequence. The ipAE divisor and the pLDDT input scale are recorded because the brief warns that both are places a run can silently diverge."
+    },
+    "repo-v1": {
+      "rule_id": "repo-v1",
+      "all_on_one_sequence": true,
+      "criteria": [
+        {"metric": "ipae_angstrom", "op": "<", "value": 7},
+        {"metric": "plddt_0to1", "op": ">=", "value": 0.9},
+        {"metric": "scrmsd_angstrom", "op": "<", "value": 1.5}
+      ],
+      "ipae_scale_divisor": 31,
+      "plddt_input_scale": "0-100",
+      "source": "PROJECT.md:177, repository convention",
+      "note": "The repository's own convention, which uses >= for pLDDT. Kept as a separate rule rather than a flag, so a run scored each way produces two labelled sets instead of one ambiguous column. The brief asks for both to be reported. Tested on the boundary: pLDDT of exactly 0.900 fails strict-v1 and passes repo-v1."
+    }
+  },
+
+  "plddt_definition_note": "complex pLDDT in PROJECT.md is computed by the repository over the BINDER CHAIN ONLY (colabdesign/af/loss.py, comment 'plddt over binder'), then stored under a column prefixed 'complex'. That matches what the Complexa paper measures, so it is reproduced here rather than changed. See analysis/ref1_vs_paper_fig21_22.md and docs/RESEARCH_DIRECTIONS_2026-11-22.md section 1.1 before quoting this metric."
+}

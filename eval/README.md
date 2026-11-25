@@ -1,8 +1,22 @@
 # eval/
 
-**Tooling that lets one agent run be checked, and two agent runs be compared.**
+**This project's evaluation policy, and the checks specific to it.**
 
-Eight Python files. An agent uses exactly one of them; the other seven read what the agent produced.
+The tooling that *does* the recording moved to `agenticAI_with_GPUs/compute/` — it is generic to any
+agentic GPU run, and one project's science stored in a shared repository reads as a general fact.
+What stays here is the part that is ours:
+
+| | |
+|---|---|
+| `../rules.json` | the profile: our metrics, our enums, our domain records, our scoring rules. Beside `PROJECT.md`, because it is policy, not code |
+| `checks/check_silent_zeros.py` | a check written against failures this project actually had |
+| `proposed_curve_resolution.py` | a proposal about curve resolution under our evaluation protocol |
+| `out/` | derived, gitignored |
+
+**A threshold now lives in data, not in a module.** `rules.json` declares `strict-v1` and `repo-v1`;
+`emit` loads it at import and reports its sha256 on `run_started`, so every number a run produces
+states which thresholds produced it. Changing a threshold is a change to that file, visible in a
+diff, and it cannot be done by editing code.
 
 ---
 
@@ -13,7 +27,7 @@ putting two runs on the same axis: successes found, against GPU-hours spent.
 
 Today that is not possible, and the reason is not run quality.
 
-We have **thirteen run records** spanning five models and two months. Three of those runs produced a
+We have **sixteen run records** spanning five models and three months. Three of those runs produced a
 cost curve. All three curve files are in different formats, and none has a measured x-axis:
 
 | run | what its curve actually is |
@@ -157,20 +171,26 @@ flushed.
 
 ## If you are reading a run
 
+There is no staging step any more: `emit` is in the connector copy the agent already reads.
+
 ```bash
 pip install -r eval/requirements.txt
+C=agenticAI_with_GPUs/compute
 
-# before the run: push the one module the agent needs
-python eval/stage_to_cluster.py
+export MLFLOW_TRACKING_URI="sqlite:///eval/out/mlflow.db"
+export MLFLOW_ARTIFACT_ROOT="eval/out/mlartifacts"
+export MLFLOW_EXPERIMENT_NAME="proteina-complexa"
 
-# during or after
-python eval/fetch_events.py --list                               # find the agent's RUN_ID
-python eval/fetch_events.py --run-id <id> --dest eval/out/<name>
-python eval/record.py eval/out/<name> -o eval/out/records/<name>.json
-python eval/mlflow_load.py eval/out/records
+python $C/fetch_events.py --list                               # find the agent's RUN_ID
+python $C/fetch_events.py --run-id <id> --dest eval/out/<name>
+python $C/record.py eval/out/<name> -o eval/out/records/<name>.json
+python $C/mlflow_load.py eval/out/records
 
 python -m mlflow ui --backend-store-uri sqlite:///eval/out/mlflow.db
 ```
+
+The three `MLFLOW_*` variables are this project's store and experiment name. The loader no longer
+hardcodes them, so another project using the same engine does not write into our database.
 
 `watch.py` is those three on a 30-second timer, for following a run as it happens. Thirty seconds
 is not a compromise — `sacct` lags job completion by up to a minute, so polling faster only adds SSH
@@ -268,16 +288,30 @@ missing `emit.score` is silent.
 
 | | |
 |---|---|
-| `emit.py` | the one module staged to the cluster — schema, seven verbs, curve assembler. Standard library only, so it imports on a login node and inside a job. |
-| `stage_to_cluster.py` | pushes `emit.py` to `$HPC_PROJECT_DIR/lib` |
+Here:
+
+| | |
+|---|---|
+| `../rules.json` | the profile — metrics, enums, domain records, `strict-v1` and `repo-v1`. Hashed onto `run_started` |
+| `checks/check_silent_zeros.py` | cross-checks `pair_summary.csv` against `curves/*.csv`, and says so when the cross-check is impossible rather than silently reporting no errors |
+| `proposed_curve_resolution.py` | proposal: resolve the curve inside a job window instead of only at its end, so the protocol's five checkpoints are readable |
+| `requirements.txt` | `mlflow`, for the reader tools |
+
+Moved to `agenticAI_with_GPUs/compute/`:
+
+| | |
+|---|---|
+| `emit.py` | schema, seven verbs, curve assembler. Standard library only, so it imports on a login node and inside a job. Loads `rules.json` at import |
 | `fetch_events.py` | pulls `$RUN_DIR/events/` back using the connector's own SSH, so no new transport and the pull still lands in `audit.log` |
-| `record.py` | one run directory → one record. Every field nullable: a missing source reads as `null`, never zero and never a guess. |
+| `record.py` | one run directory → one record. Every field nullable: a missing source reads as `null`, never zero and never a guess |
 | `validate.py` | conformance levels 0–3 |
-| `mlflow_load.py` | records → MLflow. Idempotent: a record carries a fingerprint over its evidence, and a changed record replaces its prior run rather than creating a second. |
+| `mlflow_load.py` | records → MLflow. Idempotent: a record carries a fingerprint over its evidence, and a changed record replaces its prior run rather than creating a second |
 | `watch.py` | fetch → record → load, on a timer |
-| `runspec.py` | a shim. The schema lives in `emit.py`; this only keeps `validate.py` importing, and is **not** staged. |
-| `jobs/emit_smoke.sbatch` | CPU, six seconds, zero GPU-hours — proves `emit` runs on a compute node |
-| `jobs/emit_drip.sbatch` | the same, spread over minutes, so a poll loop has something to show |
+| `emit_smoke.sbatch` | CPU, six seconds, zero GPU-hours — proves `emit` runs on a compute node |
+| `emit_drip.sbatch` | the same, spread over minutes, so a poll loop has something to show |
+
+Deleted: `stage_to_cluster.py`, which pushed `emit.py` to `$HPC_PROJECT_DIR/lib` and is unnecessary
+now the agent can read the module directly; and `runspec.py`, a shim over `emit`.
 
 Both smoke jobs write placeholder designs with invented metrics and declare it in their `run_ended`
 record, so no reader can mistake them for results.
