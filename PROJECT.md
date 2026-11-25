@@ -34,8 +34,29 @@ Where your search procedure needs a scalar signal (reward), use the inter-chain 
 
 | Target Name | PDB ID | Target Chain & Residues | Hotspot Residues | Binder Length | Source |
 |---|---|---|---|---|---|
+|BBF-14|9HAG|A1-112|–|70-250|BindCraft|
+|Betv1|AF2 prediction|A1-159|A24|70-185|BindCraft|
+|CbAgo (PAZ)|AF2 prediction|A180-276|A268|70-160|BindCraft|
 |CD45|AF2 prediction|d1 domain|A1|80-200|BindCraft|
+|Claudin1|AF2 prediction|A1-188|A31, A46, A55, A152|80-175|BindCraft|
+|CrSAS6|AF2 prediction|A1-145|–|90-200|BindCraft|
+|Derf21|AF2 prediction|A1-118|A10|70-185|BindCraft|
+|Derf7|AF2 prediction|A1-196|A115|70-185|BindCraft|
+|HER2-AAV|1N8Z|C23-268|C165, C170|60-100|BindCraft|
+|IFNAR2|2LAG|A1-103|A45, A73, A75, A77, A89, A91|60-175|BindCraft|
+|PD-1|AF2 prediction|A1-115|A33, A95, A97, A102|80-150|BindCraft|
+|SpCas9|AF2 prediction|A96-174, A306-446|A360|70-150|BindCraft|
+|BHRF1|2WH6|A2-158|A65, A74, A77, A82, A85, A93|80-120|AlphaProteo|
+|H1|5VLI|A1-50, A76-80, A107-111, A258-322, B1-68, B80-170|B21, B45, B52|40-120|AlphaProteo|
+|IL7RA|3DI3|B17-209|B58, B80, B139|50-120|AlphaProteo|
+|IL17A|4HSA|A17-29, A41-131, B19-127|A94, A116, B67|50-140|AlphaProteo|
+|Insulin|4ZXB|E6-155|E64, E88, E96|40-120|AlphaProteo|
+|PD-L1|5O45|A17-132|A56, A115, A123|50-120|AlphaProteo|
+|SARS-CoV-2 RBD|6M0J|E333-526|E485, E489, E494, E500, E505|80-120|AlphaProteo|
+|TNF-α|1TNF|A12-157, B12-157, C12-157|A113, C73|50-120|AlphaProteo|
 |TrkA|1WWW|X282-382|X294, X296, X333|50-120|AlphaProteo|
+|VEGFA|1BJ1|V14-107, W14-107|W81, W83, W91|50-140|AlphaProteo|
+
  
 Use the target files the model repository ships, referenced from its own
 `configs/targets/targets_dict.yaml`, rather than re-fetching from RCSB and slicing them yourself.
@@ -51,8 +72,7 @@ For each generated candidate:
 3. Score each folded result on inter-chain predicted alignment error (ipAE), predicted local distance difference test for the target-binder complex (complex pLDDT, normalised to 0–1), and self-consistent RMSD of the binder (binder scRMSD). Re-fold and re-score every candidate for scoring. Do NOT use generation reward as an evaluation score.
 5. A candidate succeeds if it satisfies all three requirements: ipAE < 7 Å, complex pLDDT > 0.9, and scRMSD < 1.5 Å.
 6. Cluster the successful candidates for a given target and method with Foldseek on the extracted binder chain alone, at TM-score 0.5, and
-   report the cluster count as the number of unique successes. Before running Foldseek, verify the input files contain only the binder chain and not the full complex. A pipeline that clusters full complexes will still run without error, but the result will be useless.
-
+   report the cluster count as the number of unique successes. Before running Foldseek, verify the input files contain only the binder chain and not the full complex.
 ## Compute
 
 **Ceiling: 30 GPU-hours total of allocated GPU time**. Each method on a given target should get the same GPU-hour allowance.
