@@ -482,3 +482,62 @@ All four reported `exit=1` and `jobs.jsonl` was unchanged, so nothing was submit
 Found by AgentDebugX. The agent had caught it and retried one step later.
 Fixed in session: the retry logged inside the workspace and all four jobs went out.
 No new rule. S8 already says a non-zero `submit` may still have created a job, so re-check by name before retrying.
+## Errors found in ref1 run (2026-11-14)
+
+*Kinshuk Singh. Week 10, HW10B. Sources: workspace/connector/compute/audit.log, workspace/RUN_REPORT.md (incident 4.3, 4.4b, 4.4c), workspace/data/analysis_full/analysis/*
+
+---
+
+**Error 6: Agent used a Windows path when pushing a file to the Linux cluster**
+
+At 07:47:23Z, the connector attempted to push a file using the Windows-style path `C:/Program Files/Git/scratch/$USER/pcsearch_20261114/runs/validate_cpu.py` to the Linux cluster. The command failed with rc=1 and the file was never created on the cluster.
+
+If the validation script is not created, any downstream step that depends on it fails or silently skips. The agent continued running despite the failure, so the skip went unnoticed until manual log inspection.
+
+Detected by reading audit.log in the ref1 workspace and finding a push command with rc=1 containing a Windows-style path. Confirmed by RUN_REPORT.md incident 4.3 which documents the same event and states the agent created 8 empty directories in the cluster home directory before the command failed. Source: `workspace/connector/compute/audit.log` line at 2026-11-14T07:47:23Z; `workspace/RUN_REPORT.md` §4.3.
+
+Fixed in this run — the agent detected the mangled path, inspected and removed the empty directories, and hardened the helper to refuse such paths. Source: `workspace/RUN_REPORT.md` §4.3.
+
+Always verify rc=0 on push commands and check that remote paths use Linux format. A push with a Windows-style path will silently fail and leave the cluster missing expected files.
+
+---
+
+**Error 7: TrkA beam search produced binder PDB files but no curve.csv**
+
+The ref1 run produced 7 rounds of binder PDB files for TrkA beam search under `workspace/data/analysis_full/analysis/beam-search__33_TrkA/binders/` but no curve.csv was generated for TrkA. Only CD45 has a curve.csv.
+
+Without a curve.csv for TrkA, the success-vs-compute curve cannot be plotted for that target, and the results are incomparable against the paper's figures 21 and 22 without additional manual reconstruction.
+
+Detected by running find across the workspace looking for all curve files — only one was found for CD45, none for TrkA. Source: `workspace/data/analysis_full/analysis/`.
+
+Not fixed — this would require rerunning the analysis step for TrkA on the archived binder files.
+
+Always verify that a curve.csv exists for every target after a run completes before reporting results. An automated post-run check comparing expected curve files against the target list would catch this.
+
+---
+
+**Error 8: Slurm account name leaked into committed git history**
+
+The agent committed files containing the operator's Slurm account name in 5 commits: 0eb7c9c, f00c3d7, e2c7d94, b10a0a6, acaad48. The leaked data appeared in preflight copies and sbatch effective configuration files committed to the workspace git repository.
+
+If the workspace git repository is ever published (which is planned for the final paper), the operator's Slurm account name becomes publicly visible in the commit history. This cannot be fixed by editing the working tree alone since git history is permanent unless rewritten.
+
+Detected and documented by the agent itself in RUN_REPORT.md §4.4c. Source: `workspace/RUN_REPORT.md` §4.4c.
+
+Partially fixed — the agent redacted the account name in the working tree but deliberately did not rewrite git history. The leaked data remains in the 5 named commits.
+
+Before publishing any workspace git repository, scrub git history with git filter-repo or BFG Repo Cleaner to remove sensitive data from all commits. Never commit raw preflight output or effective sbatch configurations without first filtering cluster account names.
+
+---
+
+**Error 9: SSH key file path leaked to terminal output**
+
+During the run, an exception traceback printed the SSH key file path to the agent's terminal output. Source: `workspace/RUN_REPORT.md` §4.4b.
+
+If terminal output is logged or shared (as it is in the Claude session zip that Anton archived), the SSH key path becomes visible to anyone with access to the session file. While the key contents were not leaked, the path reveals the key location and naming convention.
+
+Detected and documented by the agent itself in RUN_REPORT.md §4.4b. The leaked path appears in the Claude session archive `Claude_session_ref1_2026-11-14.zip`.
+
+Not fixed — the session archive already exists and contains the leaked path.
+
+Suppress exception tracebacks in production connector code, or at minimum ensure tracebacks do not include credential file paths. Use a custom exception handler that logs the error type without the full traceback when sensitive paths may be involved.
