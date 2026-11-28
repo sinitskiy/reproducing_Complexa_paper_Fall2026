@@ -77,4 +77,4 @@ For each generated candidate:
    report the cluster count as the number of unique successes. Before running Foldseek, verify the input files contain only the binder chain and not the full complex.
 ## Compute
 
-**Ceiling: 30 GPU-hours total of allocated GPU time**. Each method on a given target should get the same GPU-hour allowance. Use only A100 GPUs.
+**Ceiling: 512 GPU-hours total of allocated GPU time**. Each method on a given target should get the same GPU-hour allowance. Use only A100 GPUs. Before installing large packages or licensed software, check whether it is already installed and available via `module load`.
