@@ -23,3 +23,9 @@ Ran Phoenix's hallucination evaluator (Claude-as-judge) over all 110 steps of th
 Mean score 0.17; 7 steps flagged. 
 Biggest find: a verification script (step 105) silences its own errors (stderr discarded, no exit-code check) and deletes its
 log afterward — an empty result there looks identical to "everything matched."
+
+### AgentOps (Kinshuk Singh)
+
+AgentOps requires live instrumentation and cannot be applied to a finished run. Manually read the full session transcript (Claude_session_ref1_2026-11-14.txt, 4,460 lines) as the equivalent approach.
+
+Two findings. A read-only subagent investigating the repo code produced two inaccurate claims — that finals are generally duplicates of lookaheads, and that AF2 reward failures occurred in some rounds — both wrong by measurement and only caught post-hoc. Second, gen_job.py was called 8 times with a broken argument before the agent noticed and retried, adding latency with no output written.
