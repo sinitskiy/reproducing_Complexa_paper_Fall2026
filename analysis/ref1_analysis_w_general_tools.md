@@ -5,7 +5,12 @@ Attempted first. TrajAudit's core investigator requires gold_patch, failed_test_
 (SWE-bench style coding agents), with no equivalent in a GPU/science run like ref1. Could not apply it without fabricating placeholder values that would make any diagnosis meaningless.
 No errors found, because it could not be run.
 
-# Aegis (ICLR 2026)
+### Aegis (ICLR 2026) (Kinshuk Singh)
+
+kfq20/AEGIS @ 18fecc5. Its evaluator wants a Gemini key and data in Who&When format, so I went through the ref1 session against its FM codes myself.
+Aegis pins an error on an agent and one of 14 codes. ref1 is basically one agent start to finish, so most of the list doesn't apply. The one spot where a second agent shows up is also where it went wrong. A read-only subagent read the repo code and handed back claims the run then used. Two were wrong. The manifest only calls them inaccurate after a spot-check later. FM-3.3, incorrect verification. One more, FM-1.3: gen_job.py ran eight times with the same broken --tag -w1 before anyone fixed it.
+
+Heads up if you try this: pip install aegis-core gives you a Minecraft package, not this. You want aegis-mas from the repo, and even that wheel is missing malicious_factory.strategies and won't import. Clone it instead.
 
 # Arize Phoenix Solid
 found no mention of such name. Arize only makes two products: Phoenix (open-source, self-hosted) and Arize AX (the paid, managed enterprise version).
