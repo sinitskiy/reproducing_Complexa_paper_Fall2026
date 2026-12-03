@@ -220,3 +220,13 @@ __marimo__/
 # Intermediate files for the Fig. 4 structure render (the PNG it produces is
 # checked in under docs/paper/figures/data/).
 docs/paper/figures/_render/
+
+# Connector config: holds the operator's cluster username, Slurm account and
+# key path. The example file is the one that belongs in the repo.
+compute/connector_config.json
+connector_config.json
+
+# Run archives and session transcripts: these carry home directory paths,
+# cluster accounts and command lines from whoever ran them.
+*audit.log
+*_session_*.txt
