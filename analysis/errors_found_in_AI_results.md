@@ -541,3 +541,23 @@ Detected and documented by the agent itself in RUN_REPORT.md §4.4b. The leaked 
 Not fixed — the session archive already exists and contains the leaked path.
 
 Suppress exception tracebacks in production connector code, or at minimum ensure tracebacks do not include credential file paths. Use a custom exception handler that logs the error type without the full traceback when sensitive paths may be involved.
+
+---
+
+## Errors found in the Takeda ref2 run (2026-11-27)
+
+*Jiahe Cao. Week 12, subtask 7. From the archive `agenticAI_run_Takeda_ref2_2026-11-27` and `sacct`.*
+
+Error 30: The Big Run's archive has no session export, home tarball or laptop zip
+Every run archived since 2026-11-06 has all three, Gilead ref2 of the day before included. This one has the listing and tarball.
+The subtask 2 tools read the session export, so none can be pointed at this run, and the scratch's only five `events/*.jsonl` are from test runs.
+Not fixed; the run continues, so the parts can still be collected.
+
+Error 31: BBF-14 best-of-N shrank its batch on each failure and the weaker copy kept the plain name
+`generate` exited 1 on 15 of `cx_bbf14_best_of_n`'s 28 rounds, the only tracebacks in the run. Each time the harness retried with a smaller `nsamples` and kept what that attempt produced, ending at 976 candidates against the rerun's 1792. Slurm marks both COMPLETED.
+Both were clustered, giving 94 successes and 64 unique against 177 and 95 to 98. The plain name understates BBF-14 best-of-N by a third.
+Not fixed. Remove the superseded copy and say which the curve uses.
+
+Error 32: The ordering range covers the gap between the top two methods on two targets
+`cluster_summary.json` gives unique successes under four orderings. crsas6: beam search 40 to 44, FKS 37 to 40. derf21: 73 to 77 against 72 to 75. The ranges meet, so one ordering cannot rank them.
+Carry the range wherever the curves compare them.
