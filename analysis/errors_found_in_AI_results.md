@@ -541,3 +541,63 @@ Detected and documented by the agent itself in RUN_REPORT.md Â§4.4b. The leaked 
 Not fixed â€” the session archive already exists and contains the leaked path.
 
 Suppress exception tracebacks in production connector code, or at minimum ensure tracebacks do not include credential file paths. Use a custom exception handler that logs the error type without the full traceback when sensitive paths may be involved.
+
+---
+
+## Errors found in the Sonnet 5.5 Extra High interim run (2026-11-12)
+
+*Ritwik Mohan. Subtask 7. Source: `runs/2026-11-12-sonnet55-extrahigh/KEY_FINDINGS.md` §2.*
+
+---
+
+## Error 30: TERM trap did not exit
+
+`trap cleanup EXIT TERM INT` handled SIGTERM but did not exit, so cancelled job J1 (11831748) ran its full workload. sacct allocation: 66 s. Batch step: 136 s.
+
+Extra GPU occupancy charged to the ceiling with no usable output produced.
+
+Found by comparing sacct allocation elapsed against batch step elapsed for J1.
+
+Fixed from J2: `trap 'cleanup; exit' TERM INT`.
+
+Use separate trap handlers that call exit. A combined trap that falls through is not a cancellation handler.
+
+---
+
+## Error 31: timeout without -k does not stop the generate process
+
+`timeout 300` sent SIGTERM but Lightning 2.5.6's handler logs the signal and sets a flag without exiting. J4's generate process ran 93 s past the limit. Source: saved log `[rank: 0] Received SIGTERM: 15`.
+
+Job held the GPU past the intended limit; overrun not visible in sacct.
+
+Found by reading the generate log after the timeout fired.
+
+Fixed from J5: `timeout -k 15 300 ...` — SIGKILL sent 15 s after SIGTERM if the process has not exited.
+
+Always use `timeout -k` when the target process may ignore SIGTERM.
+
+---
+
+## Error 32: Stage success judged from return code, not output files
+
+J4 returned rc=124 (timeout). The script skipped evaluation and recording, discarding J4's candidates. The rewards CSV was already written — generation had finished. 0.4000 GPU-h produced nothing.
+
+Found when J4 showed FAILED in the job log but the rewards CSV existed with the expected finals count.
+
+Fixed: success judged from output files present and non-empty, not from rc.
+
+Check output files before skipping downstream stages. rc != 0 does not mean the stage produced nothing.
+
+---
+
+## Error 33: fetch wrote an empty log on connection reset
+
+During a login-node reset, `fetch` returned rc=0 and wrote a 0-line file for the TrkA beam log.
+
+Downstream steps would process an empty file silently.
+
+Found by checking line count of every fetched log.
+
+Fixed: verify every log is non-empty and ends with its END marker before proceeding.
+
+rc=0 from a network fetch is not sufficient. Always check content.
