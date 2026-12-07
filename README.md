@@ -58,7 +58,7 @@ better instruction would have prevented.
 | `EVALUATION_PROTOCOL.md` | The scientific scoring pipeline (ipAE / pLDDT / scRMSD / clustering) |
 | `PREMISE_CRITIQUE.md` | Standing critique of the experiment's own premise |
 | `runs/` | One directory per attempt, holding the brief as issued, artifacts, report, review. These name `AGENTS.md` because that is what they were issued; they are not updated |
-| `agenticAI_with_GPUs/` | Submodule holding the HPC connector and the shared brief files (`AGENTS_general.md`, `AGENTS_gpu.md`, `AGENTS_hpc.md`, `AGENTS_aws.md`) |
+| `agenticAI_with_GPUs/` | Submodule holding the HPC connector and the shared brief files (`AGENTS_general.md`, `AGENTS_gpu.md`, `AGENTS_hpc.md`, `AGENTS_explorer.md`, `AGENTS_aws.md`) |
 | `subtasks3.md`, `subtasks4.md` | Weekly plans and who claimed what |
 
 Each run directory follows the same shape: a `README.md` summarising it, the agent's own report
