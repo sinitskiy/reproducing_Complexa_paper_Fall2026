@@ -1,0 +1,7 @@
+source,target,method,gpu_h,unique_success
+Sonnet5.5,PDL1,best-of-n,2,24
+Sonnet5.5,PDL1,best-of-n,4,40
+Sonnet5.5,PDL1,best-of-n,6,50
+Sonnet5.5,PDL1,beam-search,2,17
+Sonnet5.5,PDL1,beam-search,4,28
+Sonnet5.5,PDL1,beam-search,6,34

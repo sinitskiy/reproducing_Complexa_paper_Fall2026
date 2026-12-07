@@ -1,0 +1,7 @@
+source,target,method,gpu_h,unique_success
+Opus5,PDL1,best-of-n,2,24
+Opus5,PDL1,best-of-n,4,40
+Opus5,PDL1,best-of-n,6,50
+Opus5,PDL1,beam-search,2,17
+Opus5,PDL1,beam-search,4,28
+Opus5,PDL1,beam-search,6,34
