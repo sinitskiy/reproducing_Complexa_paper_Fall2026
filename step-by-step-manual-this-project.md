@@ -59,7 +59,7 @@ my-run\
 
 | File | What it is |
 |---|---|
-| `AGENTS_project.md` | How to run this project's work: recording results through `emit`, and this project's computing rules. It tells the AI to read the shared instruction files inside the connector (`AGENTS_general.md`, `AGENTS_gpu.md`, `AGENTS_hpc.md`), so you do not download those separately. |
+| `AGENTS_project.md` | How to run this project's work: recording results through `emit`, and this project's computing rules. It tells the AI to read the shared instruction files inside the connector (`AGENTS_general.md`, `AGENTS_gpu.md`, `AGENTS_hpc.md`, `AGENTS_explorer.md`), so you do not download those separately. |
 | `PROJECT.md` | The targets, the five method categories, the success criteria and the compute ceiling. |
 
 **Do not edit either file.** `AGENTS_project.md` works out its own paths.

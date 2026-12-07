@@ -1,4 +1,4 @@
-<!-- version: agents-project-v2  draft 2026-11-14 -->
+<!-- version: agents-project-v3  draft 2026-12-07 -->
 <!-- Operator note. Computational instructions specific to this project.
      The bio/chem scope of the work is in PROJECT.md, not here. -->
 
@@ -11,7 +11,8 @@ more than one project, and they are beside this file:
 |---|---|
 | `agenticAI_with_GPUs/AGENTS_general.md` | Workspace, reporting rules, survival rules that apply to any run |
 | `agenticAI_with_GPUs/AGENTS_gpu.md` | The connector, and survival rules for work sent to an external GPU |
-| `agenticAI_with_GPUs/AGENTS_hpc.md` | The instructions specific to Explorer cluster and Slurm |
+| `agenticAI_with_GPUs/AGENTS_hpc.md` | The instructions specific to Slurm clusters |
+| `agenticAI_with_GPUs/AGENTS_explorer.md` | The instructions specific to the Explorer cluster |
 | `agenticAI_with_GPUs/AGENTS_aws.md` | AWS, currently a placeholder |
 
 **Read all that apply to the backend you were given, before the first unit of work.** Where
