@@ -541,3 +541,15 @@ Detected and documented by the agent itself in RUN_REPORT.md §4.4b. The leaked 
 Not fixed — the session archive already exists and contains the leaked path.
 
 Suppress exception tracebacks in production connector code, or at minimum ensure tracebacks do not include credential file paths. Use a custom exception handler that logs the error type without the full traceback when sensitive paths may be involved.
+
+---
+
+## Errors found in the Takeda ref2 final results
+
+*Jiahe Cao. Subtask 7. From `laptop_Takeda_ref2_2026-11-27.zip` and `Explorer_home.tar.gz` in the shared folder, uploaded 2026-12-06.*
+
+Error 30: RUN_REPORT.md section F5 gives the re-run the first attempt's GPU-hours, and takes the wrong cell out of the comparison
+F5 ends: "The re-run's 5.4358 GPU-h are in the spend but not in the comparison." Both halves belong to the other cell. In `per_cell.csv` the BBF-14 best-of-N row is `rerun.bbf_14.best_of_n`, job 12227708, 19,925 s = 5.5347 GPU-h, so the re-run is what the comparison uses. 5.4358 GPU-h (19,569 s) is the superseded first attempt, labelled that way in F6 and in the section 3 re-run table. F6's 260.9156 GPU-h over the 48 comparison cells is the sum of the 939,296 s that includes 19,925, not 19,569.
+Not fixed. The sentence should name the first attempt.
+
+Re-derived with no further disagreement, from `per_cell.csv`, `curve_points.csv` and the run's own event records: every row of `final_numbers.md` table A, the sums and ratios of B, the ranks of C, the four draw sums of E, tables F and G rebuilt from the curve points alone, the budget split 939,296 + 58,728 + 19,569 + 2,471 s, and the draw-0 cluster count of all 51 cells recounted from the `cluster` records.
