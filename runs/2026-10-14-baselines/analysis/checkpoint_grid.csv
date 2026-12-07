@@ -1,6 +1,0 @@
-fraction,gpu_hours,gpu_seconds,note
-0.0625,0.0732,264,"derived from week-4 max measured spend, NOT a registered B_max"
-0.1250,0.1465,527,"derived from week-4 max measured spend, NOT a registered B_max"
-0.2500,0.2929,1055,"derived from week-4 max measured spend, NOT a registered B_max"
-0.5000,0.5858,2109,"derived from week-4 max measured spend, NOT a registered B_max"
-1.0000,1.1717,4218,"derived from week-4 max measured spend, NOT a registered B_max"

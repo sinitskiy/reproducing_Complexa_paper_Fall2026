@@ -1,7 +1,0 @@
-{
-  "cluster_rmsd_angstrom": 1.0,
-  "clustering": "online nearest fixed leader; first successful member is representative",
-  "synthetic": true,
-  "numpy_version": "1.26.4",
-  "matplotlib_version": "3.11.2"
-}

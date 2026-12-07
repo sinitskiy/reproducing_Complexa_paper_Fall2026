@@ -1,5 +1,0 @@
-JobID                       JobName  Partition                                    AllocTRES    Elapsed   TotalCPU      State ExitCode 
------------- ---------------------- ---------- -------------------------------------------- ---------- ---------- ---------- -------- 
-11074806                   bdL_TrkA        gpu billing=108,cpu=8,gres/gpu=1,mem=65536M,nod+   02:50:11   00:00:00    RUNNING      0:0 
-11074806.ba+                  batch                      cpu=8,gres/gpu=1,mem=65536M,node=1   02:50:11   00:00:00    RUNNING      0:0 
-11074806.ex+                 extern            billing=108,cpu=8,gres/gpu=1,mem=65536M,nod+   02:50:11   00:00:00    RUNNING      0:0 

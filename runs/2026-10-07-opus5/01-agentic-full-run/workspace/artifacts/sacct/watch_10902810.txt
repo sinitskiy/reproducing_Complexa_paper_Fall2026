@@ -1,9 +1,0 @@
-watching 10902810 on hpc (poll 60s; Ctrl-C stops watching, not the run)
-  17:15:47  pending
-  17:22:49  running
-  18:53:10  failed
-
-10902810: failed
-JobID|State|Elapsed|TotalCPU|MaxRSS|ReqTRES
-10902810|TIMEOUT|01:20:19|23:47.902||billing=116,cpu=16,gres/gpu=1,mem=96G,node=1
-10902810.batch|CANCELLED|01:30:19|23:47.901|5639908K|

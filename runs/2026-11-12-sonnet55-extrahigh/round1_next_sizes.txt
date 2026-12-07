@@ -1,7 +1,0 @@
-pair                     size elapsed_s evaluated   fill%    cand/s unclipped  NEXT size
-CD45/best_of_n             40      1237       40     52%   0.03581      59.3         59
-CD45/beam_search            4      1158       16     48%   0.01541       6.4          6
-CD45/fk_steering            4      1107       16     46%   0.01621       6.7          6
-TrkA/best_of_n             60      1762       60     73%   0.03654      60.5         61
-TrkA/beam_search            4       848       16     35%   0.02198       9.1          6
-TrkA/fk_steering            4       734       16     31%   0.02606      10.8          6

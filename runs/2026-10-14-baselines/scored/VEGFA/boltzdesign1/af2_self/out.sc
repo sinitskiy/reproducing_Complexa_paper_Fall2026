@@ -1,9 +1,0 @@
-SCORE:     binder_aligned_rmsd pae_binder pae_interaction pae_target plddt_binder plddt_target plddt_total target_aligned_rmsd time description
-SCORE:        2.221    5.907   27.239    3.107   89.877   95.953   93.610   16.730   90.029        design_01_af2pred
-SCORE:       16.028   17.922   27.734    2.856   40.800   96.549   75.736   51.768   83.270        design_02_af2pred
-SCORE:        9.565   16.963   27.672    2.890   39.745   96.381   75.475   15.430   91.419        design_03_af2pred
-SCORE:        3.793   14.266   21.554    3.196   56.685   92.189   79.009    5.028   90.016        design_04_af2pred
-SCORE:        3.311   10.525   27.676    3.095   65.716   96.091   83.903   45.903   88.473        design_05_af2pred
-SCORE:        2.493    6.083   25.673    2.990   73.025   96.786   91.484   62.453   85.157        design_06_af2pred
-SCORE:       11.143   18.606   27.342    2.925   44.307   95.790   76.250   12.071   92.092        design_07_af2pred
-SCORE:        6.437   16.896   22.088    3.199   54.543   91.921   76.299    9.370   90.820        design_08_af2pred

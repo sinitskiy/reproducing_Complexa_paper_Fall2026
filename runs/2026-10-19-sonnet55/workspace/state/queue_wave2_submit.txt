@@ -1,9 +1,0 @@
-     JOBID         NAME    STATE     TIME                   REASON TRES_PER_NODE
-  11251641        ir_fk  PENDING     0:00 Nodes required for job a gres/gpu:h200:1
-  11251688      vg_beam  PENDING     0:00                 Priority gres/gpu:h200:1
-  11251677     vg_indep  PENDING     0:00                 Priority gres/gpu:h200:1
-  11251665    ir_refine  PENDING     0:00                 Priority gres/gpu:h200:1
-  11251647      ir_mcts  PENDING     0:00                 Priority gres/gpu:h200:1
-  11251692        vg_fk  PENDING     0:00                 Priority gres/gpu:h200:1
-  11251617      ir_beam  RUNNING     4:20                     None gres/gpu:h200:1
-  11251606     ir_indep  RUNNING     5:26                     None gres/gpu:h200:1

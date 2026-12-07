@@ -1,7 +1,0 @@
-     JOBID           NAME    STATE     TIME               REASON TRES_PER_NODE
-  11249288        tr_mcts  PENDING     0:00             Priority gres/gpu:h200:1
-  11249283          tr_fk  PENDING     0:00             Priority gres/gpu:h200:1
-  11249268        tr_beam  PENDING     0:00             Priority gres/gpu:h200:1
-  11249241       tr_indep  PENDING     0:00             Priority gres/gpu:h200:1
-  11249237      cal_vegfa  PENDING     0:00 Nodes required for j gres/gpu:h200:1
-  11249308      tr_refine  PENDING     0:00             Priority gres/gpu:h200:1

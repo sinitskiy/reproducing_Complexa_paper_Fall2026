@@ -1,7 +1,0 @@
-watching 10896284 on hpc (poll 90s; Ctrl-C stops watching, not the run)
-  14:32:37  done
-
-10896284: done
-JobID|State|Elapsed|TotalCPU|MaxRSS|ReqTRES
-10896284|COMPLETED|00:47:39|48:01.166||billing=116,cpu=16,gres/gpu=1,mem=96G,node=1
-10896284.batch|COMPLETED|00:47:39|48:01.165|7209632K|
