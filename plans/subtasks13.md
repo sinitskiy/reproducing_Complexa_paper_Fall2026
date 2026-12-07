@@ -2,3 +2,4 @@
 2. plus-minus intervals from multiple independent runs, comparisons of Opus 5 vs Sonnet 5.5. Depends on subtask 4 - start only with the updated and approved new *md. files. Claimed by: Poornima
 3. making it work on AWS (based on step-by-step-manual-aws.md, compute/runners/aws.py, ‎compute/RUNBOOK_aws.md, AGENTS_aws.md from the agenticAI_with_GPUs repo) - I've emailed Arjun asking for advice on how to proceed. Claimed by: Neel
 4. split AGENTS_hpc.md into two parts (HPC and Explorer) & make sure AI doesn't install torch etc when it’s available. Claimed by: Thaneesh Shanand
+5. video with students from this course talking about their experience. Claimed by: ...
