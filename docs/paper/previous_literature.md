@@ -1,1 +1,57 @@
+[Topic 1 relevance.md](https://github.com/user-attachments/files/36004514/Topic.1.relevance.md)
 
+# HW11 Lit Review — Topic 1: Automating protein design with agentic AI
+
+For each paper: DOI or web link, then 1–3 sentences on how it relates to automating protein design with agentic AI, and to our paper reproducing the Complexa work. Written in my own words.
+
+22 entries: 8 peer-reviewed, 10 preprints, 4 industry reports. The matching BibTeX entries keep their original numbering from the source list.
+
+## Peer-reviewed (8)
+
+10.48550/arXiv.2606.02386: AgentPLM gives a protein language model a way to check its own work as it generates, calling ESMFold, FoldX and AutoDock Vina mid-generation and learning from that feedback, instead of just producing a sequence in one pass. It matters for our topic because it shows an agent correcting errors during design itself, and it was tested on enzyme design, antibody optimisation and protein–protein interfaces.
+
+10.48550/arXiv.2604.16896: ProtoCycle is an agent that plans a protein design in words, tries to turn the plan into a sequence, gets tool feedback, and then reflects and revises the plan over several rounds. Its ablation shows the reflection step is what actually improves sequence quality, so it is a good example of the plan–execute gap that agentic systems are supposed to close in text-guided protein design.
+
+10.1039/d6dd00282j: This paper gives every residue position its own LLM agent, and the agents propose mutations in parallel using the design goal, local neighbours, memory and structural feedback, with no fine-tuning at all. The designed helix and coil sequences were then confirmed by circular dichroism in the lab, so it is one of the few multi-agent design papers in this list with wet-lab validation behind it.
+
+10.1002/pro.70547: ProteinMCP wraps 38 protein-design tools behind one Model Context Protocol interface so a single LLM agent can run a whole workflow, finishing a fitness-modelling task in 11 minutes and autonomously designing and picking high-affinity binders and nanobodies. It is useful for our review as the end-to-end platform example: the agent's value is in orchestrating many existing tools, not in inventing a new generative model. (The preprint version is at 10.64898/2026.03.11.711149.)
+
+https://buescholar.bue.edu.eg/mech_eng/292/: Protogenix is a modular multi-agent system that splits protein design across agents using Chroma for generation, OmegaFold for structure prediction and anisotropic network model analysis, coordinated with LangGraph and retrieval-augmented generation. It reached RMSD as low as 1.2 Å, pLDDT above 89 and 95% success after revision, so it shows how a pipeline of specialised agents can automate generation, prediction and mechanical analysis in one system.
+
+https://storage.googleapis.com/lacuna-pdfs-lunar-airport-385023/pdfs/45/f5/45f5d149d341840f229252ae4458b5f5df09cda3d5db3390feb4bf2320a8f70b.pdf: This is the one paper in the topic that directly compares three ways of working on the same hard target, a KRAS G12D neoantigen: a human directing an LLM, a fully autonomous agent, and an agent with a human in the loop. The human-led campaign got 17 high-confidence hits, the agent campaigns 41 and 6, but the authors conclude expert supervision is still essential for binding orientation and candidate selection, so it gives our paper a balanced, controlled comparison rather than just success stories.
+
+10.48550/arXiv.2606.02624: TadA-Bench is a million-variant benchmark built from 31 real TadA directed-evolution rounds, and it tests whether a system can rank variants that will work in future lab rounds, not just fit data it has already seen. Future-round ranking turned out to be much weaker than random-split interpolation, so it is the evaluation ground our paper should point to when asking whether agentic protein engineering actually generalises to the next experiment.
+
+https://openreview.net/pdf?id=HhfzpAPPpZ: An agent-guided workflow picked epitopes with a hotspot-recommendation agent, generated nanobodies with three different methods, and selected candidates with another agent, all against a new desmoplastic small round cell tumour target with no experimental structure and no prior antibody data. Of 116 candidates tested by surface plasmon resonance, 46 gave reliable kinetics with K_D from 0.66 to 305 nM, so it shows agent-guided design working on a genuinely uncharacterised target.
+
+## Preprints (10)
+
+10.48550/arXiv.2603.15952: Agent Rosetta pairs an LLM agent with Rosetta, the physics-based design software, and a structured environment for calling it, so the agent can iteratively refine designs. It matched specialised models and expert baselines on normal amino acids and also handled non-canonical residues, where ML-only methods fail, which shows an agent can make a generalist tool usable for a broad design pipeline rather than a narrow one.
+
+10.48550/arXiv.2609.05818: ABLE is a benchmark, not a design method: it tests how well LLM agents actually use protein-design tools like ProteinMPNN and AlphaFold3, across 15 frontier models and against an expert human baseline. It belongs here because our paper needs a way to judge whether an agent is really doing protein design well, and ABLE found that current models are still inconsistent at planning and at combining biological knowledge with tool use.
+
+10.48550/arXiv.2608.26747: AgentFold does not design proteins directly; it uses a multi-agent search over code changes to improve an ESMFold-based folding model, trying about 80 variants and improving lDDT by 7.5% over independent Codex proposals. It is relevant because better folding models are the foundation that binder-design agents build on, and it shows agents can improve a scientific ML system itself, not just use it.
+
+10.48550/arXiv.2610.24806: Here agentic pipelines designed aptamers that bind proteins (α-thrombin and myoglobin) over three lab cycles, with hit rates rising from 0% to 42.1% on thrombin, and the agents used the lab data to diagnose cross-reactivity and fix specificity. It is the clearest case in this topic for lab-in-the-loop design: the experimental feedback, not a computational score, is what made the designs better round by round.
+
+10.64898/2026.09.22.753604: T-REX is a campaign controller in which LLM Planner and Supervisor agents decide, for each target, whether to rescue a promising design, explore a new method, or exploit a route that is working, while a deterministic controller runs the jobs. It got the highest throughput of distinct structural hits on all seven targets, about 2.43× a tree-search controller, and it directly orchestrates Complexa, BindCraft and BoltzGen tools, so it is the closest paper to the Complexa pipeline our paper reproduces.
+
+https://www.gstatic.com/science-ai/epitope_excision.pdf: This paper first cuts the target down to just the binding interface (epitope excision), which kept the interface geometry almost identical (median Cα RMSD 0.37 Å) while cutting RFdiffusion and AlphaFold3 GPU time by about 88% for a large target, then lets an agentic loop choose where to target and how to spend compute. It matters because it shows an agent making a design campaign affordable for large, realistic targets, and its human-in-the-loop version raised the hit rate from 5.06% to 9.33% under a fixed budget.
+
+10.48550/arXiv.2610.02924: ELMS uses a Critic agent to diagnose what is wrong with a scaffold and a Policy agent to pick a targeted fix, inside a Monte Carlo tree search, so failed evaluations become instructions instead of just a rejection. It solved 26.7 of 30 MotifBench tasks versus 16.0 for the strongest baseline, which makes it a strong example of evaluator feedback driving an agent's next move in motif scaffolding.
+
+10.64898/2026.10.29.762730: LPT fixes the orchestration in advance — each LLM stage runs a bounded agentic loop with its own prompts and tools, and the stages can query a literature database of about 14,000 digested papers. From a single natural-language prompt it designed candidate binders against CALCRL/RAMP1, PD-1/PD-L1 and PVR-TIGIT, so it is the prompt-to-binder example in this topic, and the literature grounding is a useful contrast to agents that rely only on the model's own knowledge.
+
+10.64898/2026.02.05.703998: A GPT-5-driven autonomous lab connected to a fully automated cloud lab optimised cell-free protein synthesis, cutting cost by 40% and raising titer by 27%, with the LLM handling experimental design, execution, analysis and new hypotheses. It is slightly off-centre for our topic because it optimises production rather than designing a new protein, but it is the best example here of an agent closing the loop with real lab hardware.
+
+10.64898/2026.11.23.768516: Bivexia is an AI agent that runs a whole pipeline from discovery and de novo design through preclinical testing, with its decision rules fixed in advance and every pick cryptographically committed before testing. Its LAG-3 compound bound with nanomolar affinity, blocked tau and amyloid-β interactions while sparing MHC class II and FGL1, and reduced pathology in two mouse models, so it shows an agent being held to a defined selectivity goal across targets, not just optimising binding.
+
+## Industry reports (4)
+
+https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf: Claude Opus 4.8 and Mythos Preview ran full binder campaigns against 16 targets from a single protocol prompt, with no human input on any design decision, and produced binders for 14 targets at a 27% hit rate (354 of 1,320 designs bound, tightest K_D 3.9 nM). This is the central piece of evidence in this topic that a frontier agent can run a whole campaign on its own, and it is a useful point of comparison for the autonomous binder campaign our paper studies.
+
+https://www.anthropic.com/research/claude-scorpion-toxin-binder-design: In Anthropic's 20 October 2026 report, Claude worked mostly on its own from one prompt plus four follow-ups, generated 318,484 designs, and produced 17 minibinders that met the criteria against four scorpion neurotoxins, tested by Adaptyv Bio and Twist Bioscience. It is a good real-world test case for autonomous binder design, with the important caveat that the binders were shown to bind, not yet shown to neutralise venom.
+
+https://techcommunity.microsoft.com/blog/microsoft-discovery-blog/nvidia-bionemo-agent-toolkit-bringing-nvidia-models-in-biology-to-every-scientis/4572674: The NVIDIA BioNeMo Agent Toolkit gives AI agents ready-made skills for BioNeMo models, and the Microsoft Discovery agent built on it designs protein binders from a plain-language request using RFD4-Proteina. It is an industry platform rather than a paper, but it shows how agentic binder design is being packaged so a scientist can ask for binders in words instead of running the pipeline by hand.
+
+https://www.profluent.bio/2026-optimization-preprint: Profluent's preprint describes Design Studio, an autopilot where a scientist describes a protein and an assay, and the models learn from one round of lab measurements to improve every measured property in the next round. According to the accompanying press release, its models matched or beat directed evolution and rational design in all six protein families tested in two rounds, but note this is the preprint itself (no bioRxiv DOI was found for it), so it should be cited as industry evidence, not as a peer-reviewed result.
