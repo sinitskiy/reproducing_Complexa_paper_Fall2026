@@ -3,7 +3,7 @@
 
 All 57 configs (19 targets x 3 tools) in
 `runs/2026-09-29-sonnet5-xhigh-v2/baselines/*/target_configs/` carry an absolute
-path under `/Users/toniyaduraj/re do capstone/`, which is a laptop that is not the
+path under `/Users/$USER/<project>/`, which is a laptop that is not the
 cluster. Nothing else in those configs is wrong: the chain IDs, hotspot residues,
 binder length ranges and per-tool flags were all derived from `targets/targets.yaml`
 and verified against each tool's real schema in week 3. Only the directory prefix
