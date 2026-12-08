@@ -87,7 +87,7 @@ commits:
 - **Build on a CPU node, not the login node**, which SIGKILLs `python -m venv`. Partition `short`
   is CPU-only and allows two days.
 - **Regenerate the target configs on the cluster.** Every `target_configs/*.json` carries a
-  `starting_pdb` hardcoded under `/Users/toniyaduraj/re do capstone/`.
+  `starting_pdb` hardcoded under `/Users/$USER/<project>/`.
   `generate_target_configs.py` resolves paths relative to itself, so rerunning it fixes all 19
   with no manual editing.
 
