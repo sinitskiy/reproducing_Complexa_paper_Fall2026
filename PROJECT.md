@@ -27,10 +27,28 @@ Each method spends additional compute at sampling time to improve design quality
 2. **Beam search**.
 3. **Feynman–Kac Steering (FKS)**.
 4. **Monte Carlo Tree Search (MCTS)**.
+5. **Hybrid (probe-and-switch)**.
 
 Where your search procedure needs a scalar signal (reward), use the inter-chain predicted alignment error (ipAE; the lower the better). 
 
-To plot curves, use the following colors: Best-of-N: green, Beam search: red, FKS: purple, MCTS: blue.
+**The hybrid method.** Methods 1-4 are each run on every target. Method 5 decides which of two to
+run, without being told whether the target is simple or hard, because that is not known before
+compute is spent on it. Spend the first 4 GPU-hours on best-of-N, then count the unique successes
+produced so far -- unique, after clustering, not raw. With 16 or more, continue with best-of-N for
+the rest of the budget; with fewer, switch to beam search. The probe is part of the run and not a
+preliminary: its candidates, its successes and its GPU-hours stay on the curve, which continues
+from where the probe left off rather than restarting at zero. The probe budget and the threshold
+are `probe-switch-v1` in `rules.json`; read them from there rather than retyping them, so that
+changing either is a visible change to a data file. Record the decision with the `branch_decided`
+record at the moment you commit: a branch that was never recorded reads afterwards the same as one
+that was never taken.
+
+**Count candidates the same way in both branches**, and say in your report which way that is. A
+beam that treats every lookahead state as an evaluable candidate emits roughly 17 times the
+candidates of one that counts only finals, which moves the GPU-hours behind each point on the curve
+by more than an order of magnitude and makes two runs of this method incomparable.
+
+To plot curves, use the following colors: Best-of-N: green, Beam search: red, FKS: purple, MCTS: blue, Hybrid: orange.
 
 ## Targets
 

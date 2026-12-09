@@ -30,6 +30,11 @@
       "required": ["cluster_id", "members", "method"],
       "optional": ["threshold", "compared_structurally"],
       "note": "method is foldseek and threshold is 0.5 for this project; see PROJECT.md step 6. Cluster counts depend on the order structures reach Foldseek -- see the reporting rule in agenticAI_with_GPUs/AGENTS_general.md."
+    },
+    "branch_decided": {
+      "required": ["policy_id", "probe_gpu_hours", "unique_successes_at_probe", "method_chosen"],
+      "optional": ["candidates_counted", "note"],
+      "note": "Written once per target by the hybrid method, at the moment it commits. Without it the curve shows a method changing mid-run with nothing stating why, and the rule cannot be checked after the fact -- a branch that was never recorded reads the same as one that was never taken. candidates_counted is finals or finals_and_lookaheads: a beam that counts every lookahead state emits roughly 17x the candidates of one counting only finals, so two runs that do not agree on it are not comparable."
     }
   },
 
@@ -59,6 +64,20 @@
       "plddt_input_scale": "0-100",
       "source": "PROJECT.md:177, repository convention",
       "note": "The repository's own convention, which uses >= for pLDDT. Kept as a separate rule rather than a flag, so a run scored each way produces two labelled sets instead of one ambiguous column. The brief asks for both to be reported. Tested on the boundary: pLDDT of exactly 0.900 fails strict-v1 and passes repo-v1."
+    }
+  },
+
+  "search_policies": {
+    "probe-switch-v1": {
+      "policy_id": "probe-switch-v1",
+      "probe_method": "best_of_n",
+      "probe_gpu_hours": 4,
+      "switch_threshold_unique_successes": 16,
+      "continue_method": "best_of_n",
+      "switch_method": "beam_search",
+      "probe_counts_toward_budget": true,
+      "source": "analysis of the reference paper's Figs 21-22, digitized in analysis/paper_fig21_22_digitized.csv",
+      "note": "The hybrid method's decision rule, as data rather than prose, so changing either number is a visible diff instead of an edit to a sentence. Both values are fitted on the reference paper's 19 targets and are a hypothesis until a run of ours confirms them: at this threshold the rule recovered 99.2% of what always picking the better method would have given, against 94.5% for always best-of-N and 97.3% for going by the paper's easy/hard label. 4 GPU-hours is the earliest budget every target in that data shares, not a tuned value. probe_counts_toward_budget is true because the probe is ordinary best-of-N work: its candidates, successes and hours stay on the curve, which continues rather than restarting when the method switches."
     }
   },
 
