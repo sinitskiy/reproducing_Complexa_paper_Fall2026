@@ -1,0 +1,44 @@
+{
+  "profile": "binder-search-comparison-ref3-agent-authored",
+  "_provenance": [
+    "AUTHORED BY THE RUN AGENT, NOT ISSUED BY THE OPERATOR.",
+    "AGENTS_project_ref3.md says the thresholds are in rules.json beside PROJECT.md; no such file was issued (searched /Users/vishakshashikumar/Projects, none found).",
+    "Every threshold below is copied from PROJECT_ref3.md (sha256 6f287e40f0d16ca9723b43c1433eb765d7b6d7f97cc61cdb3b8c7c690435c681), step 5 of 'Evaluation pipeline': ipAE < 7 Angstrom, complex pLDDT > 0.9 (0-1), binder scRMSD < 1.5 Angstrom. Strict inequalities as written there.",
+    "Field names and units follow the example in compute/emit.py's module docstring (ipae_angstrom, plddt_0to1, scrmsd_angstrom).",
+    "Kinds design/score/cluster follow how emit.py's design(), score() and cluster() call write(); extra optional fields are mine and carry no operator source."
+  ],
+  "metrics": ["ipae_angstrom", "plddt_0to1", "scrmsd_angstrom"],
+  "enums": {
+    "seq_source": ["self"],
+    "target": ["Claudin1", "Derf21"],
+    "search_method": ["best_of_n", "beam_search", "fks", "mcts"]
+  },
+  "kinds": {
+    "design": {
+      "required": ["design_id", "path", "sha256", "target", "search_method"],
+      "optional": ["round", "seed", "sample_type", "binder_length", "binder_sequence_sha256", "cell"]
+    },
+    "score": {
+      "required": ["design_id", "seq_idx", "seq_source", "rule_id", "success",
+                   "ipae_angstrom", "plddt_0to1", "scrmsd_angstrom"],
+      "optional": ["note"]
+    },
+    "cluster": {
+      "required": ["cluster_id", "members", "method", "threshold", "compared_structurally"],
+      "optional": ["target", "search_method", "scope", "n_successes_input"]
+    }
+  },
+  "rules": {
+    "binder_success_ref3": {
+      "rule_id": "binder_success_ref3",
+      "criteria": [
+        {"metric": "ipae_angstrom", "op": "<", "value": 7.0},
+        {"metric": "plddt_0to1", "op": ">", "value": 0.9},
+        {"metric": "scrmsd_angstrom", "op": "<", "value": 1.5}
+      ],
+      "all_on_one_sequence": true,
+      "source": "PROJECT_ref3.md, Evaluation pipeline step 5",
+      "note": "All three must hold for the same sequence."
+    }
+  }
+}
