@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """
-Overlay our runs on the paper's Figures 21 and 22 (digitised).
+Overlay our results on the paper's Figures 21 and 22 (digitised), as one
+figure: easy and hard targets together, a panel only where we have a result
+of our own, every curve anchored at (0,0).
 
 Layers, all coloured by search method:
 
-    paper        dashed, open markers   digitised Fig 21/22
-    big run      solid, thick           --ours   (ref2 per-candidate schema)
+    NVidia paper dashed, open markers   digitised Fig 21/22
+    This work    solid, thick           --ours   (ref2 per-candidate schema)
     ref3 arms    thin line + band       --runs   (sample.csv schema)
+
+The ref3 arms are off unless --runs is given: with one or two runs per cell
+the bands say little, and more runs are still being generated.
 
 Each file passed to --runs is one independent run. Runs are grouped into
 arms by their "source" column (Opus5, Sonnet5.5, ...). Within an arm, a
@@ -18,12 +23,10 @@ more; a lone run is drawn thin with no band, because one run has no spread.
 usage:
     python plot_fig21_22_overlay.py \
         --paper paper_fig21_22_digitized.csv \
-        --runs  ref3_opus_results/run1_opus.csv \
-                ref3_opus_results/run2_opus.csv \
-                ref3_sonnet_results/vishak_shashikumar.csv \
+        --ours  ref2_curve_points.csv \
         --out   fig21_22_overlay
 
-Writes <out>_easy.png, <out>_hard.png and <out>_ref3_zoom.png (plus .pdf).
+Writes <out>.png.
 """
 
 import argparse
@@ -208,6 +211,21 @@ def step_eval(xs, ys, grid):
     return np.where(idx >= 0, ys[np.clip(idx, 0, None)], 0.0)
 
 
+def with_origin(df):
+    """Every curve starts at (0,0): no successes before any compute is spent."""
+    parts = []
+    for (t, m), g in df.groupby(["target", "method"], sort=False):
+        g = g.sort_values("gpu_h")
+        if g.gpu_h.min() > 0:
+            # copy the first row so every other column keeps its value
+            head = g.iloc[[0]].copy()
+            head["gpu_h"] = 0.0
+            head["unique_success"] = 0
+            g = pd.concat([head, g], ignore_index=True)
+        parts.append(g)
+    return pd.concat(parts, ignore_index=True)
+
+
 def pool(runs_for_cell):
     """mean and band across runs, on a grid no run has to be extrapolated onto."""
     stop = min(r.gpu_h.max() for r in runs_for_cell)
@@ -322,10 +340,10 @@ def legend_handles(runs, big):
                     label=METHOD_LABEL[m]) for m in METHOD_ORDER]
     h.append(plt.Line2D([], [], color="0.3", linestyle="--", marker="o",
                         markerfacecolor="white", markersize=4,
-                        label="paper (digitised)"))
+                        label="NVidia paper"))
     if big is not None:
         h.append(plt.Line2D([], [], color="0.3", linestyle="-", linewidth=2.6,
-                            label="big run"))
+                            label="This work"))
     counts = {}
     for r in runs:
         counts[r["arm"]] = counts.get(r["arm"], 0) + 1
@@ -343,7 +361,7 @@ def legend_handles(runs, big):
     return h
 
 
-def draw_grid(paper, big, runs, targets, title, outstem, ncols=4, xmax=None):
+def draw_grid(paper, big, runs, targets, outstem, ncols=4, xmax=None):
     nrows = -(-len(targets) // ncols)
     fig, axes = plt.subplots(nrows, ncols,
                              figsize=(4.2 * ncols, 3.4 * nrows), squeeze=False)
@@ -355,11 +373,10 @@ def draw_grid(paper, big, runs, targets, title, outstem, ncols=4, xmax=None):
     h = legend_handles(runs, big)
     fig.legend(handles=h, loc="upper center", ncol=min(len(h), 5),
                frameon=False, bbox_to_anchor=(0.5, 1.0))
-    fig.suptitle(title, y=1.055, fontsize=13, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.96))
-    for ext in ("png", "pdf"):
-        fig.savefig(f"{outstem}.{ext}", dpi=200, bbox_inches="tight")
-        print(f"wrote {outstem}.{ext}")
+    path = f"{outstem}.png"
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    print(f"wrote {path}")
     plt.close(fig)
 
 
@@ -374,10 +391,10 @@ def main():
     ap.add_argument("--zoom-max", type=float, default=6.0)
     args = ap.parse_args()
 
-    paper = load_paper(args.paper)
+    paper = with_origin(load_paper(args.paper))
     to_target = make_target_canon(paper.target.unique())
 
-    big = load_big_run(args.ours, to_target) if args.ours else None
+    big = with_origin(load_big_run(args.ours, to_target)) if args.ours else None
     runs = load_runs(args.runs, to_target)
 
     arms = {}
@@ -394,19 +411,14 @@ def main():
     if run_targets:
         print(f"repeated runs on {len(run_targets)}: {', '.join(run_targets)}")
 
-    for difficulty, figno in (("easy", 21), ("hard", 22)):
-        targets = sorted(paper[paper.difficulty == difficulty].target.unique())
-        draw_grid(paper, big, runs, targets,
-                  f"Figure {figno} ({difficulty} targets): paper vs our runs",
-                  f"{args.out}_{difficulty}")
-
-    # The zoom exists for the targets with repeated runs: at the paper's full
-    # axis a 3.5-hour curve is a stub in the left fifth and the band is invisible.
-    if run_targets:
-        draw_grid(paper, big, runs, run_targets,
-                  f"Targets with repeated runs, first {args.zoom_max:g} GPU-hours",
-                  f"{args.out}_ref3_zoom",
-                  ncols=min(len(run_targets), 2), xmax=args.zoom_max)
+    # Easy and hard targets share one figure, and a panel is only worth drawing
+    # where we have a result of our own to put against the paper's curve.
+    if big is not None:
+        panels = sorted(set(big.target.unique()))
+    else:
+        panels = sorted(set(run_targets) or set(paper.target.unique()))
+    print(f"drawing {len(panels)} panels: {', '.join(panels)}")
+    draw_grid(paper, big, runs, panels, args.out)
 
 
 if __name__ == "__main__":

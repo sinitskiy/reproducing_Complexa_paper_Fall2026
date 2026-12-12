@@ -151,5 +151,24 @@ if BIG.exists():
 else:
     print(f"\n9. big-run file not found at {BIG} - skipped")
 
+print("\n10. every curve is anchored at (0,0)")
+po = ov.with_origin(paper)
+starts = po.loc[po.groupby(["target", "method"]).gpu_h.idxmin()]
+check("paper: all curves start at x=0", (starts.gpu_h == 0).all(),
+      f"{int((starts.gpu_h != 0).sum())} do not")
+check("paper: all curves start at y=0", (starts.unique_success == 0).all(),
+      f"{int((starts.unique_success != 0).sum())} do not")
+check("paper: no points lost or duplicated",
+      len(po) == len(paper) + len(starts) - int((paper.gpu_h == 0).sum()),
+      f"{len(paper)} -> {len(po)}")
+if BIG.exists():
+    bo = ov.with_origin(big)
+    bs = bo.loc[bo.groupby(["target", "method"]).gpu_h.idxmin()]
+    check("big run: all curves start at (0,0)",
+          (bs.gpu_h == 0).all() and (bs.unique_success == 0).all())
+    check("big run: endpoints unchanged by anchoring",
+          bo.groupby(["target", "method"]).unique_success.max().equals(
+              big.groupby(["target", "method"]).unique_success.max()))
+
 print("\n" + ("ALL CHECKS PASSED" if not fails else f"{len(fails)} FAILED: {fails}"))
 sys.exit(1 if fails else 0)
