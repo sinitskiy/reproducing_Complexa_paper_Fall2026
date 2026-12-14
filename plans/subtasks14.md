@@ -5,3 +5,6 @@
 5. (counts as 1/2 HW) Manually checking a statement about a human error on 3 targets. Claimed by: Vishak Shashikumar
 
 more to be added
+
+6\. Subtask 6. Make the AWS connector work (based on step-by-step-manual-aws.md, compute/runners/aws.py, compute/RUNBOOK\_aws.md, AGENTS\_aws.md from the agenticAI\_with\_GPUs repo). Explorer is down, so this unblocks subtasks 1 and 2. Claimed by: Kinshuk Singh
+
