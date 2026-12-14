@@ -361,7 +361,8 @@ def legend_handles(runs, big):
     return h
 
 
-def draw_grid(paper, big, runs, targets, outstem, ncols=4, xmax=None):
+def draw_grid(paper, big, runs, targets, outstem, ncols=3, xmax=None,
+              legend_cols=3):
     nrows = -(-len(targets) // ncols)
     fig, axes = plt.subplots(nrows, ncols,
                              figsize=(4.2 * ncols, 3.4 * nrows), squeeze=False)
@@ -371,7 +372,9 @@ def draw_grid(paper, big, runs, targets, outstem, ncols=4, xmax=None):
         axes[j // ncols][j % ncols].axis("off")
 
     h = legend_handles(runs, big)
-    fig.legend(handles=h, loc="upper center", ncol=min(len(h), 5),
+    # matplotlib fills legend columns top-to-bottom, so with the handle order
+    # above, 3 columns give: methods | methods | paper/this work.
+    fig.legend(handles=h, loc="upper center", ncol=min(len(h), legend_cols),
                frameon=False, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     path = f"{outstem}.png"
@@ -388,6 +391,10 @@ def main():
     ap.add_argument("--runs", nargs="*", default=[],
                     help="one sample.csv-format file per independent run")
     ap.add_argument("--out", default="fig21_22_overlay")
+    ap.add_argument("--ncols", type=int, default=3,
+                    help="panels across the figure (default 3)")
+    ap.add_argument("--legend-cols", type=int, default=3,
+                    help="columns in the legend (default 3)")
     ap.add_argument("--zoom-max", type=float, default=6.0)
     args = ap.parse_args()
 
@@ -418,7 +425,8 @@ def main():
     else:
         panels = sorted(set(run_targets) or set(paper.target.unique()))
     print(f"drawing {len(panels)} panels: {', '.join(panels)}")
-    draw_grid(paper, big, runs, panels, args.out)
+    draw_grid(paper, big, runs, panels, args.out,
+              ncols=args.ncols, legend_cols=args.legend_cols)
 
 
 if __name__ == "__main__":
