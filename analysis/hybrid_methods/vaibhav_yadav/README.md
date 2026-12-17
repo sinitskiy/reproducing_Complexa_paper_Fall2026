@@ -347,3 +347,79 @@ curve point.
 | `../../../ledgers/` | append-only per-chunk ledgers, including the defective runs |
 | `../../../events/` | provenance: import hashes, env pin, smoke attestation, warm-start diff |
 | `../../../rules.json` | scoring policy, citations, and recorded limits |
+
+---
+
+# Part 2: the offline analysis that produced the 1.5 h probe
+
+The live run above existed to test a switch rule derived offline, with no
+GPU time, from `analysis/ref2_curve_points.csv` (924 rows, 13 targets,
+both arms time-resolved).
+
+## Venkat's rule, and what I changed
+
+His rule: run best-of-N for 4 GPU-h, count unique successes after
+clustering; 16 or more stay on best-of-N, fewer switch to beam. The
+probe's results stay on the curve.
+
+I changed the probe length, not the logic. 4 GPU-h is longer than the
+decision needs.
+
+## Method
+
+Replayed both policies over the recorded curves. `best_of_n_first_attempt`
+excluded as a superseded rerun; each target compared at the horizon both
+arms reached (~5.4 GPU-h). Betv1 returns zero from every method, so there
+is no right answer there: 12 decided targets, not 13.
+
+## Result
+
+| probe | hard-target max | easy-target min | LOO threshold | LOO accuracy |
+|---|---|---|---|---|
+| 1.0 h | 4 | 10 | 7-9 | 12/12 |
+| 1.5 h | 6 | 18 | 11-14 | 12/12 |
+| 2.0 h | 6 | 23 | 14-18 | 12/12 |
+| 4.0 h | 9 | 46 | 27-31 | 12/12 |
+
+Thresholds are fit leave-one-out: calibrated on 11 targets, evaluated on
+the held-out one, rotated. 1.0 h holds too, but with a margin of ~3
+designs; 1.5 h (margin ~5) is the recommended operating point.
+
+The 4 h row is worth noting: LOO puts the threshold at 27-31, not 16.
+Venkat's 16 classifies correctly anyway because the gap there is wide,
+but it was not calibrated.
+
+## Does it beat best-of-N and beam search?
+
+Identical to Venkat's rule on all 7 easy targets. The difference is
+entirely on the 5 hard ones, where switching 2.5 h earlier hands beam
+more budget:
+
+| target | pure best-of-N | pure beam | Venkat (4 h, 16) | mine (1.5 h, 12) |
+|---|---|---|---|---|
+| CD45 | 5 | 9 | 4-8 | 6-9 |
+| CbAgo (PAZ) | 0 | 1 | 0 | 1 |
+| Claudin1 | 15 | 19 | 9-13 | 12-18 |
+| HER2-AAV | 0 | 2 | 1 | 1 |
+| SpCas9 | 12 | 18 | 7-14 | 15-17 |
+
+Beats or matches on all 5, loses nowhere. But on hard targets both
+hybrids still trail pure beam (Claudin1 19 vs 12-18, SpCas9 18 vs 15-17):
+the probe is not free. A shorter probe shrinks that gap without removing
+it, and pure beam is only the right choice if you already know the target
+is hard, which is what the probe exists to find out.
+
+## Why the ranges
+
+On a switch the total is bracketed, not exact: cluster IDs in ref2 are
+namespaced per cell, so the union of probe and post-switch clusters
+cannot be computed from repo data. Low = `max(branch)`, high = sum.
+Non-switch rows are exact. Totals across targets are omitted — IFNAR2
+alone contributes 257 and would swamp a sum.
+
+## Reproduce
+
+    python3 replay.py        # per-target curve table
+    python3 decide_early.py  # probe-length sweep
+    python3 loo.py           # leave-one-out validation
+    python3 policies.py      # per-target comparison + results_per_target.csv
