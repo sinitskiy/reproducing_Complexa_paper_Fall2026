@@ -11,7 +11,7 @@ Claimed by: Thaneesh Shanand (justification of a request to RC to give us more r
 Recompute ipAE, complex pLDDT and binder scRMSD by hand (without relying on AI) on a sample of ref1's successes, from
 the archived structures, and compare against what ref1 reported. Deliverable:
 `analysis/ref1_scores_verification.md`, very concise (no copying of AI output), naming the sample and the files each number came from.
-Claimed by: Vaibhav Yadav
+Claimed by: ... (somebody who didn't do it last time)
 
 Check ref1's clustering: that the Foldseek inputs held the binder chain alone, that TM-score 0.5
 was the threshold actually used, and that each unique-success count follows from its cluster file.
