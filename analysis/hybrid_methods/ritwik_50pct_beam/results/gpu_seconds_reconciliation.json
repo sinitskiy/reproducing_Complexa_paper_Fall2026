@@ -1,0 +1,40 @@
+{
+  "12670068": {
+    "measured_campaign_s": 16055,
+    "billed_gpu_s": 16203,
+    "campaigns": 4,
+    "unattributed_s": 148
+  },
+  "12670052": {
+    "measured_campaign_s": 15676,
+    "billed_gpu_s": 15799,
+    "campaigns": 25,
+    "unattributed_s": 123
+  },
+  "12670086": {
+    "measured_campaign_s": 16045,
+    "billed_gpu_s": 16203,
+    "campaigns": 14,
+    "unattributed_s": 158
+  },
+  "12670019": {
+    "measured_campaign_s": 16118,
+    "billed_gpu_s": 16204,
+    "campaigns": 5,
+    "unattributed_s": 86
+  },
+  "12669994": {
+    "measured_campaign_s": 15815,
+    "billed_gpu_s": 15926,
+    "campaigns": 28,
+    "unattributed_s": 111
+  },
+  "12670038": {
+    "measured_campaign_s": 16155,
+    "billed_gpu_s": 16204,
+    "campaigns": 14,
+    "unattributed_s": 49
+  },
+  "_unattributed_campaigns": []
+}
+
