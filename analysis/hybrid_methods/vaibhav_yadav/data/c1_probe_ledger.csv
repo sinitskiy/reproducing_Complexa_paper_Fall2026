@@ -1,0 +1,6 @@
+chunk,run_name,rc,chunk_s,cum_gpu_hours,nsamples_requested,n_refolded,n_refolded_cum,raw_successes,raw_successes_cum,unique_successes,all_candidate_members,all_candidate_clusters,distinct_sequences_cum,chain_input_verified,cluster_s,is_calibration,marginal_s_per_candidate,fixed_s_per_invocation,refolds_per_sample,seeds
+1,hyb_C1_spcas9_probe_c001,0,657.045,0.191809,4,8,8,0,0,0,8,8,8,True,33.469,True,,,,[1005]
+2,hyb_C1_spcas9_probe_c002,0,1034.198,0.490321,12,24,32,0,0,0,32,20,32,True,40.446,True,23.57204768731288,468.5,2.0,[2005]
+3,hyb_C1_spcas9_probe_c003,1,1028.804,0.787252,24,0,32,0,0,0,32,20,32,True,40.147,False,23.57204768731288,468.5,2.0,[3005]
+4,hyb_C1_spcas9_probe_c004,0,1858.826,1.320761,24,48,80,0,0,0,80,53,80,True,61.806,False,23.57204768731288,468.5,2.0,[4005]
+5,hyb_C1_spcas9_probe_c005,0,399.67,1.448936,1,2,82,0,0,0,82,53,82,True,61.759,False,23.57204768731288,468.5,2.0,[5005]

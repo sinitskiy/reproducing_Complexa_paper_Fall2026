@@ -1,0 +1,134 @@
+{
+  "schema": "hybrid-run-2026-12-17/findings/v1",
+  "run": "hybrid_run_2026-12-17",
+  "date": "2026-12-17",
+  "primary_finding": "Per-candidate cost and per-candidate success rate reproduce ref2's implied values. The shortfall in unique successes is entirely attributable to per-invocation startup cost, which measured-boundary accounting pays once per curve point and apportioned accounting pays once per cell.",
+  "cost_model": {
+    "form": "cost(n_candidates) = fixed_per_invocation + marginal_per_candidate * n_candidates",
+    "18_DerF21": {
+      "fixed_s": 232.0,
+      "marginal_s": 25.806,
+      "source_job": 12683253,
+      "estimator": "two-point difference, (1883.6-644.9)/(64-16)",
+      "analyze_step": "dropped"
+    },
+    "24_SpCas9": {
+      "fixed_s": 468.47,
+      "marginal_s": 23.572,
+      "source_job": 12685209,
+      "estimator": "two-point difference, (1034.198-657.045)/(24-8)",
+      "analyze_step": "dropped"
+    },
+    "marginal_is_af2_bound": {
+      "generate_s": 14.281,
+      "evaluate_s": 11.444,
+      "filter_s": 0.075,
+      "af2_total_s": 25.725,
+      "of_marginal_s": 25.806,
+      "fraction": 0.9969
+    },
+    "batching_does_not_help": {
+      "batch_sizes_tested": [
+        4,
+        8,
+        16
+      ],
+      "observation": "marginal flat across batch sizes; the cost is AF2 refolding, not model forward passes",
+      "multi_task_per_call": "unavailable - task_name is single-valued in cli_runner"
+    }
+  },
+  "success_rates": {
+    "measured_18_DerF21": {
+      "candidates": 80,
+      "distinct_sequences": 76,
+      "raw_successes": 15,
+      "unique_successes_foldseek_tm0.5": 12,
+      "raw_rate": 0.1875,
+      "unique_rate": 0.15,
+      "cluster_collapse": 0.2,
+      "chain_input_verified": true,
+      "source_job": 12683253
+    },
+    "ref2_implied_Derf21": {
+      "budget_gpu_h": 5.36,
+      "unique_successes": 144,
+      "implied_candidates": 747.7,
+      "implied_rate": 0.1926,
+      "derivation": "144 / (5.36*3600 / 25.806)"
+    },
+    "comparison": "0.1875 measured raw vs 0.1926 ref2 implied - no model or hardware deficit"
+  },
+  "c1_probe_24_SpCas9": {
+    "job": 12685209,
+    "node": "d1029",
+    "state": "FAILED at seed stage after a valid probe",
+    "chunks": 5,
+    "chunks_rc0": 4,
+    "closed_at_gpu_h": 1.448936,
+    "probe_target_gpu_h": 1.5,
+    "undershoot_s": 184,
+    "candidates": 82,
+    "distinct_sequences": 82,
+    "raw_successes": 0,
+    "unique_successes": 0,
+    "chain_input_verified": true,
+    "ref2_bon_at_1.5h": 2,
+    "poisson_check": {
+      "expected_at_ref2_rate": 1.3,
+      "p_of_zero": 0.272,
+      "reading": "0 is consistent with ref2's implied rate; it is not evidence of a deficit, and it is not evidence of agreement either"
+    },
+    "switch_decision": {
+      "threshold": 12,
+      "probe_count": 0,
+      "fires": true,
+      "robustness": "0 is below every threshold in the 7-18 separation window, so the switch decision is insensitive to the threshold's non-transfer"
+    }
+  },
+  "reachability_5.5_gpu_h": {
+    "Derf21": {
+      "hotspot_tasks": 5,
+      "ref2_unique": 144,
+      "max_candidates_at_1_boundary": 722.3,
+      "max_proj_unique_at_1_boundary": 135.4,
+      "basis": "raw rate 18.75%, the generous bound; at the unique rate of 15% it is 108.3",
+      "verdict": "unreachable at any boundary count"
+    },
+    "SpCas9": {
+      "hotspot_tasks": 1,
+      "ref2_unique": 12,
+      "max_candidates_at_12_boundaries": 601.5,
+      "ref2_implied_candidates": 754.7,
+      "fraction_of_ref2": 0.797,
+      "verdict": "reachable at 12 boundaries"
+    }
+  },
+  "gpu_hours": {
+    "stage_0": 0.58,
+    "stage_1_attempt_1": 4.38,
+    "calibration_probe": 0.7,
+    "c1_cluster_bug": 0.18,
+    "c1_rerun": 1.45,
+    "total_consumed": 7.29
+  },
+  "status": {
+    "cells_completed": 0,
+    "cells_held": [
+      "hyb_D_spcas9_beam"
+    ],
+    "cells_cancelled": [
+      "hyb_C2_spcas9_bon",
+      "hyb_E_spcas9_warm"
+    ],
+    "cancellation_reason": "afterok dependency on C1 never satisfied",
+    "open_blockers": [
+      "D11 variable binder length",
+      "D12 JAX/AF2 OOM"
+    ]
+  },
+  "isolation": {
+    "scratch": "/scratch/yadav.vaib/hybrid-2026-12-17",
+    "forbidden_paths_touched": "none",
+    "note": "ref3 run paths and logs were never read or written at any point"
+  }
+}

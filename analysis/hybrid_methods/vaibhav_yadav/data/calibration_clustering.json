@@ -1,0 +1,22 @@
+{
+  "task": "18_DerF21",
+  "per_run": {
+    "calib_p1_n8": {
+      "candidates": 16,
+      "raw_successes": 2
+    },
+    "calib_p2_n32": {
+      "candidates": 64,
+      "raw_successes": 13
+    }
+  },
+  "candidates_total": 80,
+  "distinct_sequences": 76,
+  "raw_successes": 15,
+  "unique_successes": 12,
+  "all_candidate_clusters": 31,
+  "chain_input_verified": true,
+  "raw_success_rate": 0.1875,
+  "unique_success_rate": 0.15,
+  "cluster_collapse": 0.2
+}

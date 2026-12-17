@@ -1,0 +1,3 @@
+target,fixed_s_per_invocation,marginal_s_per_candidate,generate_marginal_s,filter_marginal_s,evaluate_marginal_s,af2_share_of_marginal_s,refolds_per_sample,source_job
+18_DerF21,232.0,25.806,14.281,0.075,11.444,25.725,2.0,12683253
+24_SpCas9,468.47,23.572,,,,,2.0,12685209
