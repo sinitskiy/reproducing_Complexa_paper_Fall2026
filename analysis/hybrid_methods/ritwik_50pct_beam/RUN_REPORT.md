@@ -114,14 +114,22 @@ lengths. Decomposing the 201-vs-22:
 
 | IFNAR2 | clusters | distinct lengths drawn | clusters per length |
 |---|---:|---:|---:|
-| best-of-N | 201 | 25 | **8.0** |
+| best-of-N | 201 | 27 | **7.4** |
 | hybrid 50 % | 55 | 7 | **7.9** |
 | beam | 22 | 4 | **5.5** |
 
-Best-of-N sampled 6.3× more lengths than beam and was only 1.45× more diverse *within* a length.
-Beam's mode collapse is real but modest; the dominant effect is that cheap campaigns buy more
-lengths inside a fixed budget. Best-of-N and the hybrid are indistinguishable per length (8.0 vs
-7.9) — the hybrid's lower total is almost entirely that it ran fewer, dearer campaigns.
+Best-of-N sampled 6.75× more lengths than beam and was only 1.35× more diverse *within* a length;
+the two factors multiply to the observed 9.1× (201 / 22). Beam's mode collapse is real but modest;
+the dominant effect is that cheap campaigns buy more lengths inside a fixed budget. Best-of-N and
+the hybrid are indistinguishable per length (7.4 vs 7.9) — the hybrid's lower total is almost
+entirely that it ran fewer, dearer campaigns.
+
+*(Length counts in this table and in §7c were recounted from `results/candidates.csv`, the
+per-candidate evidence table, and three of them were wrong in an earlier draft of this report:
+best-of-N drew 27 lengths rather than 25, CD45 drew 31 rather than 33, and 2 CD45 lengths rather
+than 4 were drawn by more than one method. Cluster and success counts were unaffected — they
+reconcile exactly — and no conclusion changes; the CD45 confound is slightly worse than reported,
+not better.)*
 
 The curves themselves are unchanged and correct as measured: at a fixed budget best-of-N really
 does return 201 unique binders on IFNAR2 and beam really does return 22. The correction is to the
@@ -947,11 +955,11 @@ which length was drawn, not by the search method:
 ```
 L=141  64/64 = 100.0%      L=102  33/64 = 51.6%      L=136  49/128 = 38.3%
 L=154  64/64 = 100.0%      L=153  32/64 = 50.0%      L=193  20/64 = 31.2%
-...and 24 of the 33 lengths drawn returned exactly zero successes, including
+...and 21 of the 31 lengths drawn returned exactly zero successes, including
 L=80, 86, 99, 112, 115, 117, 123, 124, 130, 140, 150, 156, 165, 178...
 ```
 
-Only 4 of 33 lengths were drawn by more than one method, and **beam and hybrid never drew the same
+Only 2 of 31 lengths were drawn by more than one method, and **beam and hybrid never drew the same
 length even once**. There is therefore no confound-free comparison between them anywhere in this
 data. Normalised per length the raw ordering inverts — beam 7 clusters over 3 successful lengths
 (2.3 per length), hybrid 8 over 5 (1.6 per length) — so the hybrid's apparent lead is entirely
@@ -963,8 +971,8 @@ that it happened to draw more lengths.
   CD45 is not such a target. Whether any target is remains open and this run cannot answer it.
 - **Stands:** both beam and hybrid beat best-of-N on CD45 by a wide margin, supported at matched
   length (§RESULT), and best-of-N beats both on IFNAR2 by a wide margin.
-- **Qualified:** best-of-N's IFNAR2 lead is mostly length coverage (6.3×) rather than per-length
-  diversity (1.45×).
+- **Qualified:** best-of-N's IFNAR2 lead is mostly length coverage (6.75×) rather than per-length
+  diversity (1.35×).
 - **Design flaw this exposes, for anyone repeating this:** with `nsamples=1`, binder length is
   confounded with method, because a method's campaign cost decides how many lengths it can afford
   to try. A rerun should either fix the length across all methods or sample lengths identically

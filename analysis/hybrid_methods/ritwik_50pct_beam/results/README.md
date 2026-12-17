@@ -83,7 +83,7 @@ It reconciles exactly with the table above:
 Two things to know when reading it:
 
 - `binder_length` is the single length that campaign drew (`nsamples=1`). On CD45 it explains most
-  of the variance between methods — 24 of the 33 lengths drawn returned zero successes, while
+  of the variance between methods — 21 of the 31 lengths drawn returned zero successes, while
   L=141 and L=154 returned 100 %. This is a **confound in the experiment**, documented in
   `RUN_REPORT.md` §7c and §7e.
 - `cluster_id_strict_v1` is blank for the `_r2` replicate rows. That is deliberate, not missing
