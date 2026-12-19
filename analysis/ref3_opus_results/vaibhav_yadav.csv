@@ -1,0 +1,15 @@
+source,target,method,gpu_h,unique_success
+Opus5,Claudin1,best-of-n,0.2808,0
+Opus5,Claudin1,best-of-n,1.5153,1
+Opus5,Claudin1,best-of-n,2.0258,2
+Opus5,Claudin1,best-of-n,2.7775,3
+Opus5,Claudin1,best-of-n,3.0553,3
+Opus5,Claudin1,beam-search,0.2003,0
+Opus5,Claudin1,beam-search,0.6800,4
+Opus5,Claudin1,beam-search,1.1919,6
+Opus5,Claudin1,beam-search,1.5914,9
+Opus5,Claudin1,beam-search,2.0669,11
+Opus5,Claudin1,beam-search,2.5658,13
+Opus5,Claudin1,beam-search,3.0219,16
+Opus5,Claudin1,beam-search,3.3500,16
+Opus5,Claudin1,beam-search,3.3508,16
