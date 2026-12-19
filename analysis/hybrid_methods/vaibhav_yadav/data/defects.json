@@ -1,0 +1,126 @@
+{
+  "schema": "hybrid-run-2026-12-17/defects/v1",
+  "note": "origin='edit' means the defect was introduced by modifying existing code; origin='fresh' would mean a newly authored file. No defect in this catalogue has origin='fresh'.",
+  "defects": [
+    {
+      "id": "D1",
+      "title": "--gres=gpu:a100:1 does not pin VRAM",
+      "origin": "edit",
+      "introduced_by": "submit plan assumption",
+      "detected": "Stage 1 attempt 1, cell B",
+      "detail": "Explorer A100 nodes are heterogeneous: d1026 is 40 GB, d1028/d1029 are 80 GB. The GRES request does not distinguish them. Cell B landed on d1026 and CUDA-OOM'd on all 23 chunks (rc=1, n_refolded=0).",
+      "cost_gpu_h": 1.37,
+      "fix": "--constraint=a100@80g plus a runtime nvidia-smi VRAM assertion in every cell script."
+    },
+    {
+      "id": "D2",
+      "title": "Calibration estimator structurally dead",
+      "origin": "edit",
+      "introduced_by": "run_cell.py chunk-sizing block",
+      "detected": "Stage 1 attempt 1, all cells",
+      "detail": "Both calibration chunks used the same nsamples, so dn = 0 and the guarded `if dn > 0` branch never executed. marginal_s_per_candidate was null on every row of every cell; the number the chunk plan depended on was never produced.",
+      "cost_gpu_h": 0.0,
+      "fix": "Distinct --calib-n1/--calib-n2 sizes, plus a fatal error (exit 6) when dn == 0 instead of silently skipping."
+    },
+    {
+      "id": "D3",
+      "title": "Chunks never resized; throughput far below plan",
+      "origin": "edit",
+      "introduced_by": "probe-closing branch",
+      "detected": "Stage 1 attempt 1",
+      "detail": "The probe-closing and fit-to-remaining branches were gated on `and marginal`, which D2 left as None, so neither ever fired. C1 refolded 64 candidates in 1.47 GPU-h with no resizing.",
+      "cost_gpu_h": 0.0,
+      "fix": "Ungated once D2 was fixed; verified firing in C1 rerun ('[fit] shrinking chunk 5 from 24 to 1 samples')."
+    },
+    {
+      "id": "D4",
+      "title": "Cumulative cluster namespace collapsed",
+      "origin": "edit",
+      "introduced_by": "binder_pdbs() keyed by design id",
+      "detected": "Stage 1 attempt 1, C1 ledger",
+      "detail": "The pipeline reuses design ids across invocations (job_0_n_293_id_0_bon_orig1_r0 appears in both chunk 1 and chunk 9), so the cumulative map overwrote earlier chunks. Chunk 9 clustered 8 PDBs when 64 existed; cluster_count froze at 7 from chunk 3.",
+      "cost_gpu_h": 0.0,
+      "fix": "Identity changed to pdb_path. Validated offline on archived data: cumulative candidates at chunk 9 go from 8 (frozen) to 64."
+    },
+    {
+      "id": "D5",
+      "title": "Clustering ignored the success filter",
+      "origin": "edit",
+      "introduced_by": "cluster() input set",
+      "detected": "Stage 1 attempt 1, C1 ledger",
+      "detail": "cluster() received every refolded binder, not only successful ones. C1 reported cluster_count 7 against raw_successes 0. Per the brief, unique successes are clusters of successful candidates, so the reported column was not the metric it claimed to be.",
+      "cost_gpu_h": 0.0,
+      "fix": "Success-filtered clustering drives unique_successes; all-candidate clustering retained as a separate diversity column."
+    },
+    {
+      "id": "D6",
+      "title": "Fixed seed on every chunk",
+      "origin": "edit",
+      "introduced_by": "run_chunk() seed argument",
+      "detected": "Stage 1 attempt 1, C1 output",
+      "detail": "++seed=5 was passed on all nine chunks. The 64 resulting rows contained 11 distinct sequences; chunks 3,5,7,9 were byte-identical (md5 07f69a92a5cc), as were chunks 1 and 2. The curve was re-measuring one draw.",
+      "cost_gpu_h": 1.47,
+      "fix": "seed = base + chunk*1000 + task_index, recorded per row. C1 rerun produced 82/82 distinct sequences."
+    },
+    {
+      "id": "D7",
+      "title": "Warm-start seed count incompatible with varying chunk sizes",
+      "origin": "edit",
+      "introduced_by": "the D6 seed fix",
+      "detected": "pre-submission review",
+      "detail": "P2 asserted `if got != nsamples: raise`. Once chunks were resized by the D3 fix, cell E's chunks requested 1, 3 and 5 samples against a 4-seed file, so every E chunk would have raised inside a 4 GPU-h allocation.",
+      "cost_gpu_h": 0.0,
+      "fix": "Seed bank (default 64) with `got < nsamples` and a slice to nsamples."
+    },
+    {
+      "id": "D8",
+      "title": "Lineage key merged distinct designs across chunks",
+      "origin": "edit",
+      "introduced_by": "the D6 seed fix",
+      "detected": "pre-submission review",
+      "detail": "origin_of() keyed on the bare origin id, which restarts at 0 each invocation. Roughly 82 lineages would have collapsed to at most 24. Invisible while the data was degenerate: under the fixed seed of D6, chunk 1's orig0 and chunk 5's orig0 genuinely were the same design, so merging them was correct. D6 masked D8.",
+      "cost_gpu_h": 0.0,
+      "fix": "Lineage key is (source chunk state file, origin id)."
+    },
+    {
+      "id": "D9",
+      "title": "cluster() staged files using a path as a filename",
+      "origin": "edit",
+      "introduced_by": "the D4 pdb_path fix",
+      "detected": "C1 rerun, job 12684419",
+      "detail": "The D4 fix changed the map key to pdb_path but left the consumer naming each staged file f'{did}.pdb'. did now contains slashes, so shutil.copy raised FileNotFoundError before the first ledger row was written. The correct flat naming had already been written in two freshly-authored files (recompute_ledger.py, cluster_probe.py) and was missed in the edited one.",
+      "cost_gpu_h": 0.18,
+      "fix": "Flat enumerated names d{i:05d}.pdb plus a {tag}_index.json mapping back to design."
+    },
+    {
+      "id": "D10",
+      "title": "NameError on `origins` in finalize_seeds.py",
+      "origin": "edit",
+      "introduced_by": "the D8 lineage-key fix",
+      "detected": "CPU consistency sweep, before C1 started",
+      "detail": "The lineage-check block was replaced; the event dict still referenced the `origins` variable the replaced block had defined. py_compile passes this. It would have fired in C1's CPU post-step after the full 1.5 GPU-h probe, exiting non-zero and leaving the afterok chain unsatisfied.",
+      "cost_gpu_h": 0.0,
+      "fix": "origins restored as a reporting-only field, with a comment that it is not the lineage key. Verified by runtime execution, not compile check."
+    },
+    {
+      "id": "D11",
+      "title": "Binder length varies per design; seed tensors cannot be concatenated",
+      "origin": "task property",
+      "introduced_by": "not a code defect",
+      "detected": "C1 rerun seed stage, job 12685209",
+      "detail": "nres is UniformInt(low=70, high=150), drawn per design, and persisted x_1 is binder-only padded to each invocation's batch maximum. The six C1 state files have residue dims 139, 149, 150, 149, 124, 112, so torch.cat(dim=0) raises. The mini-run could not expose this: one invocation yields one tensor. Consequence beyond the crash: warm start needs a seed whose length matches the beam slot's length; the probe produced 31 distinct lengths out of 81 possible, so roughly 2 of E's 5 slots would find a match.",
+      "cost_gpu_h": 1.45,
+      "fix": "OPEN - requires a design decision on pinning nres."
+    },
+    {
+      "id": "D12",
+      "title": "JAX/AF2 OOM on an 80 GB A100",
+      "origin": "environment",
+      "introduced_by": "no XLA memory variables set",
+      "detected": "C1 rerun chunk 3, job 12685209",
+      "detail": "JAX preallocates GPU memory by default and failed to instantiate a CUDA graph while torch held the flow-matching model. Chunk 4 ran the identical nsamples=24 and succeeded, so the failure is stochastic and depends on the binder lengths sampled into the batch. Chunk 3 produced zero candidates for 1029 s.",
+      "cost_gpu_h": 0.29,
+      "fix": "OPEN - set XLA_PYTHON_CLIENT_MEM_FRACTION / disable CUDA graphs, then re-measure the cost constants."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+target,budget_gpu_h,pure_best_of_n,pure_beam,neel_probe4_th16_low,neel_probe4_th16_high,ours_probe1.5_th12_low,ours_probe1.5_th12_high,truth_best_method,bon_at_probe_1.5h
+BBF-14,5.38,98,49,98,98,98,98,best_of_n,23
+BHRF1,5.43,125,59,125,125,125,125,best_of_n,75
+Betv1,5.41,0,0,0,0,0,0,tie,0
+CD45,5.48,5,9,4,8,6,9,beam_search,3
+CbAgo (PAZ),5.45,0,1,0,0,1,1,beam_search,0
+Claudin1,5.38,15,19,9,13,12,18,beam_search,6
+CrSAS6,5.34,61,40,61,61,61,61,best_of_n,21
+Derf21,5.36,144,67,144,144,144,144,best_of_n,46
+Derf7,5.34,67,53,67,67,67,67,best_of_n,18
+HER2-AAV,5.42,0,2,1,1,1,1,beam_search,0
+IFNAR2,5.40,257,78,257,257,257,257,best_of_n,96
+PD-1,5.42,89,64,89,89,89,89,best_of_n,35
+SpCas9,5.41,12,18,7,14,15,17,beam_search,2

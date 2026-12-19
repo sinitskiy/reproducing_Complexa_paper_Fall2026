@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "tag": "20261217T170111Z",
+  "task": "18_DerF21",
+  "p1": {
+    "run_name": "calib_p1_n8",
+    "nsamples": 8,
+    "batch_size": 8,
+    "seed": 5,
+    "rc": 0,
+    "elapsed_s": 644.9,
+    "n_refolded": 16,
+    "distinct_sequences": 15,
+    "raw_successes": 2,
+    "unscorable": 0,
+    "stage_s": {
+      "generate": 376.5,
+      "filter": 50.4,
+      "evaluate": 217.6,
+      "_total": 644.6
+    }
+  },
+  "p2": {
+    "run_name": "calib_p2_n32",
+    "nsamples": 32,
+    "batch_size": 16,
+    "seed": 1005,
+    "rc": 0,
+    "elapsed_s": 1883.6,
+    "n_refolded": 64,
+    "distinct_sequences": 61,
+    "raw_successes": 13,
+    "unscorable": 0,
+    "stage_s": {
+      "generate": 1062.0,
+      "filter": 54.0,
+      "evaluate": 766.9,
+      "_total": 1882.9
+    }
+  },
+  "marginal_s_per_candidate": 25.81,
+  "fixed_s_per_invocation": 232.0,
+  "projection_5.5_gpu_h": {
+    "spcas9_1task": {
+      "max_candidates_1_chunk": 758,
+      "max_candidates_12_chunks": 659,
+      "marginal_only_ceiling": 767
+    },
+    "derf21_5tasks": {
+      "max_candidates_1_chunk": 722,
+      "max_candidates_12_chunks": 227,
+      "marginal_only_ceiling": 767
+    }
+  }
+}

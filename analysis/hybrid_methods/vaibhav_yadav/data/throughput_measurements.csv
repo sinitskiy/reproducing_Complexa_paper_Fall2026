@@ -1,0 +1,5 @@
+point,target,job,nsamples,batch_size,n_refolded,elapsed_s,generate_s,filter_s,evaluate_s,distinct_sequences,raw_successes
+P1,18_DerF21,12683253,8,8,16,644.9,376.5,50.4,217.6,15,2
+P2,18_DerF21,12683253,32,16,64,1883.6,1062.0,54.0,766.9,61,13
+C1c1,24_SpCas9,12685209,4,16,8,657.045,,,,8,0
+C1c2,24_SpCas9,12685209,12,16,24,1034.198,,,,32,0
