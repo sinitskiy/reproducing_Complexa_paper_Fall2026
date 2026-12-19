@@ -1,0 +1,6 @@
+target,method,campaign_index,arm,seed,campaign_end_utc,campaign_elapsed_s,campaign_gpu_hours,cum_gpu_hours,raw_successes,cum_raw_successes,unique_successes_at_this_point,slurm_job_id
+ifnar2,beam,1,beam64,2000001,2026-12-17T02:12:05Z,4332,1.209754,1.209754,64,64,9,12670019
+ifnar2,beam,2,beam64,2000002,2026-12-17T02:56:18Z,2640,0.737246,1.947,64,128,15,12670019
+ifnar2,beam,3,beam64,2000003,2026-12-17T04:05:50Z,4148,1.15837,3.10537,64,192,19,12670019
+ifnar2,beam,4,beam64,2000004,2026-12-17T04:45:27Z,2351,0.65654,3.76191,64,256,22,12670019
+ifnar2,beam,5,beam64,2000005,2026-12-17T05:29:34Z,2647,0.739201,4.501111,0,256,22,12670019

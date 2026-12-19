@@ -1,0 +1,235 @@
+{
+  "rule": "strict-v1",
+  "tm_threshold": 0.5,
+  "cells": {
+    "04_IFNAR2__beam": {
+      "successes": 256,
+      "binder_only_verified": 256,
+      "rejected": [],
+      "orderings": [
+        {
+          "draw": 0,
+          "order": "sorted-by-design-id",
+          "clusters": 22
+        },
+        {
+          "draw": 1,
+          "order": "shuffled-seed-11",
+          "clusters": 22
+        },
+        {
+          "draw": 2,
+          "order": "shuffled-seed-22",
+          "clusters": 22
+        },
+        {
+          "draw": 3,
+          "order": "shuffled-seed-33",
+          "clusters": 21
+        }
+      ],
+      "cluster_counts": [
+        22,
+        22,
+        22,
+        21
+      ],
+      "unique_successes_reported": 22,
+      "unique_successes_range": [
+        21,
+        22
+      ]
+    },
+    "04_IFNAR2__bestofn": {
+      "successes": 420,
+      "binder_only_verified": 420,
+      "rejected": [],
+      "orderings": [
+        {
+          "draw": 0,
+          "order": "sorted-by-design-id",
+          "clusters": 201
+        },
+        {
+          "draw": 1,
+          "order": "shuffled-seed-11",
+          "clusters": 199
+        },
+        {
+          "draw": 2,
+          "order": "shuffled-seed-22",
+          "clusters": 199
+        },
+        {
+          "draw": 3,
+          "order": "shuffled-seed-33",
+          "clusters": 202
+        }
+      ],
+      "cluster_counts": [
+        201,
+        199,
+        199,
+        202
+      ],
+      "unique_successes_reported": 201,
+      "unique_successes_range": [
+        199,
+        202
+      ]
+    },
+    "04_IFNAR2__hybrid50": {
+      "successes": 238,
+      "binder_only_verified": 238,
+      "rejected": [],
+      "orderings": [
+        {
+          "draw": 0,
+          "order": "sorted-by-design-id",
+          "clusters": 55
+        },
+        {
+          "draw": 1,
+          "order": "shuffled-seed-11",
+          "clusters": 53
+        },
+        {
+          "draw": 2,
+          "order": "shuffled-seed-22",
+          "clusters": 56
+        },
+        {
+          "draw": 3,
+          "order": "shuffled-seed-33",
+          "clusters": 57
+        }
+      ],
+      "cluster_counts": [
+        55,
+        53,
+        56,
+        57
+      ],
+      "unique_successes_reported": 55,
+      "unique_successes_range": [
+        53,
+        57
+      ]
+    },
+    "05_CD45__beam": {
+      "successes": 184,
+      "binder_only_verified": 184,
+      "rejected": [],
+      "orderings": [
+        {
+          "draw": 0,
+          "order": "sorted-by-design-id",
+          "clusters": 11
+        },
+        {
+          "draw": 1,
+          "order": "shuffled-seed-11",
+          "clusters": 10
+        },
+        {
+          "draw": 2,
+          "order": "shuffled-seed-22",
+          "clusters": 11
+        },
+        {
+          "draw": 3,
+          "order": "shuffled-seed-33",
+          "clusters": 12
+        }
+      ],
+      "cluster_counts": [
+        11,
+        10,
+        11,
+        12
+      ],
+      "unique_successes_reported": 11,
+      "unique_successes_range": [
+        10,
+        12
+      ]
+    },
+    "05_CD45__bestofn": {
+      "successes": 2,
+      "binder_only_verified": 2,
+      "rejected": [],
+      "orderings": [
+        {
+          "draw": 0,
+          "order": "sorted-by-design-id",
+          "clusters": 2
+        },
+        {
+          "draw": 1,
+          "order": "shuffled-seed-11",
+          "clusters": 2
+        },
+        {
+          "draw": 2,
+          "order": "shuffled-seed-22",
+          "clusters": 2
+        },
+        {
+          "draw": 3,
+          "order": "shuffled-seed-33",
+          "clusters": 2
+        }
+      ],
+      "cluster_counts": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "unique_successes_reported": 2,
+      "unique_successes_range": [
+        2,
+        2
+      ]
+    },
+    "05_CD45__hybrid50": {
+      "successes": 123,
+      "binder_only_verified": 123,
+      "rejected": [],
+      "orderings": [
+        {
+          "draw": 0,
+          "order": "sorted-by-design-id",
+          "clusters": 8
+        },
+        {
+          "draw": 1,
+          "order": "shuffled-seed-11",
+          "clusters": 8
+        },
+        {
+          "draw": 2,
+          "order": "shuffled-seed-22",
+          "clusters": 9
+        },
+        {
+          "draw": 3,
+          "order": "shuffled-seed-33",
+          "clusters": 8
+        }
+      ],
+      "cluster_counts": [
+        8,
+        8,
+        9,
+        8
+      ],
+      "unique_successes_reported": 8,
+      "unique_successes_range": [
+        8,
+        9
+      ]
+    }
+  }
+}
+
