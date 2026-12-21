@@ -13,7 +13,7 @@ more than one project, and they are beside this file:
 | `agenticAI_with_GPUs/AGENTS_gpu.md` | The connector, and survival rules for work sent to an external GPU |
 | `agenticAI_with_GPUs/AGENTS_hpc.md` | The instructions specific to Slurm clusters |
 | `agenticAI_with_GPUs/AGENTS_explorer.md` | The instructions specific to the Explorer cluster |
-| `agenticAI_with_GPUs/AGENTS_aws.md` | AWS, currently a placeholder |
+| `agenticAI_with_GPUs/AGENTS_aws.md` | AWS, if requested by the operator explicitly to run on AWS |
 
 **Read all that apply to the backend you were given, before the first unit of work.** Where
 this file and one of them disagree, this file governs; say in your report that it did.
