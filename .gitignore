@@ -230,3 +230,5 @@ connector_config.json
 # cluster accounts and command lines from whoever ran them.
 *audit.log
 *_session_*.txt
+
+additional_materials/
