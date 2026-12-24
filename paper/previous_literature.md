@@ -1,8 +1,4 @@
-[Paper 1’s DOI or, if n/a, web-link]: 1-2-3 sentences with specific details on how Paper1 is related to the current Result from our paper (e.g., whether Paper1 says that this has never been done before, or Paper1 says that it’s been done but for a slightly different case, or provides some facts that support plausibility of the current Result from our paper, etc)
-
-[Paper 2’s DOI or, if n/a, web-link]: 1-2-3 sentences …
-
-## Result 3: A cheaper base model (Sonnet 5.5) matched a more expensive one (Opus 5) on this task
+## A cheaper base model (Sonnet 5.5) matched a more expensive one (Opus 5) on this task
 
 [10.48550/arXiv.2602.12670]: SkillsBench's large-scale evaluation found that smaller models given curated task "skills" can match larger models that don't have that support. It backs up something we noticed ourselves: the model wasn't the only thing that mattered for closing the capability gap — how well the task context was packaged mattered just as much.
 
@@ -58,7 +54,7 @@
 
 https://arxiv.org/abs/2611.30916v1: [SMARTER-WINS] TrialAgentBench (Segal et al., arXiv, 23 Nov 2026, accepted at NeurIPS 2026 E&D Track) evaluated agents on about 3,500 clinical-trial analysis tasks, and the newer frontier models clearly improved — the best model went from 19% above a process-aware analysis with 15% serious misses a year ago to 3.5% with only 1% misses — although even the best agent still reached only 48% of the oracle value on long-horizon drug-development decisions, so the field is far from solved.
 
-## Result 1: An agentic system ran the whole pipeline end to end on an HPC cluster
+## An agentic system ran the whole pipeline end to end on an HPC cluster
 
 10.48550/arXiv.2609.32868: ASCEND runs the agent on the researcher's own machine and has it configure environments, request resources, submit jobs, and read scheduler and application logs when something fails. That is the loop our run performed on Explorer, so it gives us a named prior system to measure scope against instead of presenting the arrangement as new.
 
@@ -88,7 +84,7 @@ https://arxiv.org/abs/2611.30916v1: [SMARTER-WINS] TrialAgentBench (Segal et al.
 
 10.48550/arXiv.2610.25111: Wellocate gives agents a fixed measurement budget against known true values and finds they misallocate between exploring a new candidate and confirming a promising one once readings are noisy. Our pipeline re-folds and re-scores every candidate instead of trusting the generation reward, so this is evidence for why that extra cost was worth paying.
 
-## Result 2: Inference-time search methods, partly confirmed and partly questioned
+## Inference-time search methods, partly confirmed and partly questioned
 
 10.64898/2026.09.12.751118: This work applies reward-guided search at inference time to the same Proteina-Complexa model our study runs, anchored by a learned protein prior. It is the one paper in this list that shares our generator, so any claim we make about what search adds on top of this model has to be read against it.
 
@@ -152,7 +148,7 @@ https://arxiv.org/abs/2611.30916v1: [SMARTER-WINS] TrialAgentBench (Segal et al.
 
 10.48550/arXiv.2606.26657: This work allocates a surrogate-optimisation budget across partitions of chemical space with a bandit, in a setting where full-library inference is out of reach. It is the molecular-design version of the allocation question, and it keeps our equal-allowance protocol from reading as the obvious choice.
 
-## Result 4: Errors that the run itself reported as success
+## Errors that the run itself reported as success
 
 10.48550/arXiv.2608.05179: This survey argues that for AI scientist systems the claims are harder to verify than the code is to run, and gives that gap a name. Our fourth Result is an instance of it in a compute-bound protein pipeline, so the survey supplies the framing and we supply a case.
 
