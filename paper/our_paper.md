@@ -1,5 +1,9 @@
 # Case studies of agentic AI on real-world scientific problems. I. Reproducing inference-time scaling for protein binder design
 
+Venkat Neelraj Nitta,\* Jiahe Cao,\* Vishak Shashikumar,\* Ritwik Mohan,\* Kinshuk Singh,\* Poornima Tagaram,\* Vaibhav Yadav,\* Thaneesh Shanand Lingan Anandakumar,\* Srushti Patil,\* Anukool,\* Kevar Griffin,\* Jeziel Auguste,\* Deepak Subramanian, Anton V. Sinitskiy
+
+\* Equal contribution first co-authors
+
 # Abstract
 
 Whether agentic AI can execute real-life scientific work, and whether the delivered results can be trusted, remains an open question. Here we address this question for a case study, attempting to reproduce the comparison of four inference-time search methods for protein binder design recently reported for Proteina-Complexa by Didi et al. The reproduction was carried out by an AI agent (Claude Sonnet 5.5) given a one-page task specification in natural language, as well as project-independent instructions for the AI agent and a connector that submits jobs to a Slurm cluster or to AWS, both written by us and transferable to other scientific projects. With no human performing any computational step, the AI agent built the software environment, ran generation and AlphaFold2-based evaluation of protein binders, clustered the successful designs, and assembled the curves of unique successes against cumulative GPU-hours, which agree with the published ones for 13 protein targets. Reproduction also audited the reference study, revealing a run-to-run spread the single published runs cannot show and other technical limitations not evident to a reader. We also found that a more capable model (Opus 5) yielded no resolvable improvement on this case, and were able to address a question beyond the reference study, namely enabling a hybrid search strategy. We published the instruction files, the connector and the step-by-step manuals, so that the same apparatus can be applied to other projects.
