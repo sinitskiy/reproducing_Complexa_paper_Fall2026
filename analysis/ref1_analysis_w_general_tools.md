@@ -20,7 +20,7 @@ Two real errors out of 39 findings, written up as Error 28 and Error 29 in `anal
 
 # Arize Phoenix
 Ran Phoenix's hallucination evaluator (Claude-as-judge) over all 110 steps of the ref1 session transcript. 
-Mean score 0.17; 7 steps flagged. 
+Mean score 0.17; 19 of 110 steps flagged (an earlier version of this note said 7; recounted from the exported experiment results).
 Biggest find: a verification script (step 105) silences its own errors (stderr discarded, no exit-code check) and deletes its
 log afterward — an empty result there looks identical to "everything matched."
 
