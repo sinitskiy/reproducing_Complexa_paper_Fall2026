@@ -232,3 +232,9 @@ connector_config.json
 *_session_*.txt
 
 additional_materials/
+
+# LaTex
+paper/twocolpaper.sty
+paper/twocolpaper_template.tex
+paper/unsrtnat_etal.bst
+paper/our_paper.pdf
