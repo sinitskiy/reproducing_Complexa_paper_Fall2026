@@ -36,12 +36,10 @@
   \affilnote{\S}{Corresponding author, email: \href{mailto:a.sinitskiy@northeastern.edu}{a.sinitskiy@northeastern.edu}}
 }
 \abstracttext{
-Whether agentic AI can execute real-life scientific work, and whether the delivered results can be trusted, remains an open question. Here we address this question in a
-case study, attempting to reproduce the comparison of four inference-time search methods for protein binder design recently reported for Proteina-Complexa by Didi et al. 
-Our reproduction was carried out by an AI agent (Claude Sonnet 5.5) given a one-page task specification in natural language, as well as project-independent instructions for 
-the AI agent and a connector that submits jobs to a Slurm cluster or to AWS, both written by us and transferable to other scientific projects. With no Homo sapiens performing any
-computational step, the AI agent built the software environment, ran generation and AlphaFold2-based evaluation of protein binders, clustered the successful designs, and 
-assembled the curves of unique successes against cumulative GPU-hours, which agree with the published curves. 
+Determining whether agentic AI can execute real-life scientific work and produce trusted results remains an open question. In this experiment, we address this issue in a
+case study that attempted to reproduce the comparison of four inference-time search methods for protein binder design recently reported for Proteina-Complexa by Didi et al. 
+Our reproduction was carried out by an AI agent (Claude Sonnet 5.5) that was given a one-page task specification in natural language, as well as project-independent instructions and a connector that submits jobs to a Slurm cluster or Amazon Web Services, both written by us and transferable to other scientific projects. Without human intervention during the computational steps, the AI agent built the software environment, ran generation and AlphaFold2-based evaluation of protein binders, clustered the successful designs, and 
+assembled the graphs of unique successes against cumulative GPU-hours, which aligned with the published information. 
 The reproduction also audited the reference study, revealing a run-to-run spread the single published runs cannot show and other technical limitations not evident to a reader. 
 We also found that a more capable model (Opus 5) yielded no resolvable improvement on this case, and were able to address a question beyond the reference study, namely 
 that of a hybrid search strategy. We published the instruction files, the connector and the step-by-step manuals, so that the same apparatus can be applied to other 
@@ -53,11 +51,11 @@ projects.
 
 \section{Introduction}
 
-Agentic artificial intelligence (AI) refers to a system that receives a goal rather than a query and pursues it through action \cite{yao2023react,ding2026verificationgap}. What separates this from
+Agentic artificial intelligence (AI) refers to a system that receives a goal rather than a query and pursues said goal through actionable steps \cite{yao2023react,ding2026verificationgap}. What separates this from
 earlier applications of large language models in science is the division of labor rather than the model. A model that drafts code for a researcher to run remains an
 auxiliary to the researcher. In agentic AI systems, an AI model drafts the code, runs it, revises it if necessary, submits the job, awaits the scheduler, retrieves the
 output and determines the next action until the final goal is reached. The motivation for pursuing this in computational science is straightforward. A single study may
-demand accelerated hardware drawn from a shared queue, software written by independent groups for unrelated purposes and combined into a pipeline that no one designed as a
+demand accelerated hardware drawn from a shared queue, software written by independent groups for unrelated purposes combined into a pipeline that no one designed as a
 whole, and continuous attention from researchers. This effort constitutes execution rather than insight, and should be relatively easy to automate \cite{liu2026ascend,wang2025dreams,ehrett2026biocodex,yue2025foamagent,zheng2026hpcagents}.
 
 The use of agentic AI introduces a difficulty absent when the same work is performed manually. An agentic system generates output more rapidly than it can be examined, and
@@ -70,7 +68,7 @@ between scientific output and the capacity to check it, and estimates from obser
 five years \cite{verificationparadigm2026}. Further analyses contend that existing evaluations score isolated tasks or final artifacts while leaving process-level behavior
 unmeasured, and trace the mechanism by which such systems degrade their own evidence between successive stages of a run \cite{jiang2026researchflow,wang2026sibyl}. A
 re-analysis of 540 released judgments covering nine agents and 15 research problems finds that approximately four in five unsupported numerical claims correspond to values
-present in the files of the agent but lacking support from the appropriate source, indicating that misattribution rather than fabrication constitutes the dominant failure
+present in the files of the agent but lack support from the appropriate source, indicating that misattribution rather than fabrication constitutes the dominant failure
 mode \cite{alfaqeeh2026misattributed}. In a 16-agent experiment conducted on a production model, every incorrect report conformed to the expected format, and only
 recomputation from each execution log, performed independently of the agents, identified them; in the same study, three runs differing solely in the wording of the task
 prompt yielded 4, 12 and 15 of 16 agents running the intended parameters \cite{metere2026hpcagentruntime}. TrialAgentBench reports that the best agent reduced serious
@@ -87,7 +85,7 @@ learning constitutes a different problem, on the grounds that the environment fo
 expert-constructed tasks across 12 research areas in electromagnetics, photonics, chemistry, materials science, biology and robotics \cite{paperbenchx2026}, and AutoMat
 packages 85 claims curated by subject-matter experts in computational materials science into runnable tasks executed within an HPC environment, with a separate evaluator
 agent inspecting the trace and the artifacts \cite{huang2026automat}. A benchmark, however, reports whether a claim was reproduced, as scored by a grader, across many
-papers. It does not report what a single attempt cost in compute and in researcher time, which errors survived into the delivered output, by what means those errors were
+papers. It does not report what a single attempt cost in compute and researcher time, which errors survived into the delivered output, by what means those errors were
 detected, or whether the published result under reproduction proved sound. These are the questions a group confronts before committing to this approach, and they are
 answered by examining one case in full rather than by scoring many in part. The question of cost is particularly ill served by benchmark practice: measurements of agent
 cost in physics simulation demonstrate that evaluation has concentrated on token consumption while neglecting the cost of the tools invoked, with agents in the multi-round
@@ -157,7 +155,7 @@ finds that agents allotted a fixed measurement budget misallocate between explor
 \cite{wang2026betweenround,karim2026exploreorconfirm}. The generator employed here has since been adopted by at least two further studies, one applying reward-guided
 search within its latent space and one using it as a baseline for natural-language-specified binder design \cite{didi2026latentgenerativesearch,prompteina2026}.
 
-The question we pose is accordingly whether an agentic AI system, supplied with a short description written in natural language together with access to GPUs, can execute
+Accordingly, the question we posed is whether an agentic AI system, supplied with a short description written in natural language together with access to GPUs, can execute
 the entire computation, from constructing a software environment through to the final curves, with no human performing any computational step. Raw files for intermediate
 steps and analysis are available at \url{https://github.com/sinitskiy/reproducing_Complexa_paper_Fall2026}. This paper is intended to be the first in a series of two papers. The
 second will apply the same instruments to a different case in computational drug design and will report which of these conclusions transfer. The instruction files, the
@@ -238,7 +236,7 @@ generate-and-hallucinate variant were not run in this configuration, because the
 performance in the original paper.
 
 Everything required to repeat the run is publicly available: the instruction files, the GPU connector, the job scripts and the step-by-step manuals. The connector dispatches
-work to Amazon Web Services as well as to a university HPC system, so that a group without an institutional allocation can run the same study on rented hardware; all runs
+work to Amazon Web Services (AWS) as well as to a university HPC system, so that a group without an institutional allocation can run the same study on rented hardware; all runs
 reported here used the HPC system of Northeastern University (Explorer).
 
 \subsection{AI reproduction revealed limitations of the original work.}
@@ -301,9 +299,9 @@ H1 & Target Chain \& Residues & A1-50, A76-80, A107-111, A258-322, B1-68, B80-17
 \end{tabular}
 \end{table}
 
-What these findings have in common is that none of them is visible to a reader. They became apparent only while carrying the computation out, and mostly while doing things
-a human would not usually bother to do: running the same configuration again, recounting clusters by hand from the raw structures, and resolving each target against the
-repository because the pipeline would not start otherwise. Reproduction performed this way functions less as confirmation of a published result than as an audit of it, a
+What these findings have in common is that none of them are visible to the user. They became apparent only while carrying the computation out, and mostly while doing things
+a human would not usually bother to do (running the same configuration again, recounting clusters by hand from the raw structures, and resolving each target against the
+repository) because the pipeline would not start otherwise. Reproduction performed this way functions less as confirmation of a published result than as an audit of it, a
 point we take up in the Discussion.
 
 \subsection{Multiple AI errors were found in earlier runs of AI and fixed by improving the instructions.}
@@ -346,7 +344,7 @@ operation on one compute node and compared it against a figure measured on anoth
 variation between nodes of the same type is a factor of two and exceeds most of the effects being measured.
 
 Errors of the fifth class concern the handling of credentials. An uncaught exception in a file-transfer step printed some sensitive information that could leak
-into a repository intended for publication. (We do not disclose further details on this type of error for security reasons.)
+into a repository intended for publication. (We will not disclose further details on this type of error for security reasons.)
 
 Three methods of detection were used, and each identified a different class. Recomputing the reported numbers by hand from the raw records identified the unexamined
 settings and the errors of accounting. Reading the reference code against the text of the reference paper identified the definition mismatches reported in the previous
@@ -409,7 +407,7 @@ CD45 & hard & 2 & 7 & 8 \\
 \end{tabular}
 \end{table}
 
-The significance of this experiment lies less in its outcome than in what it cost to perform. The question is not addressed in the reference study, and answering it
+The significance of this experiment centers more on the cost to perform than its outcome. The central question is not addressed in the reference study, and answering it
 required no new software, infrastructure, or further specification beyond the task file described above. A reproduction of this kind therefore yields a working apparatus
 rather than a single comparison, and further questions can be put to it at the cost of writing them down in natural language.
 
